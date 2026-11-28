@@ -105,6 +105,33 @@ describe('Mosaic', () => {
     expect(store.getState().pointBalance).toBe(0);
   });
 
+  it('ignores mismatched pointers and cancels an active paint gesture', () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ pointBalance: 1 }));
+    const store = createAppStore('/mosaic-pointer-cancel');
+    const { container } = render(
+      <Provider store={store}>
+        <Mosaic editable />
+      </Provider>,
+    );
+    const grid = container.querySelector('.mosaic-grid')!;
+    const tiles = container.querySelectorAll<HTMLButtonElement>('.mosaic-grid button');
+    const activeTile = tiles[0];
+    const otherTile = tiles[1];
+    const initialColor = store.getState().mosaic.currentColor;
+
+    fireEvent.pointerDown(activeTile, { pointerType: 'touch', pointerId: 1 });
+    fireEvent.pointerMove(otherTile, { pointerType: 'touch', pointerId: 2 });
+    expect(activeTile).toHaveStyle({ color: initialColor });
+    expect(otherTile.style.color).toBe('transparent');
+
+    fireEvent.pointerUp(grid, { pointerType: 'touch', pointerId: 2 });
+    expect(store.getState().mosaic.tiles).toEqual({});
+
+    fireEvent.pointerCancel(grid);
+    expect(activeTile.style.color).toBe('transparent');
+    expect(store.getState().mosaic.tiles).toEqual({});
+  });
+
   it('uses the streak to show color options and selects a painting color', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2024-01-03T00:00:00Z'));

@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { Provider } from 'react-redux';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, useLocation } from 'react-router';
 import { App } from './app';
 import { LANG } from './constants';
 import { ITEM_TYPES } from './processing/constants';
+import { copyMosaicUrl } from './features/mosaic/copy-mosaic-url';
 import { loadItems } from './processing/load-items';
 import { createAppStore, respond, setCustomData, setLightMode, startDeck } from './store';
 
@@ -34,13 +35,22 @@ vi.mock('react-chartjs-2', () => ({
   Line: () => <div data-testid="history-chart" />,
 }));
 
+vi.mock('./features/mosaic/copy-mosaic-url', () => ({
+  copyMosaicUrl: vi.fn(),
+}));
+
 const mockedLoadItems = vi.mocked(loadItems);
+
+const AppAtCurrentPath = () => {
+  const { pathname } = useLocation();
+  return <App path={pathname} />;
+};
 
 const renderApp = (path: string, store: ReturnType<typeof createAppStore>) =>
   render(
     <MemoryRouter basename="/k" initialEntries={[`/k${path}`]}>
       <Provider store={store}>
-        <App path={path} />
+        <AppAtCurrentPath />
       </Provider>
     </MemoryRouter>,
   );
@@ -74,6 +84,17 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Reveal' })).toBeInTheDocument();
   });
 
+  it('updates custom deck data from the setup editor', () => {
+    const store = createAppStore('/setup-editor');
+    renderApp('/setup-editor', store);
+
+    fireEvent.change(screen.getByLabelText(LANG.customDataHeading), {
+      target: { value: '# New topic\n\nNew task.' },
+    });
+
+    expect(store.getState().kwyjibo.customData).toBe('# New topic\n\nNew task.');
+  });
+
   it('renders the reset confirmation and dispatches reset when accepted', async () => {
     mockedLoadItems.mockResolvedValue([{}]);
     const store = createAppStore('/test');
@@ -92,6 +113,64 @@ describe('App', () => {
     expect(mockedLoadItems).toHaveBeenCalledWith('/test', []);
     expect(store.getState().kwyjibo.lightMode).toBe(false);
     expect(store.getState().kwyjibo.history).toHaveLength(1);
+  });
+
+  it('keeps the reset confirmation open when reloading the deck fails', async () => {
+    mockedLoadItems.mockRejectedValueOnce(new Error('offline'));
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = createAppStore('/reset-error', {}, [
+      {
+        id: 0,
+        type: ITEM_TYPES.question,
+        topic: 'Science',
+        task: 'Question?',
+        solution: 'Answer.',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+
+    renderApp('/reset-error', store);
+
+    fireEvent.click(screen.getByTitle('Reset'));
+    fireEvent.click(screen.getByRole('button', { name: 'Yes' }));
+
+    try {
+      await waitFor(() =>
+        expect(consoleError).toHaveBeenCalledWith('Unable to reload cards.', expect.objectContaining({ message: 'offline' })),
+      );
+      expect(screen.getByText('Really reset the cards?')).toBeInTheDocument();
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
+  it('records an entered answer when an input card is rated', () => {
+    const store = createAppStore('/input-answer', {}, [
+      {
+        id: 0,
+        type: ITEM_TYPES.input,
+        topic: 'Math',
+        task: 'Enter the answer.',
+        solution: 'Answer',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+
+    renderApp('/input-answer', store);
+
+    const answerInput = screen.getByRole('textbox', { name: 'Answer' });
+    fireEvent.change(answerInput, { target: { value: '42' } });
+    fireEvent.click(screen.getByTitle('Pretty much.'));
+
+    expect(store.getState().kwyjibo.history[0]).toMatchObject({
+      response: '42',
+      rating: 4,
+    });
+    expect(screen.getByRole('textbox', { name: 'Answer' })).toHaveValue('');
   });
 
   it('records the selected quiz response in rating history', () => {
@@ -214,5 +293,42 @@ describe('App', () => {
     expect(screen.getAllByTitle('Leave mosaic')).toHaveLength(2);
     expect(screen.getByTitle('Share this mosaic')).toBeInTheDocument();
     expect(screen.getByText('Complete an activity to paint.')).toBeInTheDocument();
+  });
+
+  it('closes mosaic mode from the shared mosaic card', () => {
+    const store = createAppStore('/shared-close');
+    renderApp('/shared-close/m:00123456', store);
+
+    fireEvent.click(screen.getAllByTitle(LANG.mosaicCloseHint)[0]);
+
+    expect(screen.getByRole('heading', { name: LANG.heading })).toBeInTheDocument();
+  });
+
+  it('closes mosaic mode from the editable mosaic card', () => {
+    const store = createAppStore('/mosaic-close');
+    renderApp('/mosaic-close/m', store);
+
+    fireEvent.click(screen.getByTitle(LANG.mosaicCloseHint));
+
+    expect(screen.getByRole('heading', { name: LANG.heading })).toBeInTheDocument();
+  });
+
+  it('logs a failed mosaic-link copy without breaking mosaic mode', async () => {
+    vi.mocked(copyMosaicUrl).mockRejectedValueOnce(new Error('clipboard unavailable'));
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = createAppStore('/mosaic-copy-error');
+
+    renderApp('/mosaic-copy-error/m', store);
+
+    fireEvent.click(screen.getByTitle(LANG.mosaicShareHint));
+
+    try {
+      await waitFor(() =>
+        expect(consoleError).toHaveBeenCalledWith('Unable to copy mosaic link.', expect.any(Error)),
+      );
+      expect(screen.getByRole('heading', { name: LANG.mosaicHeading })).toBeInTheDocument();
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 });

@@ -65,4 +65,36 @@ describe('Selector', () => {
       }
     }
   });
+
+  it('closes the icon selector on blur when the native picker API is unavailable', () => {
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'showPicker');
+    const onBlur = vi.fn();
+    Object.defineProperty(HTMLSelectElement.prototype, 'showPicker', {
+      configurable: true,
+      value: undefined,
+    });
+
+    try {
+      render(
+        <Selector icon="sun" aria-label="Theme" value="dark" onBlur={onBlur}>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </Selector>,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Theme' }));
+      const selector = screen.getByRole('combobox', { name: 'Theme' });
+      fireEvent.blur(selector);
+
+      expect(onBlur).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole('combobox', { name: 'Theme' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Theme' })).toBeInTheDocument();
+    } finally {
+      if (descriptor) {
+        Object.defineProperty(HTMLSelectElement.prototype, 'showPicker', descriptor);
+      } else {
+        Reflect.deleteProperty(HTMLSelectElement.prototype, 'showPicker');
+      }
+    }
+  });
 });
