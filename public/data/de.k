@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Mosaikmodus beenden',
   mosaicIntro: 'Schließe Aktivitäten ab, um Kacheln zu verdienen.',
   mosaicOptionsPrompt: 'Farbauswahl:',
+  eraserMessage: 'Eine Kachel entfernen',
   languageMessage: 'Sprache auswählen',
   lightModeMessage: 'Zum {dunklen|hellen} Modus wechseln',
   homeMessage: 'Ohne vorgeladene Daten neu laden',

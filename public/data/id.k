@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Keluar dari mode mosaik',
   mosaicIntro: 'Selesaikan aktivitas untuk mendapatkan ubin.',
   mosaicOptionsPrompt: 'Pilihan warna:',
+  eraserMessage: 'Hapus satu ubin',
   languageMessage: 'Pilih bahasa Anda',
   lightModeMessage: 'Beralih ke mode {gelap|terang}',
   homeMessage: 'Muat ulang tanpa data yang dimuat sebelumnya',

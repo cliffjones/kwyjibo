@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Toka kwenye hali ya mosaiki',
   mosaicIntro: 'Kamilisha shughuli ili kupata vigae.',
   mosaicOptionsPrompt: 'Chaguo za rangi:',
+  eraserMessage: 'Ondoa kigae',
   languageMessage: 'Chagua lugha',
   lightModeMessage: 'Badili hadi hali ya {giza|mwanga}',
   homeMessage: 'Onyesha upya bila data iliyopakiwa awali',

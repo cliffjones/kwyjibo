@@ -16,6 +16,7 @@ export type ConfigData = {
   mosaicCloseHint?: string;
   mosaicIntro?: string;
   mosaicOptionsPrompt?: string;
+  eraserMessage?: string;
   title?: string;
   heading?: string;
   cardsLoadedMessage?: string;

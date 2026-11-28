@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Fita daga yanayin mosaic',
   mosaicIntro: 'Kammala ayyuka domin samun fale-fale.',
   mosaicOptionsPrompt: 'Zaɓuɓɓukan launi:',
+  eraserMessage: 'Cire fale-falen waya',
   languageMessage: 'Zaɓi yare',
   lightModeMessage: 'Canja zuwa yanayin {duhu|haske}',
   homeMessage: 'Sabunta ba tare da bayanan da aka riga aka ɗora ba',

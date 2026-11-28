@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Izađi iz načina mozaika',
   mosaicIntro: 'Dovrši aktivnosti i osvoji pločice.',
   mosaicOptionsPrompt: 'Opcije boja:',
+  eraserMessage: 'Ukloni pločicu',
   languageMessage: 'Odaberite jezik',
   lightModeMessage: 'Prebaci na {tamni|svijetli} način',
   homeMessage: 'Osvježi bez unaprijed učitanih podataka',

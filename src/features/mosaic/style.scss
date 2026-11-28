@@ -27,6 +27,19 @@
         outline: size.$focus solid color.$ink;
         pointer-events: none;
       }
+
+      &--eraser {
+        background: transparent;
+        color: color.$pencil;
+        display: grid;
+        place-items: center;
+
+        .icon {
+          display: block;
+          height: size.$text;
+          width: size.$text;
+        }
+      }
     }
   }
 
@@ -39,7 +52,7 @@
       touch-action: none;
 
       &.mosaic-grid--editable .button {
-        cursor: pointer;
+        cursor: crosshair;
         pointer-events: auto;
       }
     }

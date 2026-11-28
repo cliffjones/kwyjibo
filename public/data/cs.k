@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Ukončit režim mozaiky',
   mosaicIntro: 'Plněním aktivit získáte dlaždice.',
   mosaicOptionsPrompt: 'Možnosti barev:',
+  eraserMessage: 'Odebrat dlaždici',
   languageMessage: 'Vyberte jazyk',
   lightModeMessage: 'Přepnout na {tmavý|světlý} režim',
   homeMessage: 'Obnovit bez předem načtených dat',

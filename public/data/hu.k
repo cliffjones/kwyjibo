@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Kilépés a mozaik módból',
   mosaicIntro: 'Teljesíts tevékenységeket csempékért.',
   mosaicOptionsPrompt: 'Színbeállítások:',
+  eraserMessage: 'Csempe eltávolítása',
   languageMessage: 'Válasszon nyelvet',
   lightModeMessage: 'Váltás {sötét|világos} módra',
   homeMessage: 'Frissítés előre betöltött adatok nélkül',

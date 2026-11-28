@@ -8,6 +8,7 @@
   mosaicCloseHint: 'ออกจากโหมดโมเสก',
   mosaicIntro: 'ทำกิจกรรมให้เสร็จเพื่อรับแผ่นกระเบื้อง',
   mosaicOptionsPrompt: 'ตัวเลือกสี:',
+  eraserMessage: 'ลบกระเบื้องหนึ่งแผ่น',
   languageMessage: 'เลือกภาษา',
   lightModeMessage: 'เปลี่ยนเป็นโหมด{มืด|สว่าง}',
   homeMessage: 'รีเฟรชโดยไม่มีข้อมูลที่โหลดไว้ล่วงหน้า',

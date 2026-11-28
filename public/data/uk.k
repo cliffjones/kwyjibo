@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Вийти з режиму мозаїки',
   mosaicIntro: 'Виконуйте завдання, щоб отримувати плитки.',
   mosaicOptionsPrompt: 'Варіанти кольорів:',
+  eraserMessage: 'Видалити плитку',
   languageMessage: 'Виберіть мову',
   lightModeMessage: 'Перемкнути на {темний|світлий} режим',
   homeMessage: 'Оновити без попередньо завантажених даних',

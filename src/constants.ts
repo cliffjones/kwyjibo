@@ -20,6 +20,7 @@ export const LANG = {
   mosaicCloseHint: 'Exit mosaic mode',
   mosaicIntro: 'Complete activities to earn tiles.',
   mosaicOptionsPrompt: 'Color options:',
+  eraserMessage: 'Remove a tile',
   languageMessage: 'Choose your language',
   lightModeMessage: 'Switch to {dark|light} mode',
   homeMessage: 'Refresh with no preloaded data',

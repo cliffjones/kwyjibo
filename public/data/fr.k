@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Quitter le mode mosaïque',
   mosaicIntro: 'Terminez des activités pour gagner des carreaux.',
   mosaicOptionsPrompt: 'Options de couleur :',
+  eraserMessage: 'Retirer une tuile',
   languageMessage: 'Choisissez votre langue',
   lightModeMessage: 'Passer en mode {sombre|clair}',
   homeMessage: 'Actualiser sans données préchargées',

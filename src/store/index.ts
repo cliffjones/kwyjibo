@@ -1,4 +1,5 @@
 import { combineReducers, configureStore, createAction, createAsyncThunk, createReducer } from '@reduxjs/toolkit';
+import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS, MOSAIC_ERASER_COLOR } from '../features/mosaic/constants';
 import { getNextId } from '../processing/get-next-id';
 import { getTime } from '../processing/get-time';
 import { loadItems } from '../processing/load-items';
@@ -15,7 +16,6 @@ import { persistState } from './persist-state';
 import { saveMosaic } from './save-mosaic';
 import { saveProgress } from './save-progress';
 import type { AppState, MosaicState, ProgressState } from './types';
-import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS } from '../features/mosaic/constants';
 
 const ACTIVE_WINDOW_MS = 48 * 60 * 60 * 1000;
 const isValidRating = (rating: number) => rating >= 1 && rating <= 5;
@@ -43,7 +43,7 @@ const createMosaicReducer = (initialState: MosaicState) =>
   createReducer(initialState, (builder) => {
     builder
       .addCase(setMosaicColor, (state, action) => {
-        if (state.colorOptions.includes(action.payload)) {
+        if (action.payload === MOSAIC_ERASER_COLOR || state.colorOptions.includes(action.payload)) {
           state.currentColor = action.payload;
         }
       })
@@ -52,9 +52,15 @@ const createMosaicReducer = (initialState: MosaicState) =>
         if (colorOptions.length < MIN_MOSAIC_COLOR_OPTIONS) {
           return;
         }
-        state.tiles[action.payload.tileKey] = state.currentColor;
+        if (state.currentColor === MOSAIC_ERASER_COLOR) {
+          delete state.tiles[action.payload.tileKey];
+        } else {
+          state.tiles[action.payload.tileKey] = state.currentColor;
+        }
         state.colorOptions = colorOptions;
-        state.currentColor = colorOptions[0];
+        if (state.currentColor !== MOSAIC_ERASER_COLOR) {
+          state.currentColor = colorOptions[0];
+        }
       });
   });
 

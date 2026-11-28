@@ -8,6 +8,7 @@
   mosaicCloseHint: '退出拼贴画模式',
   mosaicIntro: '完成活动即可获得拼块。',
   mosaicOptionsPrompt: '颜色选项：',
+  eraserMessage: '移除一个拼块',
   languageMessage: '选择语言',
   lightModeMessage: '切换到{深色|浅色}模式',
   homeMessage: '不使用预加载数据刷新',

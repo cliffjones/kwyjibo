@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Ieși din modul mozaic',
   mosaicIntro: 'Finalizează activități pentru a câștiga piese.',
   mosaicOptionsPrompt: 'Opțiuni de culoare:',
+  eraserMessage: 'Elimină o piesă',
   languageMessage: 'Alegeți limba',
   lightModeMessage: 'Schimbați la modul {întunecat|luminos}',
   homeMessage: 'Reîmprospătați fără date preîncărcate',

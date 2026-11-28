@@ -8,6 +8,7 @@
   mosaicCloseHint: 'ከሞዛይክ ሁነታ ውጣ',
   mosaicIntro: 'ሰቆችን ለማግኘት እንቅስቃሴዎችን ያጠናቅቁ።',
   mosaicOptionsPrompt: 'የቀለም አማራጮች፡',
+  eraserMessage: 'አንድ ሰቆች ያስወግዱ',
   languageMessage: 'ቋንቋዎን ይምረጡ',
   lightModeMessage: 'ወደ {ጨለማ|ብርሃን} ሁነታ ቀይር',
   homeMessage: 'አስቀድሞ የተጫነ ውሂብ ሳይኖር እንደገና አድስ',

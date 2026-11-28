@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Zamknij tryb mozaiki',
   mosaicIntro: 'Wykonuj aktywności, aby zdobywać kafelki.',
   mosaicOptionsPrompt: 'Opcje kolorów:',
+  eraserMessage: 'Usuń kafelek',
   languageMessage: 'Wybierz język',
   lightModeMessage: 'Przełącz na tryb {ciemny|jasny}',
   homeMessage: 'Odśwież bez wstępnie załadowanych danych',

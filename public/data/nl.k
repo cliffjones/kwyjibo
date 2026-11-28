@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Mozaïekmodus afsluiten',
   mosaicIntro: 'Voltooi activiteiten om tegels te verdienen.',
   mosaicOptionsPrompt: 'Kleuropties:',
+  eraserMessage: 'Een tegel verwijderen',
   languageMessage: 'Kies je taal',
   lightModeMessage: 'Overschakelen naar de {donkere|lichte} modus',
   homeMessage: 'Vernieuwen zonder vooraf geladen gegevens',

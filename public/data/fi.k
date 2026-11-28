@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Poistu mosaiikkinäkymästä',
   mosaicIntro: 'Suorita aktiviteetteja ansaitaksesi laattoja.',
   mosaicOptionsPrompt: 'Värivaihtoehdot:',
+  eraserMessage: 'Poista laatta',
   languageMessage: 'Valitse kieli',
   lightModeMessage: 'Vaihda {tummaan|vaaleaan} tilaan',
   homeMessage: 'Päivitä ilman esiladattuja tietoja',

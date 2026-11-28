@@ -157,12 +157,48 @@ describe('Mosaic', () => {
     );
 
     const options = container.querySelectorAll('.mosaic-options button');
-    expect(options).toHaveLength(2);
+    expect(options).toHaveLength(3);
     expect(options[0]).toHaveClass('button--selected');
     expect(options[1]).not.toHaveClass('button--selected');
     fireEvent.click(options[1]);
     expect(store.getState().mosaic.currentColor).toBe('#222222');
+    const eraseOption = screen.getByRole('button', { name: 'Remove a tile' });
+    expect(eraseOption.querySelector('svg')).toBeInTheDocument();
+    fireEvent.click(eraseOption);
+    expect(store.getState().mosaic.currentColor).toBe('transparent');
+    expect(eraseOption).toHaveClass('button--selected');
+    expect(store.getState().mosaic.colorOptions).toEqual(['#111111', '#222222', '#333333', '#444444']);
     vi.useRealTimers();
+  });
+
+  it('removes a tile when the transparent swatch is selected', () => {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        pointBalance: 1,
+        mosaic: {
+          tiles: { '0,0': '#123456' },
+          currentColor: '#abcdef',
+          colorOptions: ['#abcdef'],
+        },
+      }),
+    );
+    const store = createAppStore('/mosaic-erase');
+    const { container } = render(
+      <Provider store={store}>
+        <Mosaic editable />
+      </Provider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove a tile' }));
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-mosaic-tile="0,0"]')!);
+
+    expect(store.getState().mosaic.tiles).toEqual({});
+    expect(store.getState().mosaic.currentColor).toBe('transparent');
+    expect(screen.getByRole('button', { name: 'Remove a tile' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Remove a tile' })).toHaveClass('button--selected');
+    expect(store.getState().pointBalance).toBe(0);
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}').mosaic.tiles).toEqual({});
   });
 
   it('is read-only without hover or drag previews when no tile is available', () => {

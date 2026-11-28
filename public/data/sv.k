@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Avsluta mosaikläget',
   mosaicIntro: 'Slutför aktiviteter för att tjäna brickor.',
   mosaicOptionsPrompt: 'Färgalternativ:',
+  eraserMessage: 'Ta bort en bricka',
   languageMessage: 'Välj språk',
   lightModeMessage: 'Byt till {mörkt|ljust} läge',
   homeMessage: 'Uppdatera utan förladdade data',

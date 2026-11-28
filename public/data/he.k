@@ -8,6 +8,7 @@
   mosaicCloseHint: 'יציאה ממצב פסיפס',
   mosaicIntro: 'השלימו פעילויות כדי להרוויח אריחים.',
   mosaicOptionsPrompt: 'אפשרויות צבע:',
+  eraserMessage: 'הסר אריח',
   languageMessage: 'בחרו שפה',
   lightModeMessage: 'מעבר למצב {כהה|בהיר}',
   homeMessage: 'רענון ללא נתונים שנטענו מראש',

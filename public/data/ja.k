@@ -8,6 +8,7 @@
   mosaicCloseHint: 'モザイクモードを終了',
   mosaicIntro: 'タイルを獲得するには活動を完了してください。',
   mosaicOptionsPrompt: '色のオプション：',
+  eraserMessage: 'タイルを削除',
   languageMessage: '言語を選択',
   lightModeMessage: '{ダーク|ライト}モードに切り替え',
   homeMessage: '事前読み込みデータなしで再読み込み',

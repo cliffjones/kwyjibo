@@ -8,6 +8,7 @@
   mosaicCloseHint: 'موزیک موڈ سے باہر نکلیں',
   mosaicIntro: 'ٹائل حاصل کرنے کے لیے سرگرمیاں مکمل کریں۔',
   mosaicOptionsPrompt: 'رنگ کے اختیارات:',
+  eraserMessage: 'ایک ٹائل ہٹائیں',
   languageMessage: 'اپنی زبان منتخب کریں',
   lightModeMessage: '{گہرے|ہلکے} موڈ پر جائیں',
   homeMessage: 'پہلے سے لوڈ کیے گئے ڈیٹا کے بغیر دوبارہ لوڈ کریں',

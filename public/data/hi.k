@@ -8,6 +8,7 @@
   mosaicCloseHint: 'मोज़ेक मोड से बाहर निकलें',
   mosaicIntro: 'टाइल पाने के लिए गतिविधियाँ पूरी करें।',
   mosaicOptionsPrompt: 'रंग विकल्प:',
+  eraserMessage: 'एक टाइल हटाएँ',
   languageMessage: 'अपनी भाषा चुनें',
   lightModeMessage: '{डार्क|लाइट} मोड पर जाएँ',
   homeMessage: 'पहले से लोड किए गए डेटा के बिना फिर से लोड करें',

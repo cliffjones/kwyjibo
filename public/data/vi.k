@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Thoát chế độ tranh ghép',
   mosaicIntro: 'Hoàn thành hoạt động để nhận ô.',
   mosaicOptionsPrompt: 'Tùy chọn màu:',
+  eraserMessage: 'Xóa một ô',
   languageMessage: 'Chọn ngôn ngữ',
   lightModeMessage: 'Chuyển sang chế độ {tối|sáng}',
   homeMessage: 'Tải lại mà không dùng dữ liệu tải sẵn',

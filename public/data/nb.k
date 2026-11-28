@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Avslutt mosaikkmodus',
   mosaicIntro: 'Fullfør aktiviteter for å tjene brikker.',
   mosaicOptionsPrompt: 'Fargevalg:',
+  eraserMessage: 'Fjern en brikke',
   languageMessage: 'Velg språk',
   lightModeMessage: 'Bytt til {mørk|lys} modus',
   homeMessage: 'Oppdater uten forhåndslastede data',

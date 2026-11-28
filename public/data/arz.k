@@ -8,6 +8,7 @@
   mosaicCloseHint: 'اخرج من وضع الفسيفساء',
   mosaicIntro: 'كمّل الأنشطة عشان تكسب بلاطات.',
   mosaicOptionsPrompt: 'اختيارات الألوان:',
+  eraserMessage: 'شيل بلاطة',
   languageMessage: 'اختار لغتك',
   lightModeMessage: 'حوّل للوضع {الداكن|الفاتح}',
   homeMessage: 'إعادة التحميل من غير بيانات محمّلة مسبقًا',

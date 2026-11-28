@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Išeiti iš mozaikos režimo',
   mosaicIntro: 'Atlik veiklas ir gauk plytelių.',
   mosaicOptionsPrompt: 'Spalvų parinktys:',
+  eraserMessage: 'Pašalinti plytelę',
   languageMessage: 'Pasirinkite kalbą',
   lightModeMessage: 'Perjungti į {tamsų|šviesų} režimą',
   homeMessage: 'Atnaujinti be iš anksto įkeltų duomenų',

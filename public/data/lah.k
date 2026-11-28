@@ -8,6 +8,7 @@
   mosaicCloseHint: 'موزیک موڈ توں باہر نکلو',
   mosaicIntro: 'ٹائل حاصل کرن لئی سرگرمیاں پوری کرو۔',
   mosaicOptionsPrompt: 'رنگ دے اختیار:',
+  eraserMessage: 'اک ٹائل ہٹاؤ',
   languageMessage: 'اپنی زبان چنو',
   lightModeMessage: '{تاریک|روشن} موڈ وچ بدلو',
   homeMessage: 'پہلاں لوڈ کیتے ڈیٹا توں بغیر تازہ کرو',

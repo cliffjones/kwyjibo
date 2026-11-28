@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Comot from mosaic mode',
   mosaicIntro: 'Do activities make you earn tiles.',
   mosaicOptionsPrompt: 'Color options:',
+  eraserMessage: 'Remove one tile',
   languageMessage: 'Choose ya language',
   lightModeMessage: 'Change to {dark|light} mode',
   homeMessage: 'Reload am without data wey dem don load before',

@@ -8,6 +8,7 @@
   mosaicCloseHint: '모자이크 모드 종료',
   mosaicIntro: '타일을 얻으려면 활동을 완료하세요.',
   mosaicOptionsPrompt: '색상 옵션:',
+  eraserMessage: '타일 제거',
   languageMessage: '언어 선택',
   lightModeMessage: '{어두운|밝은} 모드로 전환',
   homeMessage: '미리 불러온 데이터 없이 새로고침',

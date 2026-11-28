@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Esci dalla modalità mosaico',
   mosaicIntro: 'Completa le attività per ottenere tessere.',
   mosaicOptionsPrompt: 'Opzioni colore:',
+  eraserMessage: 'Rimuovi una tessera',
   languageMessage: 'Scegli la tua lingua',
   lightModeMessage: 'Passa alla modalità {scura|chiara}',
   homeMessage: 'Ricarica senza dati precaricati',

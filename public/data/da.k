@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Afslut mosaiktilstand',
   mosaicIntro: 'Gennemfør aktiviteter for at optjene felter.',
   mosaicOptionsPrompt: 'Farvevalg:',
+  eraserMessage: 'Fjern en flise',
   languageMessage: 'Vælg sprog',
   lightModeMessage: 'Skift til {mørk|lys} tilstand',
   homeMessage: 'Opdater uden forudindlæste data',

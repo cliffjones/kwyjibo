@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Mozaik modundan çık',
   mosaicIntro: 'Taş kazanmak için etkinlikleri tamamla.',
   mosaicOptionsPrompt: 'Renk seçenekleri:',
+  eraserMessage: 'Bir taşı kaldır',
   languageMessage: 'Dilinizi seçin',
   lightModeMessage: '{Koyu|Açık} moda geç',
   homeMessage: 'Önceden yüklenmiş veriler olmadan yenile',

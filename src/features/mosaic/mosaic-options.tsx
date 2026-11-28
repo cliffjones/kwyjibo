@@ -3,7 +3,8 @@ import { countDaysSince } from '../../processing/count-days-since';
 import { getField } from '../../processing/get-field';
 import { setMosaicColor, type AppDispatch, type RootState } from '../../store';
 import { Button } from '../../ui/button';
-import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS } from './constants';
+import { Icon } from '../../ui/icon';
+import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS, MOSAIC_ERASER_COLOR } from './constants';
 
 export const MosaicOptions = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -32,6 +33,14 @@ export const MosaicOptions = () => {
           {color}
         </Button>
       ))}
+      <Button
+        aria-pressed={currentColor === MOSAIC_ERASER_COLOR}
+        onClick={() => dispatch(setMosaicColor(MOSAIC_ERASER_COLOR))}
+        title={getField(configData, 'eraserMessage')}
+        variant={currentColor === MOSAIC_ERASER_COLOR ? 'eraser selected' : 'eraser'}
+      >
+        <Icon name="x" />
+      </Button>
     </div>
   );
 };

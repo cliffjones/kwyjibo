@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Metu saka mode mozaik',
   mosaicIntro: 'Rampungna kegiatan kanggo entuk ubin.',
   mosaicOptionsPrompt: 'Pilihan warna:',
+  eraserMessage: 'Busak ubin',
   languageMessage: 'Pilih basa sampeyan',
   lightModeMessage: 'Ganti menyang mode {peteng|padhang}',
   homeMessage: 'Muat maneh tanpa data sing wis dimuat',

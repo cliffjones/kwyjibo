@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Изход от режима на мозайка',
   mosaicIntro: 'Изпълнявай дейности, за да печелиш плочки.',
   mosaicOptionsPrompt: 'Цветови опции:',
+  eraserMessage: 'Премахни плочка',
   languageMessage: 'Изберете език',
   lightModeMessage: 'Превключване към {тъмен|светъл} режим',
   homeMessage: 'Обновяване без предварително заредени данни',

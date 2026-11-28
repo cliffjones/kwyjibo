@@ -8,6 +8,7 @@
   mosaicCloseHint: 'মোজাইক মোড থেকে বের হন',
   mosaicIntro: 'টাইল পেতে কার্যকলাপ সম্পন্ন করুন।',
   mosaicOptionsPrompt: 'রঙের বিকল্প:',
+  eraserMessage: 'একটি টাইল সরান',
   languageMessage: 'আপনার ভাষা বেছে নিন',
   lightModeMessage: '{গাঢ়|হালকা} মোডে যান',
   homeMessage: 'আগে থেকে লোড করা ডেটা ছাড়া আবার লোড করুন',

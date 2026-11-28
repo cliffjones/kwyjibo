@@ -8,6 +8,7 @@
   mosaicCloseHint: 'Eliri el mozaika reĝimo',
   mosaicIntro: 'Kompletigu agadojn por gajni kahelojn.',
   mosaicOptionsPrompt: 'Koloraj opcioj:',
+  eraserMessage: 'Forigi kahelon',
   languageMessage: 'Elektu vian lingvon',
   lightModeMessage: 'Ŝanĝi al {Malhela|Hela} reĝimo',
   homeMessage: 'Reŝargi sen antaŭŝargitaj datumoj',
