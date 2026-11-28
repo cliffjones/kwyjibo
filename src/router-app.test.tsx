@@ -54,7 +54,7 @@ describe('RouterApp', () => {
     );
 
     render(<RouterApp />);
-    expect(screen.getByText('Loading…')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Loading…');
 
     resolveItems([{} as ConfigData, ...items]);
     expect(await screen.findByRole('heading', { name: 'Kwyjibo' })).toBeInTheDocument();

@@ -52,6 +52,21 @@ describe('Card', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('gives the share button an accessible name', () => {
+    const onShare = vi.fn();
+    render(<Card shareHint="Copy mosaic link" onShare={onShare} />, { wrapper: createWrapper() });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy mosaic link' }));
+
+    expect(onShare).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives the rating indicator an accessible name', () => {
+    render(<Card rating={3} />, { wrapper: createWrapper() });
+
+    expect(screen.getByRole('img', { name: 'Last rating for this card: 50%' })).toBeInTheDocument();
+  });
+
   it('uses a content gap for exactly three spaces', () => {
     render(<Card content="Line one.   New paragraph." />, { wrapper: createWrapper() });
 

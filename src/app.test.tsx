@@ -95,6 +95,16 @@ describe('App', () => {
     expect(store.getState().kwyjibo.customData).toBe('# New topic\n\nNew task.');
   });
 
+  it('uses the donation message as the accessible name of the footer link', () => {
+    const store = createAppStore('/footer-accessibility', { donationMessage: 'Support this project' });
+    renderApp('/footer-accessibility', store);
+
+    expect(screen.getByRole('link', { name: 'Support this project' })).toHaveAttribute(
+      'href',
+      'https://ko-fi.com/cliff',
+    );
+  });
+
   it('renders the reset confirmation and dispatches reset when accepted', async () => {
     mockedLoadItems.mockResolvedValue([{}]);
     const store = createAppStore('/test');
@@ -153,7 +163,7 @@ describe('App', () => {
         type: ITEM_TYPES.input,
         topic: 'Math',
         task: 'Enter the answer.',
-        solution: 'Answer',
+        solution: '',
         responses: [],
         rating: 0,
       },
@@ -162,7 +172,10 @@ describe('App', () => {
 
     renderApp('/input-answer', store);
 
-    const answerInput = screen.getByRole('textbox', { name: 'Answer' });
+    const answerInput = screen.getByRole('textbox', { name: 'Enter the answer.' });
+    const taskId = answerInput.getAttribute('aria-labelledby');
+    expect(taskId).toBeTruthy();
+    expect(document.getElementById(taskId ?? '')).toHaveTextContent('Enter the answer.');
     fireEvent.change(answerInput, { target: { value: '42' } });
     fireEvent.click(screen.getByTitle('Pretty much.'));
 
@@ -170,7 +183,7 @@ describe('App', () => {
       response: '42',
       rating: 4,
     });
-    expect(screen.getByRole('textbox', { name: 'Answer' })).toHaveValue('');
+    expect(screen.getByRole('textbox', { name: 'Enter the answer.' })).toHaveValue('');
   });
 
   it('records the selected quiz response in rating history', () => {

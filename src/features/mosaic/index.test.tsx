@@ -1,4 +1,4 @@
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { createAppStore } from '../../store';
 import { STORAGE_KEY } from '../../store/constants';
@@ -25,6 +25,9 @@ describe('Mosaic', () => {
 
     const rows = container.querySelectorAll('.mosaic-grid-row');
     expect(container.querySelector('.mosaic-options')).toHaveTextContent('Choose a tile color:');
+    expect(screen.getByRole('group', { name: 'Choose a tile color:' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Your Mosaic' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '1, 1' })).toBeInTheDocument();
     expect(rows).toHaveLength(MOSAIC_GRID_SIZE);
 
     rows.forEach((row, index) => {

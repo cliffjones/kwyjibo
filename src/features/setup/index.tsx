@@ -1,6 +1,6 @@
 import { type ChangeEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { LANG } from '../../constants';
+import { getField } from '../../processing/get-field';
 import { hasRemoteBlock } from '../../processing/has-remote-block';
 import { parseCustomData } from '../../processing/parse-custom-data';
 import { parseFileData } from '../../processing/parse-file-data';
@@ -53,9 +53,9 @@ export const Setup = ({
   };
 
   return (
-    <Card heading={configData.heading || LANG.heading} intro={configData.intro}>
+    <Card heading={getField(configData, 'heading')} intro={configData.intro}>
       {availableTopics.length ? (
-        <OptionList label={configData.preloadedDataHeading || LANG.preloadedDataHeading}>
+        <OptionList label={getField(configData, 'preloadedDataHeading')}>
           {availableTopics.map((topic) => {
             let itemCountText = '';
             if (itemCounts[topic] > 1) {
@@ -76,8 +76,8 @@ export const Setup = ({
 
       <Input
         variant="long"
-        label={configData.customDataHeading || LANG.customDataHeading}
-        placeholder={configData.customDataPlaceholder || LANG.customDataPlaceholder}
+        label={getField(configData, 'customDataHeading')}
+        placeholder={getField(configData, 'customDataPlaceholder')}
         value={customData}
         onChange={handleTextChange}
       />
@@ -85,7 +85,7 @@ export const Setup = ({
       <ButtonSet>
         <Button disabled={!selectedTopics.length && !customData} onClick={handleStartDeck}>
           <Icon name="point-right" />
-          {configData.startButton || LANG.startButton}
+          {getField(configData, 'startButton')}
         </Button>
       </ButtonSet>
     </Card>

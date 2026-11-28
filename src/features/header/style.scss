@@ -80,6 +80,11 @@
       animation: header-toolbar-rating 2s ease-out forwards;
       height: size.$text;
       width: size.$text;
+
+      > :first-child {
+        height: 100%;
+        width: 100%;
+      }
     }
   }
 

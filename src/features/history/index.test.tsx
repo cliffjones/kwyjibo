@@ -84,6 +84,7 @@ describe('History', () => {
     );
 
     expect(screen.getByRole('heading', { name: 'Your Activity' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Your Activity' })).toBeInTheDocument();
     const plottedPoints = JSON.parse(screen.getByTestId('history-chart').textContent ?? '[]');
     const time = store.getState().kwyjibo.history[0].time;
     expect(plottedPoints).toEqual([{ x: time, y: 75, tooltipLabels: ['75%'] }]);

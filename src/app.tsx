@@ -1,7 +1,7 @@
-import { Suspense, lazy, useState, type ChangeEvent } from 'react';
+import { Suspense, lazy, useId, useState, type ChangeEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { LANG, MOSAIC_PATH } from './constants';
+import { MOSAIC_PATH } from './constants';
 import { Card } from './features/card';
 import { Footer } from './features/footer';
 import { Header } from './features/header';
@@ -13,6 +13,7 @@ import { Rating } from './features/rating';
 import { Setup } from './features/setup';
 import { getResults } from './get-results';
 import { ITEM_TYPES, K_DELIMS } from './processing/constants';
+import { getField } from './processing/get-field';
 import { getTime } from './processing/get-time';
 import { sortResponses } from './processing/sort-responses';
 import { reset, respond, setCustomData, type AppDispatch, type RootState } from './store';
@@ -28,6 +29,8 @@ const History = lazy(() => import('./features/history').then(({ History }) => ({
 export const App = ({ path }: { path: string }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
+
+  const taskLabelId = useId();
 
   const initializing = useSelector((state: RootState) => state.kwyjibo.initializing);
   const customData = useSelector((state: RootState) => state.kwyjibo.customData);
@@ -117,8 +120,8 @@ export const App = ({ path }: { path: string }) => {
         <>
           {sharedMosaicCode && (
             <Card
-              heading={configData.sharedMosaicHeading || LANG.sharedMosaicHeading}
-              closeHint={configData.mosaicCloseHint || LANG.mosaicCloseHint}
+              heading={getField(configData, 'sharedMosaicHeading')}
+              closeHint={getField(configData, 'mosaicCloseHint')}
               onClose={() => hideMosaic(path, navigate)}
             >
               <Mosaic code={sharedMosaicCode} />
@@ -126,11 +129,11 @@ export const App = ({ path }: { path: string }) => {
           )}
 
           <Card
-            heading={configData.mosaicHeading || LANG.mosaicHeading}
-            intro={mosaicEditable ? undefined : configData.mosaicIntro || LANG.mosaicIntro}
-            shareHint={configData.mosaicShareHint || LANG.mosaicShareHint}
+            heading={getField(configData, 'mosaicHeading')}
+            intro={mosaicEditable ? undefined : getField(configData, 'mosaicIntro')}
+            shareHint={getField(configData, 'mosaicShareHint')}
             onShare={shareMosaic}
-            closeHint={configData.mosaicCloseHint || LANG.mosaicCloseHint}
+            closeHint={getField(configData, 'mosaicCloseHint')}
             onClose={() => hideMosaic(path, navigate)}
           >
             <Mosaic editable={mosaicEditable} />
@@ -152,21 +155,26 @@ export const App = ({ path }: { path: string }) => {
               ) : null}
             </>
           ) : confirmingReset ? (
-            <Card heading={configData.resetConfirmation || LANG.resetConfirmation}>
+            <Card heading={getField(configData, 'resetConfirmation')}>
               <ButtonSet>
                 <Button variant="yes" onClick={handleReset}>
                   <Icon name="check" />
-                  {configData.yesButton || LANG.yesButton}
+                  {getField(configData, 'yesButton')}
                 </Button>
                 <Button variant="no" onClick={cancelReset}>
                   <Icon name="x" />
-                  {configData.noButton || LANG.noButton}
+                  {getField(configData, 'noButton')}
                 </Button>
               </ButtonSet>
             </Card>
           ) : remainingIds.length && currentItem ? (
             <>
-              <Card content={currentItem.task} topic={currentItem.topic} rating={currentItem.rating}>
+              <Card
+                content={currentItem.task}
+                contentId={taskLabelId}
+                topic={currentItem.topic}
+                rating={currentItem.rating}
+              >
                 {currentItem.type === ITEM_TYPES.quiz && sortedResponses.length ? (
                   <ButtonSet variant="responses">
                     {sortedResponses.map((response, index) => (
@@ -182,6 +190,7 @@ export const App = ({ path }: { path: string }) => {
                   <>
                     <Input
                       label={currentItem.solution}
+                      aria-labelledby={currentItem.solution ? undefined : taskLabelId}
                       value={inputValue}
                       onChange={({ target: { value } }: ChangeEvent<HTMLInputElement>) => setInputValue(value)}
                     />
@@ -197,7 +206,7 @@ export const App = ({ path }: { path: string }) => {
                     <ButtonSet>
                       <Button onClick={handleReveal}>
                         <Icon name="point-down" />
-                        {configData.revealButton || LANG.revealButton}
+                        {getField(configData, 'revealButton')}
                       </Button>
                     </ButtonSet>
                   )
@@ -217,7 +226,7 @@ export const App = ({ path }: { path: string }) => {
               <ButtonSet>
                 <Button onClick={handleReset}>
                   <Icon name="reset" />
-                  {configData.resetButton || LANG.resetButton}
+                  {getField(configData, 'resetButton')}
                 </Button>
               </ButtonSet>
             </Card>

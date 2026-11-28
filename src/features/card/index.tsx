@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { useSelector } from 'react-redux';
-import { LANG } from '../../constants';
+import { getField } from '../../processing/get-field';
 import { ratingToPercent } from '../../processing/rating-to-percent';
 import { RootState } from '../../store';
+import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';
 import { Content } from '../../ui/content';
 import { Icon } from '../../ui/icon';
@@ -16,6 +17,7 @@ export const Card = ({
   heading,
   intro,
   content,
+  contentId,
   rating,
   topic,
   shareHint,
@@ -27,6 +29,7 @@ export const Card = ({
   heading?: string;
   intro?: string;
   content?: string;
+  contentId?: string;
   rating?: number;
   topic?: string;
   shareHint?: string;
@@ -47,26 +50,25 @@ export const Card = ({
           </div>
         ) : null}
         {validRating ? (
-          <div className="card-rating">
-            <div
-              className={`icon-dot icon-dot--${faceNumberToName(validRating)}`}
-              title={`${configData.lastRatingMessage || LANG.lastRatingMessage} ${ratingToPercent(validRating)}%`}
-            >
-              <Icon name={RATING_ICONS[Math.floor(validRating) - 1]} />
-            </div>
-          </div>
+          <Box
+            variant={`icon ${faceNumberToName(validRating)}-face`}
+            role="img"
+            title={`${getField(configData, 'lastRatingMessage')} ${ratingToPercent(validRating)}%`}
+          >
+            <Icon name={RATING_ICONS[Math.floor(validRating) - 1]} />
+          </Box>
         ) : null}
       </div>
 
       <div className="card-toolbar card-toolbar--right" dir="ltr">
         {onShare ? (
-          <Button variant="text" onClick={onShare} title={shareHint}>
+          <Button variant="text" onClick={onShare} title={shareHint || getField(configData, 'mosaicShareHint')}>
             <Icon name="share" />
           </Button>
         ) : null}
 
         {onClose ? (
-          <Button variant="text" onClick={onClose} title={closeHint}>
+          <Button variant="text" onClick={onClose} title={closeHint || getField(configData, 'mosaicCloseHint')}>
             <Icon name="x" />
           </Button>
         ) : null}
@@ -77,7 +79,7 @@ export const Card = ({
       {intro ? <Content text={intro} /> : null}
 
       {content ? (
-        <div style={{ fontSize: getTextSize(content) }}>
+        <div id={contentId} style={{ fontSize: getTextSize(content) }}>
           <Content text={content} />
         </div>
       ) : null}

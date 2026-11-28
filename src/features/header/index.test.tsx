@@ -125,10 +125,11 @@ describe('Header', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('link', { name: 'Kwyjibo' })).toHaveAttribute('title', 'Return home');
+    expect(screen.getByRole('link', { name: 'Return home' })).toHaveAttribute('title', 'Return home');
+    expect(screen.getByRole('button', { name: 'Open mosaic' })).toBeInTheDocument();
     expect(screen.getByTitle('Use Light theme')).toBeInTheDocument();
     expect(screen.getByTitle('Open mosaic')).toBeInTheDocument();
-    expect(screen.getByTitle('Activity streak')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Activity streak: 3' })).toBeInTheDocument();
     expect(screen.getByTitle('Custom rating: 100%')).toBeInTheDocument();
     expect(screen.getByTitle('Restart deck')).toBeInTheDocument();
   });

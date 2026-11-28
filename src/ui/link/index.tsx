@@ -6,6 +6,8 @@ export const Link = ({
   variant,
   children,
   href,
+  title,
+  'aria-label': ariaLabel,
   ...props
 }: AnchorHTMLAttributes<HTMLAnchorElement> & { variant?: string }) => {
   const isExternal = href?.startsWith('http');
@@ -16,6 +18,8 @@ export const Link = ({
     <a
       className={getClassString('link', isExternal ? [variant, 'external'].filter(Boolean).join(' ') : variant)}
       href={href}
+      title={title}
+      aria-label={ariaLabel ?? title}
       {...props}
     >
       {children}

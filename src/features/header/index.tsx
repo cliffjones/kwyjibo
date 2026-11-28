@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
-import { ALTERNATION_PATTERN, DEFAULT_LANG, LANG, PLACEHOLDER_PATTERN } from '../../constants';
+import { ALTERNATION_PATTERN, DEFAULT_LANG, PLACEHOLDER_PATTERN } from '../../constants';
 import { showMosaic } from '../../features/mosaic/show-mosaic';
 import { countDaysSince } from '../../processing/count-days-since';
+import { getField } from '../../processing/get-field';
 import { ratingToPercent } from '../../processing/rating-to-percent';
 import { setLightMode, type AppDispatch, type RootState } from '../../store';
+import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';
 import { Icon } from '../../ui/icon';
 import { faceNumberToName } from '../../ui/icon/face-number-to-name';
@@ -54,14 +56,13 @@ export const Header = ({
   }, [configData.title]);
 
   const ratingFace = lastRating ? faceNumberToName(lastRating) : '';
-
   let remainingMessage;
   if (remainingIds.length === itemCount) {
-    remainingMessage = (configData.cardsLoadedMessage || LANG.cardsLoadedMessage)
+    remainingMessage = getField(configData, 'cardsLoadedMessage')
       .replace(PLACEHOLDER_PATTERN, itemCount.toString())
       .replace(ALTERNATION_PATTERN, itemCount === 1 ? '$1' : '$2');
   } else {
-    remainingMessage = (configData.cardsRemainingMessage || LANG.cardsRemainingMessage)
+    remainingMessage = getField(configData, 'cardsRemainingMessage')
       .replace(PLACEHOLDER_PATTERN, remainingIds.length.toString())
       .replace(PLACEHOLDER_PATTERN, itemCount.toString())
       .replace(ALTERNATION_PATTERN, itemCount === 1 ? '$1' : '$2');
@@ -70,7 +71,7 @@ export const Header = ({
   return (
     <header className="header">
       <h1 className={`header-title${isActive ? ' header-title--active' : ''}`} aria-label="Kwyjibo" dir="ltr">
-        <Link href={`/k/${configData.language ?? ''}`} title={configData.homeMessage || LANG.homeMessage}>
+        <Link href={`/k/${configData.language ?? ''}`} title={getField(configData, 'homeMessage')}>
           <span className="header-title-part">Kwy</span>
           <span className="header-title-part">ji</span>
           <span className="header-title-part">bo</span>
@@ -80,36 +81,38 @@ export const Header = ({
 
       <div className="header-toolbar" dir="ltr">
         <div className="header-toolbar-line">
-          <Button
-            variant="text"
-            onClick={() => showMosaic(path, navigate)}
-            title={configData.mosaicHint || LANG.mosaicHint}
-          >
+          <Button variant="text" onClick={() => showMosaic(path, navigate)} title={getField(configData, 'mosaicHint')}>
             <Icon name="tile" />
             <span className="header-toolbar-text">{Math.floor(pointBalance).toLocaleString()}</span>
           </Button>
 
           {lastRating && ratingFace ? (
-            <div
+            <Box
               key={ratingAnimationKey}
               className="header-toolbar-rating"
-              title={`${configData.ratingMessage || LANG.ratingMessage} ${ratingToPercent(lastRating)}%`}
+              role="img"
+              title={`${getField(configData, 'ratingMessage')} ${ratingToPercent(lastRating)}%`}
             >
-              <div className={`icon-dot icon-dot--${ratingFace}`}>
+              <Box variant={`icon ${ratingFace}-face`}>
                 <Icon name={`face-${ratingFace}` as IconName} />
-              </div>
-            </div>
+              </Box>
+            </Box>
           ) : null}
         </div>
 
         {streak > 1 ? (
           <div className="header-toolbar-line">
-            <div className="header-toolbar-line-unit" title={configData.streakHint || LANG.streakHint}>
-              <span className="icon-box">
+            <Box
+              aria-label={`${getField(configData, 'streakHint')}: ${streak.toLocaleString()}`}
+              className="header-toolbar-line-unit"
+              role="img"
+              title={getField(configData, 'streakHint')}
+            >
+              <Box variant="inline icon">
                 <Icon name="flame" />
-              </span>
+              </Box>
               <span className="header-toolbar-text">{streak.toLocaleString()}</span>
-            </div>
+            </Box>
           </div>
         ) : null}
       </div>
@@ -118,7 +121,7 @@ export const Header = ({
         <div className="header-toolbar-line">
           <Selector
             icon="globe"
-            title={configData.languageMessage || LANG.languageMessage}
+            title={getField(configData, 'languageMessage')}
             onChange={({ currentTarget }) =>
               navigate(currentTarget.value === DEFAULT_LANG ? '/' : `/${currentTarget.value}`)
             }
@@ -134,10 +137,7 @@ export const Header = ({
           <Button
             variant="text"
             onClick={() => dispatch(setLightMode(!lightMode))}
-            title={(configData.lightModeMessage || LANG.lightModeMessage).replace(
-              ALTERNATION_PATTERN,
-              lightMode ? '$1' : '$2',
-            )}
+            title={getField(configData, 'lightModeMessage').replace(ALTERNATION_PATTERN, lightMode ? '$1' : '$2')}
           >
             <Icon name={lightMode ? 'moon' : 'sun'} />
           </Button>
@@ -148,7 +148,7 @@ export const Header = ({
         <div className="header-info">
           {remainingMessage}
           {confirmingReset ? null : (
-            <Button variant="text" onClick={confirmReset} title={configData.resetButton || LANG.resetButton}>
+            <Button variant="text" onClick={confirmReset} title={getField(configData, 'resetButton')}>
               <Icon name="reset" />
             </Button>
           )}

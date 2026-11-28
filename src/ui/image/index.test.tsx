@@ -10,4 +10,14 @@ describe('Image', () => {
     expect(image).toHaveAttribute('alt', 'Kwyjibo logo');
     expect(image).toHaveClass('image', 'image--brand');
   });
+
+  it('uses the title as its accessible name unless overridden', () => {
+    const { rerender } = render(<Image src="/logo.png" alt="Logo" title="Kwyjibo logo" />);
+
+    expect(screen.getByRole('img', { name: 'Kwyjibo logo' })).toBeInTheDocument();
+
+    rerender(<Image src="/logo.png" alt="Logo" title="Kwyjibo logo" aria-label="Application logo" />);
+
+    expect(screen.getByRole('img', { name: 'Application logo' })).toBeInTheDocument();
+  });
 });

@@ -74,7 +74,7 @@ export const RouterApp = () => {
   }, [navigate, path]);
 
   if (!routeLoad || routeLoad.path !== path) {
-    return <div>{LANG.loadingMessage}</div>;
+    return <div role="status">{LANG.loadingMessage}</div>;
   }
 
   if ('error' in routeLoad) {

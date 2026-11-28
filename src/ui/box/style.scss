@@ -1,0 +1,47 @@
+@use '../../style/color';
+@use '../../style/size';
+
+.box {
+  &--icon {
+    height: size.$text;
+    position: relative;
+    width: size.$text;
+
+    .icon {
+      height: 100%;
+      left: 0;
+      position: absolute;
+      top: 0;
+      width: 100%;
+    }
+  }
+
+  &--no-face,
+  &--negative-face,
+  &--neutral-face,
+  &--positive-face,
+  &--yes-face {
+    border-radius: size.$text;
+    color: color.$icon-ink;
+  }
+
+  &--no-face {
+    background: color.$no;
+  }
+
+  &--negative-face {
+    background: color.$negative;
+  }
+
+  &--neutral-face {
+    background: color.$neutral;
+  }
+
+  &--positive-face {
+    background: color.$positive;
+  }
+
+  &--yes-face {
+    background: color.$yes;
+  }
+}

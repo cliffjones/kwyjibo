@@ -22,6 +22,24 @@ describe('Selector', () => {
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
+  it('uses the title as its accessible name unless overridden', () => {
+    const { rerender } = render(
+      <Selector title="Language">
+        <option>English</option>
+      </Selector>,
+    );
+
+    expect(screen.getByRole('combobox', { name: 'Language' })).toBeInTheDocument();
+
+    rerender(
+      <Selector title="Language" aria-label="Choose language">
+        <option>English</option>
+      </Selector>,
+    );
+
+    expect(screen.getByRole('combobox', { name: 'Choose language' })).toBeInTheDocument();
+  });
+
   it('shows an icon button until opened and hides the select after selection', () => {
     const onChange = vi.fn();
     const descriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'showPicker');

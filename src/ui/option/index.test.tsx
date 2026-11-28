@@ -10,4 +10,14 @@ describe('Option', () => {
     fireEvent.click(option);
     expect(onChange).toHaveBeenCalledTimes(1);
   });
+
+  it('uses the title as its accessible name unless overridden', () => {
+    const { rerender } = render(<Option label="Science" title="Include science" />);
+
+    expect(screen.getByRole('checkbox', { name: 'Include science' })).toBeInTheDocument();
+
+    rerender(<Option label="Science" title="Include science" aria-label="Study science" />);
+
+    expect(screen.getByRole('checkbox', { name: 'Study science' })).toBeInTheDocument();
+  });
 });

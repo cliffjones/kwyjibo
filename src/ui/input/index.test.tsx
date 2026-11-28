@@ -22,4 +22,14 @@ describe('Input', () => {
     fireEvent.change(input, { target: { value: 'updated' } });
     expect(onChange).toHaveBeenCalledTimes(1);
   });
+
+  it('uses the title as its accessible name unless overridden', () => {
+    const { rerender } = render(<Input label="Answer" title="Your answer" />);
+
+    expect(screen.getByRole('textbox', { name: 'Your answer' })).toBeInTheDocument();
+
+    rerender(<Input label="Answer" title="Your answer" aria-label="Enter your answer" />);
+
+    expect(screen.getByRole('textbox', { name: 'Enter your answer' })).toBeInTheDocument();
+  });
 });

@@ -11,6 +11,8 @@ export const Selector = ({
   onChange,
   onBlur,
   children,
+  title,
+  'aria-label': ariaLabel,
   ...props
 }: SelectHTMLAttributes<HTMLSelectElement> & { variant?: string; icon?: IconName }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,8 +60,8 @@ export const Selector = ({
       <Button
         variant="text"
         onClick={handleOpen}
-        title={props.title}
-        aria-label={props['aria-label'] ?? props.title}
+        title={title}
+        aria-label={ariaLabel}
         disabled={props.disabled}
       >
         <Icon name={icon} />
@@ -74,6 +76,8 @@ export const Selector = ({
       autoFocus={Boolean(icon)}
       onChange={handleChange}
       onBlur={handleBlur}
+      title={title}
+      aria-label={ariaLabel ?? title}
       {...props}
     >
       {children}

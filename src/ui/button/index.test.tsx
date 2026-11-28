@@ -15,4 +15,14 @@ describe('Button', () => {
     fireEvent.click(button);
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  it('uses the title as its accessible name unless overridden', () => {
+    const { rerender } = render(<Button title="Save item" />);
+
+    expect(screen.getByRole('button', { name: 'Save item' })).toBeInTheDocument();
+
+    rerender(<Button title="Save item" aria-label="Save current item" />);
+
+    expect(screen.getByRole('button', { name: 'Save current item' })).toBeInTheDocument();
+  });
 });

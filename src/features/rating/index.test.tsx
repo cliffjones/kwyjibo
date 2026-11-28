@@ -21,11 +21,11 @@ describe('Rating', () => {
     );
 
     expect(screen.getByText('How was that?')).toBeInTheDocument();
-    expect(screen.getByTitle('Custom one')).toBeInTheDocument();
-    expect(screen.getByTitle('Custom two')).toBeInTheDocument();
-    expect(screen.getByTitle('Custom three')).toBeInTheDocument();
-    expect(screen.getByTitle('Custom four')).toBeInTheDocument();
-    expect(screen.getByTitle('Custom five')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Custom one' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Custom two' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Custom three' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Custom four' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Custom five' })).toBeInTheDocument();
   });
 
   it.each([

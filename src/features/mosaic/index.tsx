@@ -6,6 +6,7 @@ import {
   type RefObject,
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { getField } from '../../processing/get-field';
 import { countDaysSince } from '../../processing/count-days-since';
 import { setMosaicTile, type AppDispatch, type RootState } from '../../store';
 import { Button } from '../../ui/button';
@@ -127,6 +128,9 @@ const handleTilePointerLeave = (
 
 export const Mosaic = ({ code = '', editable = false }: { code?: string; editable?: boolean }) => {
   const dispatch = useDispatch<AppDispatch>();
+  const mosaicHeading = useSelector(
+    (state: RootState) => getField(state.kwyjibo.configData, 'mosaicHeading'),
+  );
   const storedTiles = useSelector((state: RootState) => state.mosaic.tiles);
   const currentColor = useSelector((state: RootState) => state.mosaic.currentColor);
   const colorOptionCount = useSelector((state: RootState) =>
@@ -143,6 +147,8 @@ export const Mosaic = ({ code = '', editable = false }: { code?: string; editabl
 
       <div
         className={`mosaic-grid${editable ? ' mosaic-grid--editable' : ''}`}
+        role="group"
+        aria-label={mosaicHeading}
         dir="ltr"
         onPointerMove={editable ? (event) => handleGridPointerMove(event, activePointer, setHoveredTile) : undefined}
         onPointerUp={
@@ -159,6 +165,7 @@ export const Mosaic = ({ code = '', editable = false }: { code?: string; editabl
               return (
                 <Button
                   aria-disabled={!editable}
+                  aria-label={`${x + 1}, ${y + 1}`}
                   data-mosaic-tile={tileKey}
                   key={tileKey}
                   variant="text"

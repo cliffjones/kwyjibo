@@ -1,7 +1,7 @@
 import { Chart, Legend, LineController, LineElement, LinearScale, PointElement, Tooltip } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { useSelector } from 'react-redux';
-import { LANG } from '../../constants';
+import { getField } from '../../processing/get-field';
 import type { RootState } from '../../store';
 import { DARK_MODE, LIGHT_MODE } from '../../style/constants';
 import { Card } from '../card';
@@ -79,8 +79,8 @@ export const History = () => {
   };
 
   return (
-    <Card heading={configData.historyHeading || LANG.historyHeading}>
-      <div className="history-chart" role="img">
+    <Card heading={getField(configData, 'historyHeading')}>
+      <div className="history-chart" role="img" aria-label={getField(configData, 'historyHeading')}>
         <Line data={data} options={options} />
       </div>
     </Card>

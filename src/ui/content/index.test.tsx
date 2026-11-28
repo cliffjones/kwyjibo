@@ -5,8 +5,8 @@ describe('Content', () => {
   it('renders Markdown-style links and images', () => {
     render(<Content text={'Visit [Kwyjibo](https://example.com "Home") ![A card](images/card.png)'} />);
 
-    expect(screen.getByRole('link', { name: 'Kwyjibo' })).toHaveAttribute('href', 'https://example.com');
-    expect(screen.getByRole('link', { name: 'Kwyjibo' })).toHaveAttribute('title', 'Home');
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', 'https://example.com');
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('title', 'Home');
     expect(screen.getByRole('img', { name: 'A card' })).toHaveAttribute('src', 'images/card.png');
   });
 

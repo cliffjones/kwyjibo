@@ -9,7 +9,7 @@ describe('Link', () => {
       </Link>,
     );
 
-    const link = screen.getByRole('link', { name: 'Visit' });
+    const link = screen.getByRole('link', { name: 'Example' });
     expect(link).toHaveAttribute('href', 'https://example.com');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('title', 'Example');
@@ -29,5 +29,15 @@ describe('Link', () => {
 
     expect(screen.getByRole('link', { name: 'Example' })).toHaveClass('link', 'link--external');
     expect(screen.getByRole('link', { name: 'Example' })).not.toHaveClass('link--undefined');
+  });
+
+  it('allows an explicit accessible name to override the title', () => {
+    render(
+      <Link href="/settings" title="Settings" aria-label="Open settings">
+        Preferences
+      </Link>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Open settings' })).toBeInTheDocument();
   });
 });

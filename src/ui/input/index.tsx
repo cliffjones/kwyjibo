@@ -5,9 +5,11 @@ import type { InputProps, TextAreaProps } from './types';
 export const Input = ({
   label,
   variant,
+  title,
+  'aria-label': ariaLabel,
   ...props
 }: (InputProps | TextAreaProps) & {
-  label?: string;
+  label: string;
   variant?: string;
 }) => {
   const variants: string[] = variant?.split(' ') ?? [];
@@ -15,7 +17,12 @@ export const Input = ({
     return (
       <label className="input-label">
         {label}
-        <textarea className={getClassString('input', variant)} {...(props as TextAreaProps)} />
+        <textarea
+          className={getClassString('input', variant)}
+          title={title}
+          aria-label={ariaLabel ?? title}
+          {...(props as TextAreaProps)}
+        />
       </label>
     );
   }
@@ -23,7 +30,13 @@ export const Input = ({
   return (
     <label className="input-label">
       {label}
-      <input type="text" className={getClassString('input', variant)} {...(props as InputProps)} />
+      <input
+        type="text"
+        className={getClassString('input', variant)}
+        title={title}
+        aria-label={ariaLabel ?? title}
+        {...(props as InputProps)}
+      />
     </label>
   );
 };

@@ -1,5 +1,6 @@
-import { ALTERNATION_PATTERN, LANG, PLACEHOLDER_PATTERN } from './constants';
+import { ALTERNATION_PATTERN, PLACEHOLDER_PATTERN } from './constants';
 import { formatDuration } from './processing/format-duration';
+import { getField } from './processing/get-field';
 import type { ConfigData } from './processing/types';
 
 // Calculates the accuracy percentage based on the total rating and the number of rated items.
@@ -20,13 +21,13 @@ export const getResults = (
   configData: ConfigData = {},
 ): string => {
   if (itemCount <= 0) {
-    return configData.noCardsMessage || LANG.noCardsMessage;
+    return getField(configData, 'noCardsMessage');
   }
 
   const accuracy = getAccuracy(ratingTotal, ratingCount);
   const duration = formatDuration(endTime - startTime, configData);
-  let message = (configData.resultsMessage || LANG.resultsMessage)
-    .replace(PLACEHOLDER_PATTERN, `${itemCount}`)
+  let message = getField(configData, 'resultsMessage')
+    .replace(PLACEHOLDER_PATTERN, itemCount.toString())
     .replace(ALTERNATION_PATTERN, itemCount === 1 ? '$1' : '$2')
     .replace(PLACEHOLDER_PATTERN, accuracy.toString())
     .replace(PLACEHOLDER_PATTERN, duration);

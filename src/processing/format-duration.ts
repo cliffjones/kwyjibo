@@ -1,4 +1,5 @@
-import { ALTERNATION_PATTERN, LANG } from '../constants';
+import { ALTERNATION_PATTERN } from '../constants';
+import { getField } from './get-field';
 import { ConfigData } from './types';
 
 const SECONDS_IN_DAY = 24 * 60 * 60;
@@ -22,19 +23,19 @@ export const formatDuration = (ms: number, configData: ConfigData = {}): string 
 
   const parts: string[] = [];
   if (days) {
-    parts.push(`${days} ${(configData.days || LANG.days).replace(ALTERNATION_PATTERN, days === 1 ? '$1' : '$2')}`);
+    parts.push(`${days} ${getField(configData, 'days').replace(ALTERNATION_PATTERN, days === 1 ? '$1' : '$2')}`);
   }
   if (hours) {
-    parts.push(`${hours} ${(configData.hours || LANG.hours).replace(ALTERNATION_PATTERN, hours === 1 ? '$1' : '$2')}`);
+    parts.push(`${hours} ${getField(configData, 'hours').replace(ALTERNATION_PATTERN, hours === 1 ? '$1' : '$2')}`);
   }
   if (minutes) {
     parts.push(
-      `${minutes} ${(configData.minutes || LANG.minutes).replace(ALTERNATION_PATTERN, minutes === 1 ? '$1' : '$2')}`,
+      `${minutes} ${getField(configData, 'minutes').replace(ALTERNATION_PATTERN, minutes === 1 ? '$1' : '$2')}`,
     );
   }
   if (seconds || !parts.length) {
     parts.push(
-      `${seconds} ${(configData.seconds || LANG.seconds).replace(ALTERNATION_PATTERN, seconds === 1 ? '$1' : '$2')}`,
+      `${seconds} ${getField(configData, 'seconds').replace(ALTERNATION_PATTERN, seconds === 1 ? '$1' : '$2')}`,
     );
   }
 
