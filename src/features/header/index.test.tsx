@@ -102,7 +102,13 @@ describe('Header', () => {
   });
 
   it('uses configured header labels with defaults as fallback', () => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeSince: Date.now() - 3 * MS_PER_DAY }));
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        streakStart: Date.now() - 3 * MS_PER_DAY,
+        streakEnd: Date.now(),
+      }),
+    );
     const store = createAppStore(
       '/custom-header',
       {

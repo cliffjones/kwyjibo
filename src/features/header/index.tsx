@@ -3,10 +3,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { ALTERNATION_PATTERN, DEFAULT_LANG, PLACEHOLDER_PATTERN } from '../../constants';
 import { showMosaic } from '../../features/mosaic/show-mosaic';
-import { countDaysSince } from '../../processing/count-days-since';
 import { getField } from '../../processing/get-field';
 import { ratingToPercent } from '../../processing/rating-to-percent';
 import { setLightMode, type AppDispatch, type RootState } from '../../store';
+import { selectStreakLength } from '../../store/select-streak-length';
 import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';
 import { Icon } from '../../ui/icon';
@@ -38,8 +38,7 @@ export const Header = ({
   const itemCount = useSelector((state: RootState) => state.kwyjibo.items.length);
   const remainingIds = useSelector((state: RootState) => state.kwyjibo.remainingIds);
   const pointBalance = useSelector((state: RootState) => state.pointBalance);
-  const activeSince = useSelector((state: RootState) => state.activeSince);
-  const streak = countDaysSince(activeSince);
+  const streakLength = useSelector(selectStreakLength);
   const currentLanguage = configData.language || DEFAULT_LANG;
   const languages = LANGUAGES.some(({ code }) => code === currentLanguage)
     ? LANGUAGES
@@ -100,10 +99,10 @@ export const Header = ({
           ) : null}
         </div>
 
-        {streak > 1 ? (
+        {streakLength > 1 ? (
           <div className="header-toolbar-line">
             <Box
-              aria-label={`${getField(configData, 'streakHint')}: ${streak.toLocaleString()}`}
+              aria-label={`${getField(configData, 'streakHint')}: ${streakLength.toLocaleString()}`}
               className="header-toolbar-line-unit"
               role="img"
               title={getField(configData, 'streakHint')}
@@ -111,7 +110,7 @@ export const Header = ({
               <Box variant="inline icon">
                 <Icon name="flame" />
               </Box>
-              <span className="header-toolbar-text">{streak.toLocaleString()}</span>
+              <span className="header-toolbar-text">{streakLength.toLocaleString()}</span>
             </Box>
           </div>
         ) : null}

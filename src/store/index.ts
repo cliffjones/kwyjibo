@@ -76,17 +76,6 @@ const createTilesEarnedReducer = (initialState: ProgressState['pointBalance']) =
       .addCase(setMosaicTile, (state) => (state >= 1 ? state - 1 : state));
   });
 
-const createActiveSinceReducer = (initialState: ProgressState['activeSince']) =>
-  createReducer(initialState, (builder) => {
-    builder.addCase(respond, (state, action) => {
-      const now = Date.now();
-      if (isValidRating(action.payload.rating) && (state === 0 || Math.abs(now - state) > ACTIVE_WINDOW_MS)) {
-        return now;
-      }
-      return state;
-    });
-  });
-
 // Creates a reducer for the app state, handling various actions triggered by the user.
 const createAppReducer = (initialState: AppState) => {
   return createReducer(initialState, (builder) => {
@@ -235,13 +224,18 @@ export const createAppStore = (
       : null;
   const initialState = restoredState ?? createInitialState(sourcePath, configData, items);
   const initialMosaic = loadMosaic();
-  const initialProgress = loadProgress();
+  const storedProgress = loadProgress();
+  const initialProgress =
+    storedProgress.streakEnd > 0 && Math.abs(Date.now() - storedProgress.streakEnd) > ACTIVE_WINDOW_MS
+      ? { ...storedProgress, streakStart: 0 }
+      : storedProgress;
   const combinedReducer = combineReducers({
     kwyjibo: createAppReducer(initialState),
     tokens: (state: string[] = tokens) => state,
     mosaic: createMosaicReducer(initialMosaic),
     pointBalance: createTilesEarnedReducer(initialProgress.pointBalance),
-    activeSince: createActiveSinceReducer(initialProgress.activeSince),
+    streakStart: (state: number = initialProgress.streakStart) => state,
+    streakEnd: (state: number = initialProgress.streakEnd) => state,
   });
 
   const store = configureStore({
@@ -258,7 +252,18 @@ export const createAppStore = (
         return {
           ...nextState,
           pointBalance: state.pointBalance,
-          activeSince: state.activeSince,
+          streakStart: state.streakStart,
+          streakEnd: state.streakEnd,
+        };
+      }
+      if (respond.match(action) && state != null && isValidRating(action.payload.rating)) {
+        const now = Date.now();
+        return {
+          ...nextState,
+          streakStart: state.streakEnd === 0 || Math.abs(now - state.streakEnd) > ACTIVE_WINDOW_MS
+            ? now
+            : state.streakStart,
+          streakEnd: now,
         };
       }
       return nextState;
@@ -274,18 +279,25 @@ export const createAppStore = (
   saveMosaic(store.getState().mosaic);
   saveProgress({
     pointBalance: store.getState().pointBalance,
-    activeSince: store.getState().activeSince,
+    streakStart: store.getState().streakStart,
+    streakEnd: store.getState().streakEnd,
   });
   let previousMosaic = store.getState().mosaic;
   let previousTilesEarned = store.getState().pointBalance;
-  let previousActiveSince = store.getState().activeSince;
+  let previousStreakStart = store.getState().streakStart;
+  let previousStreakEnd = store.getState().streakEnd;
   store.subscribe(() => {
     persistState(store.getState().kwyjibo);
-    const { pointBalance, activeSince } = store.getState();
-    if (pointBalance !== previousTilesEarned || activeSince !== previousActiveSince) {
+    const { pointBalance, streakStart, streakEnd } = store.getState();
+    if (
+      pointBalance !== previousTilesEarned ||
+      streakStart !== previousStreakStart ||
+      streakEnd !== previousStreakEnd
+    ) {
       previousTilesEarned = pointBalance;
-      previousActiveSince = activeSince;
-      saveProgress({ pointBalance, activeSince });
+      previousStreakStart = streakStart;
+      previousStreakEnd = streakEnd;
+      saveProgress({ pointBalance, streakStart, streakEnd });
     }
     const mosaic = store.getState().mosaic;
     if (mosaic !== previousMosaic) {

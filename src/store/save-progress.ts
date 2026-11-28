@@ -9,8 +9,8 @@ export const saveProgress = (progress: ProgressState) => {
 
   const rootData = loadRootData();
   rootData.pointBalance = progress.pointBalance;
-  rootData.activeSince = progress.activeSince;
-  delete rootData.progress;
+  rootData.streakStart = progress.streakStart;
+  rootData.streakEnd = progress.streakEnd;
 
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));

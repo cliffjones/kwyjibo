@@ -7,8 +7,8 @@ import {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getField } from '../../processing/get-field';
-import { countDaysSince } from '../../processing/count-days-since';
 import { setMosaicTile, type AppDispatch, type RootState } from '../../store';
+import { selectStreakLength } from '../../store/select-streak-length';
 import { Button } from '../../ui/button';
 import { Icon } from '../../ui/icon';
 import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS, MOSAIC_GRID_SIZE } from './constants';
@@ -128,13 +128,11 @@ const handleTilePointerLeave = (
 
 export const Mosaic = ({ code = '', editable = false }: { code?: string; editable?: boolean }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const mosaicHeading = useSelector(
-    (state: RootState) => getField(state.kwyjibo.configData, 'mosaicHeading'),
-  );
+  const mosaicHeading = useSelector((state: RootState) => getField(state.kwyjibo.configData, 'mosaicHeading'));
   const storedTiles = useSelector((state: RootState) => state.mosaic.tiles);
   const currentColor = useSelector((state: RootState) => state.mosaic.currentColor);
   const colorOptionCount = useSelector((state: RootState) =>
-    Math.max(MIN_MOSAIC_COLOR_OPTIONS, Math.min(countDaysSince(state.activeSince), MAX_MOSAIC_COLOR_OPTIONS)),
+    Math.max(MIN_MOSAIC_COLOR_OPTIONS, Math.min(selectStreakLength(state), MAX_MOSAIC_COLOR_OPTIONS)),
   );
   const decodedTiles = code ? decodeMosaic(code) : null;
   const tiles = decodedTiles ?? storedTiles;

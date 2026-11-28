@@ -2,7 +2,8 @@ import type { ConfigData, HistoryItem, TaskItem } from '../processing/types';
 
 export type ProgressState = {
   pointBalance: number;
-  activeSince: number;
+  streakStart: number;
+  streakEnd: number;
 };
 
 export type MosaicState = {

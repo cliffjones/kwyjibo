@@ -141,7 +141,8 @@ describe('Mosaic', () => {
     window.localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
-        activeSince: new Date('2024-01-01T00:00:00Z').getTime(),
+        streakStart: new Date('2024-01-01T00:00:00Z').getTime(),
+        streakEnd: new Date('2024-01-03T00:00:00Z').getTime(),
         mosaic: {
           tiles: {},
           currentColor: '#111111',

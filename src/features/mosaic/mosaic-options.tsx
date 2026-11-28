@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { countDaysSince } from '../../processing/count-days-since';
 import { getField } from '../../processing/get-field';
 import { setMosaicColor, type AppDispatch, type RootState } from '../../store';
+import { selectStreakLength } from '../../store/select-streak-length';
 import { Button } from '../../ui/button';
 import { Icon } from '../../ui/icon';
 import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS, MOSAIC_ERASER_COLOR } from './constants';
@@ -9,14 +9,11 @@ import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS, MOSAIC_ERASER_COLOR
 export const MosaicOptions = () => {
   const dispatch = useDispatch<AppDispatch>();
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
-  const activeSince = useSelector((state: RootState) => state.activeSince);
+  const streakLength = useSelector(selectStreakLength);
   const colorOptions = useSelector((state: RootState) => state.mosaic.colorOptions);
   const currentColor = useSelector((state: RootState) => state.mosaic.currentColor);
   const prompt = getField(configData, 'mosaicOptionsPrompt');
-  const optionCount = Math.max(
-    MIN_MOSAIC_COLOR_OPTIONS,
-    Math.min(countDaysSince(activeSince), MAX_MOSAIC_COLOR_OPTIONS),
-  );
+  const optionCount = Math.max(MIN_MOSAIC_COLOR_OPTIONS, Math.min(streakLength, MAX_MOSAIC_COLOR_OPTIONS));
 
   return (
     <div className="mosaic-options" role="group" aria-label={prompt}>
