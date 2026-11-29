@@ -14,8 +14,7 @@
   font-weight: bold;
   gap: space.$tiny;
   min-height: size.$button;
-  line-height: 1;
-  padding: space.$small space.$mid;
+  padding: space.$mid;
 
   &:focus {
     outline: size.$focus solid color.$pencil;
