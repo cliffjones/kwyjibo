@@ -1,4 +1,9 @@
 import { parseJson } from './parse-json';
+import { showAlert } from '../ui/message/show-alert';
+
+vi.mock('../ui/message/show-alert', () => ({
+  showAlert: vi.fn(),
+}));
 
 describe('parseJson', () => {
   it('parses valid JSON5 content', () => {
@@ -23,9 +28,7 @@ describe('parseJson', () => {
   it('returns null for empty input and forbidden keys', () => {
     expect(parseJson('')).toBeNull();
 
-    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(parseJson('{"__proto__":{"evil":true}}')).toBeNull();
-    expect(errorSpy).toHaveBeenCalledTimes(1);
-    errorSpy.mockRestore();
+    expect(parseJson('{"__proto__":{"evil":true}}')).toEqual({});
+    expect(showAlert).toHaveBeenCalledWith('Forbidden key detected.');
   });
 });

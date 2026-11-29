@@ -1,5 +1,10 @@
 import { ITEM_TYPES } from './constants';
 import { loadItems } from './load-items';
+import { showAlert } from '../ui/message/show-alert';
+
+vi.mock('../ui/message/show-alert', () => ({
+  showAlert: vi.fn(),
+}));
 
 const createResponse = (body: string, status = 200, contentType = 'text/plain') =>
   ({
@@ -15,6 +20,7 @@ const originalFetch = globalThis.fetch;
 describe('loadItems', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.mocked(showAlert).mockClear();
     globalThis.fetch = originalFetch;
   });
 
@@ -159,7 +165,6 @@ describe('loadItems', () => {
   });
 
   it('loads normal files when private-file lookup is unavailable', async () => {
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     const fetchMock = vi
       .fn<typeof fetch>()
       .mockImplementation(async (input) =>
@@ -173,10 +178,7 @@ describe('loadItems', () => {
       '/data/private.k',
       '/data/private.index.k',
     ]);
-    expect(consoleError).toHaveBeenCalledWith(
-      'Unable to check private files; loading public files only.',
-      expect.any(Error),
-    );
+    expect(showAlert).toHaveBeenCalledWith('Unable to resolve private files: 503.');
   });
 
   it('ignores route segments without a matching deck file', async () => {
@@ -272,6 +274,7 @@ describe('loadItems', () => {
   it('reports errors other than a missing deck file', async () => {
     globalThis.fetch = vi.fn<typeof fetch>().mockResolvedValue(createResponse('', 500));
 
-    await expect(loadItems('/dev')).rejects.toThrow('Unable to load "dev.k": 500.');
+    await expect(loadItems('/dev')).resolves.toEqual([{}]);
+    expect(showAlert).toHaveBeenCalledWith('Unable to load "dev.k": 500.');
   });
 });

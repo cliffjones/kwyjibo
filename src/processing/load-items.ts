@@ -1,4 +1,5 @@
 import { DEFAULT_PATH, FILE_EXTENSION, LANG, PLACEHOLDER_PATTERN } from '../constants';
+import { showAlert } from '../ui/message/show-alert';
 import { DATA_PATH, K_DELIMS } from './constants';
 import { createTaskItem } from './create-task-item';
 import { expandRemoteItems } from './expand-remote-items';
@@ -30,7 +31,10 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
   }
 
   // Ask the server which route segments match the supplied tokens.
-  const privateFiles = await resolvePrivateFiles(segmentFiles.filter(({ files }) => files.length > 0), tokens);
+  const privateFiles = await resolvePrivateFiles(
+    segmentFiles.filter(({ files }) => files.length > 0),
+    tokens,
+  );
 
   // Load each file, ignoring any that fail to load, and expand any remote references within them.
   const itemGroups = await Promise.all(
@@ -53,7 +57,8 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
 
         if (!response.ok) {
           const message = LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${file}": ${response.status}`);
-          throw new Error(message);
+          showAlert(message);
+          return;
         }
 
         // Some static hosts return the app shell with status 200 when a data file is missing.
@@ -73,7 +78,7 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
   // Pull the config data off the front of each data set, and flatten it into a single object.
   let configData: ConfigData = {};
   itemGroups.forEach((group) => {
-    if (!isConfigData(group[0])) {
+    if (!isConfigData(group?.[0])) {
       return;
     }
     configData = { ...configData, ...group.shift() };

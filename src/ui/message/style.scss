@@ -19,7 +19,8 @@
   pointer-events: auto;
   position: relative;
   text-align: start;
-  width: 100%;
+  max-width: 100%;
+  width: fit-content;
   will-change: opacity;
 
   &--alert {

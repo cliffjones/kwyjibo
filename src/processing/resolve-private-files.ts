@@ -1,3 +1,4 @@
+import { showAlert } from '../ui/message/show-alert';
 import { BASE_URL, EMPTY_PRIVATE_FILES } from './constants';
 import { isPrivateFilesResponse } from './is-private-files-response';
 import { PathSegmentFiles, PrivateFiles } from './types';
@@ -17,7 +18,8 @@ export const resolvePrivateFiles = async (
       body: JSON.stringify({ segments: pathSegments, tokens }),
     });
     if (!response.ok) {
-      throw new Error(`Unable to resolve private files: ${response.status}.`);
+      showAlert(`Unable to resolve private files: ${response.status}.`);
+      return EMPTY_PRIVATE_FILES;
     }
 
     const result: unknown = await response.json();
@@ -29,7 +31,8 @@ export const resolvePrivateFiles = async (
         ({ segment, name }) => !result.segments.includes(segment) || !segmentFiles.get(segment)?.includes(name),
       )
     ) {
-      throw new Error('Unable to resolve private files: invalid response.');
+      showAlert('Unable to resolve private files: Invalid response.');
+      return EMPTY_PRIVATE_FILES;
     }
 
     return {

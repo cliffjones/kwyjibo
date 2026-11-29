@@ -1,4 +1,5 @@
 import JSON5 from 'json5';
+import { showAlert } from '../ui/message/show-alert';
 import { FORBIDDEN_JSON_KEYS } from './constants';
 
 // Interprets any keys with no value specified as unary flags, while leaving quoted strings alone.
@@ -64,7 +65,8 @@ export const parseJson = (text: string): unknown => {
   try {
     return JSON5.parse(normalizeBareKeys(text), (key, value) => {
       if (FORBIDDEN_JSON_KEYS.includes(key)) {
-        throw new Error('Forbidden key detected.');
+        showAlert('Forbidden key detected.');
+        return;
       }
       return value;
     });

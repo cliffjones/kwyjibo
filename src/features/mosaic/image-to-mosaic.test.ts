@@ -1,5 +1,10 @@
 import { MOSAIC_GRID_SIZE } from './constants';
 import { imageToMosaic } from './image-to-mosaic';
+import { showAlert } from '../../ui/message/show-alert';
+
+vi.mock('../../ui/message/show-alert', () => ({
+  showAlert: vi.fn(),
+}));
 
 const createImage = () => ({
   width: MOSAIC_GRID_SIZE * 2 - 1,
@@ -20,6 +25,7 @@ describe('imageToMosaic', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+    vi.mocked(showAlert).mockClear();
   });
 
   it('loads a public image and maps its pixels into mosaic coordinates', async () => {
@@ -101,9 +107,8 @@ describe('imageToMosaic', () => {
       })),
     } as unknown as CanvasRenderingContext2D);
 
-    await expect(imageToMosaic('wrong.png')).rejects.toThrow(
-      'Mosaic images must be 49 by 50 pixels.',
-    );
+    await expect(imageToMosaic('wrong.png')).resolves.toBeNull();
+    expect(showAlert).toHaveBeenCalledWith('Mosaic images must be 49 by 50 pixels.');
 
     vi.stubGlobal(
       'Image',

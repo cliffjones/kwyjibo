@@ -1,19 +1,23 @@
+import { showAlert } from '../../ui/message/show-alert';
 import { MOSAIC_GRID_SIZE } from './constants';
 import { isValidMosaicCoordinate } from './is-valid-mosaic-coordinate';
 
 type PixelData = Pick<ImageData, 'data' | 'height' | 'width'>;
 
+const EXPECTED_WIDTH = MOSAIC_GRID_SIZE * 2 - 1;
+const EXPECTED_HEIGHT = MOSAIC_GRID_SIZE * 2;
+
 const toHex = (value: number) => value.toString(16).padStart(2, '0');
 
-const pixelsToMosaic = (image: PixelData): Record<string, string> => {
-  const expectedWidth = MOSAIC_GRID_SIZE * 2 - 1;
-  const expectedHeight = MOSAIC_GRID_SIZE * 2;
-  if (image.width !== expectedWidth || image.height !== expectedHeight) {
-    throw new Error(`Mosaic images must be ${expectedWidth} by ${expectedHeight} pixels.`);
+const pixelsToMosaic = (image: PixelData): Record<string, string> | null => {
+  if (image.width !== EXPECTED_WIDTH || image.height !== EXPECTED_HEIGHT) {
+    showAlert(`Mosaic images must be ${EXPECTED_WIDTH} by ${EXPECTED_HEIGHT} pixels.`);
+    return null;
   }
 
   if (image.data.length !== image.width * image.height * 4) {
-    throw new Error('Mosaic image pixel data is incomplete.');
+    showAlert('Mosaic image pixel data is incomplete.');
+    return null;
   }
 
   const tiles: Record<string, string> = {};
@@ -44,14 +48,15 @@ const loadImage = (filename: string): Promise<HTMLImageElement> =>
     image.src = `${import.meta.env.BASE_URL}${filename.replace(/^\/+/, '')}`;
   });
 
-export const imageToMosaic = async (filename: string): Promise<Record<string, string>> => {
+export const imageToMosaic = async (filename: string): Promise<Record<string, string> | null> => {
   const image = await loadImage(filename);
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
   const context = canvas.getContext('2d');
   if (!context) {
-    throw new Error('Canvas drawing is unavailable.');
+    showAlert('Canvas drawing is unavailable.');
+    return null;
   }
 
   context.drawImage(image, 0, 0);
