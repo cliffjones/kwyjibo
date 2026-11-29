@@ -43,4 +43,7 @@
   seconds: '{másodperc|másodperc}',
   byline: 'Szerző: {}',
   donationMessage: 'Adományozás a Ko-fi oldalon',
+  unableToSaveAppStateMessage: 'Az alkalmazás állapota nem menthető.',
+  clipboardUnavailableMessage: 'A vágólap nem érhető el.',
+  mosaicUrlCopiedMessage: 'A mozaik URL-je a vágólapra került.',
 }

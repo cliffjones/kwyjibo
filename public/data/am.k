@@ -43,4 +43,7 @@
   seconds: '{ሰከንድ|ሰከንዶች}',
   byline: 'በ{}',
   donationMessage: 'በ Ko-fi ላይ ይለግሱ',
+  unableToSaveAppStateMessage: 'የመተግበሪያ ሁኔታን ማስቀመጥ አልተቻለም።',
+  clipboardUnavailableMessage: 'ቅንጥቡ አይገኝም።',
+  mosaicUrlCopiedMessage: 'የሞዛይክ አድራሻው ወደ ቅንጥብ ተቀድቷል።',
 }

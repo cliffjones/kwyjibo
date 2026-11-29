@@ -1,9 +1,11 @@
+import { getField } from '../processing/get-field';
+import type { ConfigData } from '../processing/types';
 import { showAlert } from '../ui/message/show-alert';
 import { STORAGE_KEY } from './constants';
 import { loadRootData } from './load-root-data';
 import type { MosaicState } from './types';
 
-export const saveMosaic = (mosaic: MosaicState) => {
+export const saveMosaic = (mosaic: MosaicState, configData: ConfigData = {}) => {
   if (typeof window === 'undefined') {
     return;
   }
@@ -14,6 +16,6 @@ export const saveMosaic = (mosaic: MosaicState) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
   } catch (error) {
-    showAlert(`Unable to save mosaic state.   ${error}`);
+    showAlert(`${getField(configData, 'unableToSaveAppStateMessage')}   ${error}`);
   }
 };

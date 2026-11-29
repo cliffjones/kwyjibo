@@ -43,4 +43,7 @@
   seconds: '{seconde|seconden}',
   byline: 'Door {}',
   donationMessage: 'Doneer via Ko-fi',
+  unableToSaveAppStateMessage: 'De appstatus kon niet worden opgeslagen.',
+  clipboardUnavailableMessage: 'Het klembord is niet beschikbaar.',
+  mosaicUrlCopiedMessage: 'De mozaïeklink is naar het klembord gekopieerd.',
 }

@@ -43,4 +43,7 @@
   seconds: '{} {секунда|секунд}',
   byline: 'Автор: {}',
   donationMessage: 'Пожертвовать на Ko-fi',
+  unableToSaveAppStateMessage: 'Не удалось сохранить состояние приложения.',
+  clipboardUnavailableMessage: 'Буфер обмена недоступен.',
+  mosaicUrlCopiedMessage: 'Ссылка на мозаику скопирована в буфер обмена.',
 }

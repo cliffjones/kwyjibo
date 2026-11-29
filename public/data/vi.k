@@ -43,4 +43,7 @@
   seconds: 'giây',
   byline: 'Bởi {}',
   donationMessage: 'Quyên góp trên Ko-fi',
+  unableToSaveAppStateMessage: 'Không thể lưu trạng thái ứng dụng.',
+  clipboardUnavailableMessage: 'Bảng nhớ tạm không khả dụng.',
+  mosaicUrlCopiedMessage: 'URL tranh ghép đã được sao chép vào bảng nhớ tạm.',
 }

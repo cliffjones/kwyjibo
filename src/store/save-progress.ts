@@ -1,9 +1,11 @@
+import { getField } from '../processing/get-field';
+import type { ConfigData } from '../processing/types';
 import { showAlert } from '../ui/message/show-alert';
 import { STORAGE_KEY } from './constants';
 import { loadRootData } from './load-root-data';
 import type { ProgressState } from './types';
 
-export const saveProgress = (progress: ProgressState) => {
+export const saveProgress = (progress: ProgressState, configData: ConfigData = {}) => {
   if (typeof window === 'undefined') {
     return;
   }
@@ -16,6 +18,6 @@ export const saveProgress = (progress: ProgressState) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
   } catch (error) {
-    showAlert(`Unable to save progress state.   ${error}`);
+    showAlert(`${getField(configData, 'unableToSaveAppStateMessage')}   ${error}`);
   }
 };

@@ -9,6 +9,9 @@ describe('isConfigData', () => {
   it('accepts all supported interface message properties', () => {
     expect(
       isConfigData({
+        unableToSaveAppStateMessage: 'Could not save state.',
+        clipboardUnavailableMessage: 'Clipboard unavailable.',
+        mosaicUrlCopiedMessage: 'Link copied.',
         homeMessage: 'Home',
         mosaicHint: 'Open mosaic',
         streakHint: 'Activity streak',

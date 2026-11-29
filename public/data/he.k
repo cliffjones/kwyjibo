@@ -43,4 +43,7 @@
   seconds: '{שנייה|שניות}',
   byline: 'מאת {}',
   donationMessage: 'תרומה ב־Ko-fi',
+  unableToSaveAppStateMessage: 'לא ניתן לשמור את מצב היישום.',
+  clipboardUnavailableMessage: 'לוח ההעתקה אינו זמין.',
+  mosaicUrlCopiedMessage: 'קישור הפסיפס הועתק ללוח.',
 }

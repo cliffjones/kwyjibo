@@ -43,4 +43,7 @@
   seconds: '{секунда|секунди}',
   byline: 'Аутор: {}',
   donationMessage: 'Донирајте на Ko-fi',
+  unableToSaveAppStateMessage: 'Стање апликације није могуће сачувати.',
+  clipboardUnavailableMessage: 'Клипборд није доступан.',
+  mosaicUrlCopiedMessage: 'Веза са мозаиком је копирана у клипборд.',
 }

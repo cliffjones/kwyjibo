@@ -43,4 +43,7 @@
   seconds: '{Sekunde|Sekunden}',
   byline: 'Von {}',
   donationMessage: 'Auf Ko-fi spenden',
+  unableToSaveAppStateMessage: 'Der App-Status konnte nicht gespeichert werden.',
+  clipboardUnavailableMessage: 'Die Zwischenablage ist nicht verfügbar.',
+  mosaicUrlCopiedMessage: 'Der Mosaik-Link wurde in die Zwischenablage kopiert.',
 }

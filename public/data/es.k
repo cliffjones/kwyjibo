@@ -43,4 +43,7 @@
   seconds: '{segundo|segundos}',
   byline: 'Por {}',
   donationMessage: 'Dona en Ko-fi',
+  unableToSaveAppStateMessage: 'No se pudo guardar el estado de la aplicación.',
+  clipboardUnavailableMessage: 'El portapapeles no está disponible.',
+  mosaicUrlCopiedMessage: 'La URL del mosaico se copió al portapapeles.',
 }

@@ -43,4 +43,7 @@
   seconds: '秒',
   byline: '作成：{}',
   donationMessage: 'Ko-fiで寄付',
+  unableToSaveAppStateMessage: 'アプリの状態を保存できませんでした。',
+  clipboardUnavailableMessage: 'クリップボードを利用できません。',
+  mosaicUrlCopiedMessage: 'モザイクのURLをクリップボードにコピーしました。',
 }

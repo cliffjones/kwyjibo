@@ -43,4 +43,7 @@
   seconds: 'detik',
   byline: 'Oleh {}',
   donationMessage: 'Donasi melalui Ko-fi',
+  unableToSaveAppStateMessage: 'Status aplikasi tidak dapat disimpan.',
+  clipboardUnavailableMessage: 'Papan klip tidak tersedia.',
+  mosaicUrlCopiedMessage: 'URL mosaik telah disalin ke papan klip.',
 }

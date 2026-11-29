@@ -43,4 +43,7 @@
   seconds: '{সেকেন্ড|সেকেন্ড}',
   byline: 'লেখক: {}',
   donationMessage: 'Ko-fi-তে অনুদান দিন',
+  unableToSaveAppStateMessage: 'অ্যাপের অবস্থা সংরক্ষণ করা যায়নি।',
+  clipboardUnavailableMessage: 'ক্লিপবোর্ড উপলভ্য নয়।',
+  mosaicUrlCopiedMessage: 'মোজাইক URL ক্লিপবোর্ডে কপি হয়েছে।',
 }

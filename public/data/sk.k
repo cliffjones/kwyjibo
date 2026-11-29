@@ -43,4 +43,7 @@
   seconds: '{sekunda|sekúnd}',
   byline: 'Autor: {}',
   donationMessage: 'Prispejte cez Ko-fi',
+  unableToSaveAppStateMessage: 'Stav aplikácie sa nepodarilo uložiť.',
+  clipboardUnavailableMessage: 'Schránka nie je k dispozícii.',
+  mosaicUrlCopiedMessage: 'Odkaz na mozaiku bol skopírovaný do schránky.',
 }

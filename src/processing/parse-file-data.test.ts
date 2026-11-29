@@ -23,6 +23,9 @@ describe('parseFileData', () => {
 
   it('preserves all supported interface message properties in K-format config', () => {
     const config = {
+      unableToSaveAppStateMessage: 'Could not save state.',
+      clipboardUnavailableMessage: 'Clipboard unavailable.',
+      mosaicUrlCopiedMessage: 'Link copied.',
       homeMessage: 'Home',
       mosaicHint: 'Open mosaic',
       streakHint: 'Activity streak',

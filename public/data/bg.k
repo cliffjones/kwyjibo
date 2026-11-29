@@ -43,4 +43,7 @@
   seconds: '{секунда|секунди}',
   byline: 'От {}',
   donationMessage: 'Дарете в Ko-fi',
+  unableToSaveAppStateMessage: 'Състоянието на приложението не можа да бъде запазено.',
+  clipboardUnavailableMessage: 'Клипбордът не е наличен.',
+  mosaicUrlCopiedMessage: 'Връзката към мозайката е копирана.',
 }

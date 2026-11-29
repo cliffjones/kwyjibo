@@ -43,4 +43,7 @@
   seconds: '{sekunda|sekundi}',
   byline: 'Autor: {}',
   donationMessage: 'Donirajte na Ko-fi',
+  unableToSaveAppStateMessage: 'Stanje aplikacije nije moguće spremiti.',
+  clipboardUnavailableMessage: 'Međuspremnik nije dostupan.',
+  mosaicUrlCopiedMessage: 'Veza mozaika kopirana je u međuspremnik.',
 }

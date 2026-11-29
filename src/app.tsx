@@ -94,7 +94,7 @@ export const App = ({ path }: { path: string }) => {
     }
   };
 
-  const shareMosaic = async () => await copyMosaicUrl(mosaicTiles);
+  const shareMosaic = async () => await copyMosaicUrl(mosaicTiles, window.location.href, configData);
 
   const sortedResponses = sortResponses(currentItem?.responses ?? []);
 

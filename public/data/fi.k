@@ -43,4 +43,7 @@
   seconds: '{sekunti|sekuntia}',
   byline: 'Tekijä: {}',
   donationMessage: 'Lahjoita Ko-fi-palvelussa',
+  unableToSaveAppStateMessage: 'Sovelluksen tilaa ei voitu tallentaa.',
+  clipboardUnavailableMessage: 'Leikepöytä ei ole käytettävissä.',
+  mosaicUrlCopiedMessage: 'Mosaiikin URL-osoite kopioitiin leikepöydälle.',
 }

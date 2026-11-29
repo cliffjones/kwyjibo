@@ -48,6 +48,9 @@ export type ConfigData = {
   resultsMessage?: string;
   byline?: string;
   donationMessage?: string;
+  unableToSaveAppStateMessage?: string;
+  clipboardUnavailableMessage?: string;
+  mosaicUrlCopiedMessage?: string;
 };
 
 export type LineConfigData = {

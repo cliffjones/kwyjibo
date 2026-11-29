@@ -43,4 +43,7 @@
   seconds: '{सेकंड|सेकंड}',
   byline: 'लेखक: {}',
   donationMessage: 'Ko-fi पर दान करें',
+  unableToSaveAppStateMessage: 'ऐप की स्थिति सहेजी नहीं जा सकी।',
+  clipboardUnavailableMessage: 'क्लिपबोर्ड उपलब्ध नहीं है।',
+  mosaicUrlCopiedMessage: 'मोज़ेक URL क्लिपबोर्ड पर कॉपी हो गया।',
 }

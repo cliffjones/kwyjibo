@@ -43,4 +43,7 @@
   seconds: '{detik|detik}',
   byline: 'Dening {}',
   donationMessage: 'Nyumbang ing Ko-fi',
+  unableToSaveAppStateMessage: 'Status aplikasi ora bisa disimpen.',
+  clipboardUnavailableMessage: 'Clipboard ora kasedhiya.',
+  mosaicUrlCopiedMessage: 'URL mozaik wis disalin menyang clipboard.',
 }

@@ -276,12 +276,12 @@ export const createAppStore = (
   }
 
   persistState(store.getState().kwyjibo);
-  saveMosaic(store.getState().mosaic);
+  saveMosaic(store.getState().mosaic, store.getState().kwyjibo.configData);
   saveProgress({
     pointBalance: store.getState().pointBalance,
     streakStart: store.getState().streakStart,
     streakEnd: store.getState().streakEnd,
-  });
+  }, store.getState().kwyjibo.configData);
   let previousMosaic = store.getState().mosaic;
   let previousTilesEarned = store.getState().pointBalance;
   let previousStreakStart = store.getState().streakStart;
@@ -297,12 +297,12 @@ export const createAppStore = (
       previousTilesEarned = pointBalance;
       previousStreakStart = streakStart;
       previousStreakEnd = streakEnd;
-      saveProgress({ pointBalance, streakStart, streakEnd });
+      saveProgress({ pointBalance, streakStart, streakEnd }, store.getState().kwyjibo.configData);
     }
     const mosaic = store.getState().mosaic;
     if (mosaic !== previousMosaic) {
       previousMosaic = mosaic;
-      saveMosaic(mosaic);
+      saveMosaic(mosaic, store.getState().kwyjibo.configData);
     }
   });
   return store;

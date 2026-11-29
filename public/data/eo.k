@@ -43,4 +43,7 @@
   seconds: '{sekundo|sekundoj}',
   byline: 'De {}',
   donationMessage: 'Donacu ĉe Ko-fi',
+  unableToSaveAppStateMessage: 'Ne eblis konservi la aplikaĵstaton.',
+  clipboardUnavailableMessage: 'La tondujo ne estas disponebla.',
+  mosaicUrlCopiedMessage: 'La mozaika URL estis kopiita al la tondujo.',
 }

@@ -43,4 +43,7 @@
   seconds: '{δευτερόλεπτο|δευτερόλεπτα}',
   byline: 'Από {}',
   donationMessage: 'Κάντε δωρεά στο Ko-fi',
+  unableToSaveAppStateMessage: 'Δεν ήταν δυνατή η αποθήκευση της κατάστασης εφαρμογής.',
+  clipboardUnavailableMessage: 'Το πρόχειρο δεν είναι διαθέσιμο.',
+  mosaicUrlCopiedMessage: 'Ο σύνδεσμος μωσαϊκού αντιγράφηκε στο πρόχειρο.',
 }

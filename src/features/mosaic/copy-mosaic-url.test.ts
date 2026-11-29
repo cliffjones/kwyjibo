@@ -20,11 +20,34 @@ describe('copyMosaicUrl', () => {
     vi.unstubAllGlobals();
   });
 
+  it('uses configured clipboard messages', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+
+    await copyMosaicUrl({}, 'https://example.com/k', {
+      mosaicUrlCopiedMessage: 'Copied custom link.',
+    });
+
+    expect(showMessage).toHaveBeenCalledWith('Copied custom link.');
+    vi.unstubAllGlobals();
+  });
+
   it('shows an alert when clipboard access is unavailable', async () => {
     vi.stubGlobal('navigator', {});
 
     await expect(copyMosaicUrl({}, 'https://example.com/k/science')).resolves.toBeUndefined();
     expect(showMessage).toHaveBeenCalledWith('The clipboard is not available.', true);
+    vi.unstubAllGlobals();
+  });
+
+  it('uses configured clipboard alert text', async () => {
+    vi.stubGlobal('navigator', {});
+
+    await copyMosaicUrl({}, 'https://example.com/k', {
+      clipboardUnavailableMessage: 'Clipboard unavailable.',
+    });
+
+    expect(showMessage).toHaveBeenCalledWith('Clipboard unavailable.', true);
     vi.unstubAllGlobals();
   });
 });

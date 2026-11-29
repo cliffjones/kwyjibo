@@ -43,4 +43,7 @@
   seconds: '{daƙiƙa|daƙiƙu}',
   byline: 'Daga {}',
   donationMessage: 'Ba da gudummawa a Ko-fi',
+  unableToSaveAppStateMessage: 'Ba a iya adana yanayin app ba.',
+  clipboardUnavailableMessage: 'Klipboɗ ɗin ba ya samuwa ba.',
+  mosaicUrlCopiedMessage: 'An kwafi URL ɗin mosaic zuwa cikin kilipboɗ.',
 }

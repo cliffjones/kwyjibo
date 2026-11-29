@@ -43,4 +43,7 @@
   seconds: '{saniye|saniye}',
   byline: 'Yazan: {}',
   donationMessage: 'Ko-fi üzerinden bağış yapın',
+  unableToSaveAppStateMessage: 'Uygulama durumu kaydedilemedi.',
+  clipboardUnavailableMessage: 'Pano kullanılamıyor.',
+  mosaicUrlCopiedMessage: 'Mozaik URL’si panoya kopyalandı.',
 }

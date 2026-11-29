@@ -1,3 +1,4 @@
+import { LANG } from '../constants';
 import { showAlert } from '../ui/message/show-alert';
 import { BASE_URL, EMPTY_PRIVATE_FILES } from './constants';
 import { isPrivateFilesResponse } from './is-private-files-response';
@@ -18,7 +19,7 @@ export const resolvePrivateFiles = async (
       body: JSON.stringify({ segments: pathSegments, tokens }),
     });
     if (!response.ok) {
-      showAlert(`Unable to resolve private files: ${response.status}.`);
+      showAlert(LANG.unableToLoadPrivateDataMessage);
       return EMPTY_PRIVATE_FILES;
     }
 
@@ -31,7 +32,7 @@ export const resolvePrivateFiles = async (
         ({ segment, name }) => !result.segments.includes(segment) || !segmentFiles.get(segment)?.includes(name),
       )
     ) {
-      showAlert('Unable to resolve private files: Invalid response.');
+      showAlert(LANG.unableToLoadPrivateDataMessage);
       return EMPTY_PRIVATE_FILES;
     }
 
@@ -40,7 +41,7 @@ export const resolvePrivateFiles = async (
       files: new Map(result.files.map(({ name, content }) => [name, content])),
     };
   } catch (error) {
-    showAlert(`Unable to check private files; loading public files only.   ${error}`);
+    showAlert(`${LANG.unableToLoadPrivateDataMessage}   ${error}`);
     return EMPTY_PRIVATE_FILES;
   }
 };

@@ -43,4 +43,7 @@
   seconds: '{초|초}',
   byline: '작성자 {}',
   donationMessage: 'Ko-fi에서 후원하기',
+  unableToSaveAppStateMessage: '앱 상태를 저장할 수 없습니다.',
+  clipboardUnavailableMessage: '클립보드를 사용할 수 없습니다.',
+  mosaicUrlCopiedMessage: '모자이크 URL이 클립보드에 복사되었습니다.',
 }

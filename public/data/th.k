@@ -43,4 +43,7 @@
   seconds: 'วินาที',
   byline: 'โดย {}',
   donationMessage: 'บริจาคผ่าน Ko-fi',
+  unableToSaveAppStateMessage: 'ไม่สามารถบันทึกสถานะแอปได้',
+  clipboardUnavailableMessage: 'คลิปบอร์ดไม่พร้อมใช้งาน',
+  mosaicUrlCopiedMessage: 'คัดลอก URL โมเสกไปยังคลิปบอร์ดแล้ว',
 }

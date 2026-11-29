@@ -43,4 +43,7 @@
   seconds: '{secondo|secondi}',
   byline: 'Di {}',
   donationMessage: 'Fai una donazione su Ko-fi',
+  unableToSaveAppStateMessage: 'Impossibile salvare lo stato dell’applicazione.',
+  clipboardUnavailableMessage: 'Gli appunti non sono disponibili.',
+  mosaicUrlCopiedMessage: 'L’URL del mosaico è stato copiato negli appunti.',
 }

@@ -75,4 +75,18 @@ describe('persistState', () => {
 
     setItem.mockRestore();
   });
+
+  it('uses configured storage error text', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('disk full');
+    });
+
+    persistState({
+      ...createState(),
+      configData: { unableToSaveAppStateMessage: 'State save failed.' },
+    });
+
+    expect(showAlert).toHaveBeenCalledWith('State save failed.   Error: disk full');
+    setItem.mockRestore();
+  });
 });

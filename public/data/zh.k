@@ -43,4 +43,7 @@
   seconds: '{}秒',
   byline: '{} 撰',
   donationMessage: '在 Ko-fi 上捐款',
+  unableToSaveAppStateMessage: '无法保存应用状态。',
+  clipboardUnavailableMessage: '剪贴板不可用。',
+  mosaicUrlCopiedMessage: '拼贴画 URL 已复制到剪贴板。',
 }

@@ -1,6 +1,6 @@
+import { showAlert } from '../ui/message/show-alert';
 import { ITEM_TYPES } from './constants';
 import { loadItems } from './load-items';
-import { showAlert } from '../ui/message/show-alert';
 
 vi.mock('../ui/message/show-alert', () => ({
   showAlert: vi.fn(),
@@ -178,7 +178,7 @@ describe('loadItems', () => {
       '/data/private.k',
       '/data/private.index.k',
     ]);
-    expect(showAlert).toHaveBeenCalledWith('Unable to resolve private files: 503.');
+    expect(showAlert).toHaveBeenCalledWith('Unable to load private data.');
   });
 
   it('ignores route segments without a matching deck file', async () => {

@@ -43,4 +43,7 @@
   seconds: '{sekundė|sekundės}',
   byline: 'Autorius: {}',
   donationMessage: 'Paaukokite per Ko-fi',
+  unableToSaveAppStateMessage: 'Nepavyko išsaugoti programos būsenos.',
+  clipboardUnavailableMessage: 'Iškarpinė nepasiekiama.',
+  mosaicUrlCopiedMessage: 'Mozaikos URL nukopijuotas į iškarpinę.',
 }

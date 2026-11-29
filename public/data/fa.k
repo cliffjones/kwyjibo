@@ -43,4 +43,7 @@
   seconds: '{ثانیه|ثانیه}',
   byline: 'نوشتهٔ {}',
   donationMessage: 'کمک مالی در کوفی',
+  unableToSaveAppStateMessage: 'ذخیره وضعیت برنامه ممکن نبود.',
+  clipboardUnavailableMessage: 'کلیپ‌بورد در دسترس نیست.',
+  mosaicUrlCopiedMessage: 'پیوند موزاییک در کلیپ‌بورد کپی شد.',
 }

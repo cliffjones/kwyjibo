@@ -43,4 +43,7 @@
   seconds: '{sekunde|sekunde}',
   byline: 'Na {}',
   donationMessage: 'Changia kwenye Ko-fi',
+  unableToSaveAppStateMessage: 'Hali ya programu haikuweza kuhifadhiwa.',
+  clipboardUnavailableMessage: 'Ubao wa kunakili haupatikani.',
+  mosaicUrlCopiedMessage: 'URL ya mosaiki imenakiliwa kwenye ubao wa kunakili.',
 }

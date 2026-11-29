@@ -43,4 +43,7 @@
   seconds: '{sekund|sekunder}',
   byline: 'Af {}',
   donationMessage: 'Donér på Ko-fi',
+  unableToSaveAppStateMessage: 'Appens tilstand kunne ikke gemmes.',
+  clipboardUnavailableMessage: 'Udklipsholderen er ikke tilgængelig.',
+  mosaicUrlCopiedMessage: 'Mosaiklinket er kopieret til udklipsholderen.',
 }

@@ -43,4 +43,7 @@
   seconds: '{segundo|segundos}',
   byline: 'Por {}',
   donationMessage: 'Doe pelo Ko-fi',
+  unableToSaveAppStateMessage: 'Não foi possível guardar o estado da aplicação.',
+  clipboardUnavailableMessage: 'A área de transferência não está disponível.',
+  mosaicUrlCopiedMessage: 'A URL do mosaico foi copiada para a área de transferência.',
 }

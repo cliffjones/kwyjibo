@@ -43,4 +43,7 @@
   seconds: '{second|seconds}',
   byline: 'Na {}',
   donationMessage: 'Donate for Ko-fi',
+  unableToSaveAppStateMessage: 'Dem no fit save app state.',
+  clipboardUnavailableMessage: 'Clipboard no dey available.',
+  mosaicUrlCopiedMessage: 'Mosaic URL don copy enter clipboard.',
 }

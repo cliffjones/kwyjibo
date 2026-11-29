@@ -43,4 +43,7 @@
   seconds: '{ثانية|ثواني}',
   byline: 'بقلم {}',
   donationMessage: 'اتبرع على Ko-fi',
+  unableToSaveAppStateMessage: 'مش قادر أحفظ حالة التطبيق.',
+  clipboardUnavailableMessage: 'الحافظة مش متاحة.',
+  mosaicUrlCopiedMessage: 'اتنسخ رابط الفسيفساء في الحافظة.',
 }

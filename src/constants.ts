@@ -12,6 +12,10 @@ export const LANG = {
   loadingMessage: 'Loading…',
   unableToLoadMessage: 'Unable to load {}.',
   unableToLoadPathMessage: 'Unable to load cards for this path.',
+  unableToLoadPrivateDataMessage: 'Unable to load private data.',
+  unableToParseJsonMessage: 'Unable to parse JSON.',
+  forbiddenJsonKeyMessage: 'Forbidden key detected.',
+  unableToSaveTokenMessage: 'Unable to save token data.',
   mosaicHint: 'Show your mosaic',
   streakHint: 'Your activity streak',
   mosaicHeading: 'Your Mosaic',
@@ -54,4 +58,7 @@ export const LANG = {
   seconds: '{second|seconds}',
   byline: 'By {}',
   donationMessage: 'Donate on Ko-fi',
+  unableToSaveAppStateMessage: 'Unable to save app state.',
+  clipboardUnavailableMessage: 'The clipboard is not available.',
+  mosaicUrlCopiedMessage: 'Your mosaic URL has been copied to the clipboard.',
 };

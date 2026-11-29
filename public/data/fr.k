@@ -43,4 +43,7 @@
   seconds: '{seconde|secondes}',
   byline: 'Par {}',
   donationMessage: 'Faire un don sur Ko-fi',
+  unableToSaveAppStateMessage: 'Impossible d’enregistrer l’état de l’application.',
+  clipboardUnavailableMessage: 'Le presse-papiers n’est pas disponible.',
+  mosaicUrlCopiedMessage: 'Le lien de la mosaïque a été copié dans le presse-papiers.',
 }

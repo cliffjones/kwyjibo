@@ -43,4 +43,7 @@
   seconds: '{سیکنڈ|سیکنڈ}',
   byline: '{} ولوں',
   donationMessage: 'Ko-fi تے عطیہ کرو',
+  unableToSaveAppStateMessage: 'ایپ دی حالت محفوظ نہیں ہو سکی۔',
+  clipboardUnavailableMessage: 'کلپ بورڈ دستیاب نہیں اے۔',
+  mosaicUrlCopiedMessage: 'موزیک URL کلپ بورڈ وچ نقل ہو گیا اے۔',
 }

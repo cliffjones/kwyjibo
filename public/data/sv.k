@@ -43,4 +43,7 @@
   seconds: '{sekund|sekunder}',
   byline: 'Av {}',
   donationMessage: 'Donera på Ko-fi',
+  unableToSaveAppStateMessage: 'Det gick inte att spara appens tillstånd.',
+  clipboardUnavailableMessage: 'Urklippet är inte tillgängligt.',
+  mosaicUrlCopiedMessage: 'Mosaiklänken har kopierats till urklipp.',
 }

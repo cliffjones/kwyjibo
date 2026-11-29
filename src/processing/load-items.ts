@@ -56,8 +56,7 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
         }
 
         if (!response.ok) {
-          const message = LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${file}": ${response.status}`);
-          showAlert(message);
+          showAlert(LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${file}": ${response.status}`));
           return;
         }
 

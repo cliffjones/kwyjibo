@@ -43,4 +43,7 @@
   seconds: '{sekunda|sekund}',
   byline: 'Autor: {}',
   donationMessage: 'Wpłać darowiznę przez Ko-fi',
+  unableToSaveAppStateMessage: 'Nie można zapisać stanu aplikacji.',
+  clipboardUnavailableMessage: 'Schowek jest niedostępny.',
+  mosaicUrlCopiedMessage: 'Adres URL mozaiki skopiowano do schowka.',
 }

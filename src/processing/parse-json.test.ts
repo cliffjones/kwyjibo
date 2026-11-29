@@ -1,5 +1,5 @@
-import { parseJson } from './parse-json';
 import { showAlert } from '../ui/message/show-alert';
+import { parseJson } from './parse-json';
 
 vi.mock('../ui/message/show-alert', () => ({
   showAlert: vi.fn(),

@@ -1,17 +1,23 @@
 import { showAlert } from '../../ui/message/show-alert';
+import { getField } from '../../processing/get-field';
+import type { ConfigData } from '../../processing/types';
 import { showMessage } from '../../ui/message/show-message';
 import { createMosaicUrl } from './create-mosaic-url';
 
-export const copyMosaicUrl = async (tiles: Record<string, string>, href = window.location.href) => {
+export const copyMosaicUrl = async (
+  tiles: Record<string, string>,
+  href = window.location.href,
+  configData: ConfigData = {},
+) => {
   if (!navigator.clipboard?.writeText) {
-    showAlert('The clipboard is not available.');
+    showAlert(getField(configData, 'clipboardUnavailableMessage'));
     return;
   }
 
   try {
     await navigator.clipboard.writeText(createMosaicUrl(tiles, href));
-    showMessage('Your mosaic URL has been copied to the clipboard.');
+    showMessage(getField(configData, 'mosaicUrlCopiedMessage'));
   } catch {
-    showAlert('The clipboard is not available.');
+    showAlert(getField(configData, 'clipboardUnavailableMessage'));
   }
 };

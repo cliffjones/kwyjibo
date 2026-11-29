@@ -43,4 +43,7 @@
   seconds: '{secundă|secunde}',
   byline: 'De {}',
   donationMessage: 'Donează pe Ko-fi',
+  unableToSaveAppStateMessage: 'Starea aplicației nu a putut fi salvată.',
+  clipboardUnavailableMessage: 'Clipboardul nu este disponibil.',
+  mosaicUrlCopiedMessage: 'Adresa mozaicului a fost copiată în clipboard.',
 }

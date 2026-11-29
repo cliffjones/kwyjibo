@@ -1,4 +1,5 @@
 import JSON5 from 'json5';
+import { LANG } from '../constants';
 import { showAlert } from '../ui/message/show-alert';
 import { FORBIDDEN_JSON_KEYS } from './constants';
 
@@ -65,13 +66,13 @@ export const parseJson = (text: string): unknown => {
   try {
     return JSON5.parse(normalizeBareKeys(text), (key, value) => {
       if (FORBIDDEN_JSON_KEYS.includes(key)) {
-        showAlert('Forbidden key detected.');
+        showAlert(LANG.forbiddenJsonKeyMessage);
         return;
       }
       return value;
     });
   } catch (error) {
-    showAlert(`Unable to parse JSON.   ${error}`);
+    showAlert(`${LANG.unableToParseJsonMessage}   ${error}`);
   }
 
   return null;
