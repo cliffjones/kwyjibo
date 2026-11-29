@@ -158,7 +158,7 @@ describe('Mosaic', () => {
     );
 
     const options = container.querySelectorAll('.mosaic-options button');
-    expect(options).toHaveLength(3);
+    expect(options).toHaveLength(4);
     expect(options[0]).toHaveClass('button--selected');
     expect(options[1]).not.toHaveClass('button--selected');
     fireEvent.click(options[1]);

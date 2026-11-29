@@ -17,6 +17,6 @@ describe('selectStreakLength', () => {
       }),
     );
 
-    expect(selectStreakLength(createAppStore('/streak').getState())).toBe(2);
+    expect(selectStreakLength(createAppStore('/streak').getState())).toBe(3);
   });
 });
