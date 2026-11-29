@@ -191,13 +191,16 @@ describe('Mosaic', () => {
       </Provider>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Remove a tile' }));
+    const eraseOption = container.querySelector<HTMLButtonElement>(
+      '.mosaic-options button[title="Remove a tile"]',
+    )!;
+    fireEvent.click(eraseOption);
     fireEvent.click(container.querySelector<HTMLButtonElement>('[data-mosaic-tile="0,0"]')!);
 
     expect(store.getState().mosaic.tiles).toEqual({});
     expect(store.getState().mosaic.currentColor).toBe('transparent');
-    expect(screen.getByRole('button', { name: 'Remove a tile' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Remove a tile' })).toHaveClass('button--selected');
+    expect(eraseOption).toHaveAttribute('aria-pressed', 'true');
+    expect(eraseOption).toHaveClass('button--selected');
     expect(store.getState().pointBalance).toBe(0);
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}').mosaic.tiles).toEqual({});
   });

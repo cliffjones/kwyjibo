@@ -1,0 +1,66 @@
+@use '../../style/color';
+@use '../../style/layer';
+@use '../../style/size';
+@use '../../style/space';
+
+.message {
+  animation-fill-mode: forwards;
+  animation-name: message-fade;
+  animation-timing-function: linear;
+  backface-visibility: hidden;
+  background: color.$message;
+  border-radius: size.$corner;
+  box-shadow: 0 space.$small size.$shadow color.$shadow;
+  box-sizing: border-box;
+  color: color.$ink;
+  margin: 0 auto;
+  opacity: 1;
+  padding: space.$big;
+  pointer-events: auto;
+  position: relative;
+  text-align: start;
+  width: 100%;
+  will-change: opacity;
+
+  &--alert {
+    background: color.$alert;
+  }
+
+  .content {
+    padding-right: space.$big;
+  }
+
+  &-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    position: absolute;
+    right: space.$small;
+    top: space.$small;
+  }
+
+  &-set {
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: space.$mid;
+    left: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: space.$mid;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    z-index: layer.$message;
+  }
+}
+
+@keyframes message-fade {
+  0%,
+  95% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

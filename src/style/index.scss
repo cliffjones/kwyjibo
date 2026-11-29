@@ -18,6 +18,8 @@
   --neutral: #808080;
   --positive: #4080c0;
   --yes: #40a040;
+  --message: #103010;
+  --alert: #301010;
 }
 
 :root[data-theme='light'] {
@@ -30,6 +32,8 @@
   --highlight: #f8f418;
   --icon-ink: #000000;
   --shadow: #00000040;
+  --message: #c0f0c0;
+  --alert: #f0c0c0;
 }
 
 * {

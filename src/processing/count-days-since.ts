@@ -1,4 +1,4 @@
-import { MS_PER_DAY } from './constants';
+import { DAY_IN_MS } from './constants';
 
 // Determines the number of days from a given timestamp to now or a specified time.
 export const countDaysSince = (startTime: number, endTime?: number) => {
@@ -6,5 +6,5 @@ export const countDaysSince = (startTime: number, endTime?: number) => {
     return 0;
   }
 
-  return Math.round(((endTime ?? Date.now()) - startTime) / MS_PER_DAY);
+  return Math.round(((endTime ?? Date.now()) - startTime) / DAY_IN_MS);
 };

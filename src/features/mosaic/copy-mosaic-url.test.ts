@@ -1,6 +1,15 @@
 import { copyMosaicUrl } from './copy-mosaic-url';
+import { showMessage } from '../../ui/message/show-message';
+
+vi.mock('../../ui/message/show-message', () => ({
+  showMessage: vi.fn(),
+}));
 
 describe('copyMosaicUrl', () => {
+  beforeEach(() => {
+    vi.mocked(showMessage).mockClear();
+  });
+
   it('copies the generated mosaic URL', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', { clipboard: { writeText } });
@@ -11,12 +20,11 @@ describe('copyMosaicUrl', () => {
     vi.unstubAllGlobals();
   });
 
-  it('rejects when clipboard access is unavailable', async () => {
+  it('shows an alert when clipboard access is unavailable', async () => {
     vi.stubGlobal('navigator', {});
 
-    await expect(copyMosaicUrl({}, 'https://example.com/k/science')).rejects.toThrow(
-      'Clipboard access is unavailable.',
-    );
+    await expect(copyMosaicUrl({}, 'https://example.com/k/science')).resolves.toBeUndefined();
+    expect(showMessage).toHaveBeenCalledWith('The clipboard is not available.', true);
     vi.unstubAllGlobals();
   });
 });

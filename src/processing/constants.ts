@@ -1,6 +1,6 @@
 import type { LineConfigData, PrivateFiles } from './types';
 
-export const MS_PER_DAY = 1000 * 60 * 60 * 24;
+export const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 export const FORBIDDEN_JSON_KEYS = ['__proto__', 'constructor', 'prototype'];
 

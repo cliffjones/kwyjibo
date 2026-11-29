@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter, useLocation } from 'react-router';
 import { LANG } from '../../constants';
-import { ITEM_TYPES, MS_PER_DAY } from '../../processing/constants';
+import { DAY_IN_MS, ITEM_TYPES } from '../../processing/constants';
 import type { TaskItem } from '../../processing/types';
 import { createAppStore, startDeck } from '../../store';
 import { STORAGE_KEY } from '../../store/constants';
@@ -105,7 +105,7 @@ describe('Header', () => {
     window.localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
-        streakStart: Date.now() - 3 * MS_PER_DAY,
+        streakStart: Date.now() - 3 * DAY_IN_MS,
         streakEnd: Date.now(),
       }),
     );
