@@ -1,6 +1,11 @@
 import { ITEM_TYPES } from '../processing/constants';
 import { getStorageKey } from './get-storage-key';
 import { persistState } from './persist-state';
+import { showAlert } from '../ui/message/show-alert';
+
+vi.mock('../ui/message/show-alert', () => ({
+  showAlert: vi.fn(),
+}));
 
 describe('persistState', () => {
   const createState = () => ({
@@ -51,6 +56,7 @@ describe('persistState', () => {
 
   beforeEach(() => {
     window.localStorage.clear();
+    vi.mocked(showAlert).mockClear();
   });
 
   it('stores the current state under the route key', () => {
@@ -60,15 +66,13 @@ describe('persistState', () => {
   });
 
   it('swallows browser storage errors', () => {
-    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('disk full');
     });
 
     expect(() => persistState(createState())).not.toThrow();
-    expect(errorSpy).toHaveBeenCalledTimes(1);
+    expect(showAlert).toHaveBeenCalledWith('Unable to save app state.   Error: disk full');
 
     setItem.mockRestore();
-    errorSpy.mockRestore();
   });
 });

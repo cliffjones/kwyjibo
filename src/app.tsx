@@ -87,23 +87,14 @@ export const App = ({ path }: { path: string }) => {
   const handleReset = async () => {
     setRevealed(false);
 
-    try {
-      // Keep the confirmation open on failure so the user can retry or cancel.
-      await dispatch(reset(path)).unwrap();
+    const result = await dispatch(reset(path));
+    if (reset.fulfilled.match(result)) {
       setConfirmingReset(false);
       setEndTime(0);
-    } catch (error) {
-      console.error('Unable to reload cards.', error);
     }
   };
 
-  const shareMosaic = async () => {
-    try {
-      await copyMosaicUrl(mosaicTiles);
-    } catch (error) {
-      console.error('Unable to copy mosaic link.', error);
-    }
-  };
+  const shareMosaic = async () => await copyMosaicUrl(mosaicTiles);
 
   const sortedResponses = sortResponses(currentItem?.responses ?? []);
 

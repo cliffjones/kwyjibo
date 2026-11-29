@@ -1,3 +1,4 @@
+import { showAlert } from '../ui/message/show-alert';
 import { STORAGE_KEY } from './constants';
 import { loadRootData } from './load-root-data';
 
@@ -17,6 +18,6 @@ export const saveTokens = (tokens: string[]) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
   } catch (error) {
-    console.error('Unable to save tokens.', error);
+    showAlert(`Unable to save tokens.   ${error}`);
   }
 };

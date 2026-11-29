@@ -1,3 +1,4 @@
+import { showAlert } from '../ui/message/show-alert';
 import { STORAGE_KEY } from './constants';
 import { loadRootData } from './load-root-data';
 import type { MosaicState } from './types';
@@ -13,6 +14,6 @@ export const saveMosaic = (mosaic: MosaicState) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
   } catch (error) {
-    console.error('Unable to save mosaic state.', error);
+    showAlert(`Unable to save mosaic state.   ${error}`);
   }
 };

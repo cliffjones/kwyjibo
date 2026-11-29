@@ -127,7 +127,6 @@ describe('App', () => {
 
   it('keeps the reset confirmation open when reloading the deck fails', async () => {
     mockedLoadItems.mockRejectedValueOnce(new Error('offline'));
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     const store = createAppStore('/reset-error', {}, [
       {
         id: 0,
@@ -146,14 +145,8 @@ describe('App', () => {
     fireEvent.click(screen.getByTitle('Reset'));
     fireEvent.click(screen.getByRole('button', { name: 'Yes' }));
 
-    try {
-      await waitFor(() =>
-        expect(consoleError).toHaveBeenCalledWith('Unable to reload cards.', expect.objectContaining({ message: 'offline' })),
-      );
-      expect(screen.getByText('Really reset the cards?')).toBeInTheDocument();
-    } finally {
-      consoleError.mockRestore();
-    }
+    await waitFor(() => expect(screen.getByText('Really reset the cards?')).toBeInTheDocument());
+    expect(store.getState().kwyjibo.initializing).toBe(false);
   });
 
   it('records an entered answer when an input card is rated', () => {
@@ -326,22 +319,15 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: LANG.heading })).toBeInTheDocument();
   });
 
-  it('logs a failed mosaic-link copy without breaking mosaic mode', async () => {
-    vi.mocked(copyMosaicUrl).mockRejectedValueOnce(new Error('clipboard unavailable'));
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+  it('keeps mosaic mode open after copying a link', async () => {
+    vi.mocked(copyMosaicUrl).mockResolvedValueOnce(undefined);
     const store = createAppStore('/mosaic-copy-error');
 
     renderApp('/mosaic-copy-error/m', store);
 
     fireEvent.click(screen.getByTitle(LANG.mosaicShareHint));
 
-    try {
-      await waitFor(() =>
-        expect(consoleError).toHaveBeenCalledWith('Unable to copy mosaic link.', expect.any(Error)),
-      );
-      expect(screen.getByRole('heading', { name: LANG.mosaicHeading })).toBeInTheDocument();
-    } finally {
-      consoleError.mockRestore();
-    }
+    await waitFor(() => expect(copyMosaicUrl).toHaveBeenCalled());
+    expect(screen.getByRole('heading', { name: LANG.mosaicHeading })).toBeInTheDocument();
   });
 });

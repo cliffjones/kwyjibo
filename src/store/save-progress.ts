@@ -1,3 +1,4 @@
+import { showAlert } from '../ui/message/show-alert';
 import { STORAGE_KEY } from './constants';
 import { loadRootData } from './load-root-data';
 import type { ProgressState } from './types';
@@ -15,6 +16,6 @@ export const saveProgress = (progress: ProgressState) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
   } catch (error) {
-    console.error('Unable to save progress state.', error);
+    showAlert(`Unable to save progress state.   ${error}`);
   }
 };

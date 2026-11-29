@@ -40,7 +40,7 @@ export const resolvePrivateFiles = async (
       files: new Map(result.files.map(({ name, content }) => [name, content])),
     };
   } catch (error) {
-    console.error('Unable to check private files; loading public files only.', error);
+    showAlert(`Unable to check private files; loading public files only.   ${error}`);
     return EMPTY_PRIVATE_FILES;
   }
 };

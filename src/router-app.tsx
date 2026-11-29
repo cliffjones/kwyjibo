@@ -7,6 +7,7 @@ import { loadItems } from './processing/load-items';
 import { createAppStore, type AppStore } from './store';
 import { loadTokens } from './store/load-tokens';
 import { saveTokens } from './store/save-tokens';
+import { showAlert } from './ui/message/show-alert';
 
 type RouteLoad = { path: string; sourcePath: string; store: AppStore } | { path: string; error: Error };
 
@@ -59,7 +60,7 @@ export const RouterApp = () => {
       })
       .catch((error: unknown) => {
         const message = LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${sourcePath}"`);
-        console.error(message, error);
+        showAlert(`${message}   ${error}`);
         if (!canceled) {
           setRouteLoad({
             path,

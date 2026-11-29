@@ -8,6 +8,10 @@ export const copyMosaicUrl = async (tiles: Record<string, string>, href = window
     return;
   }
 
-  await navigator.clipboard.writeText(createMosaicUrl(tiles, href));
-  showMessage('Your mosaic URL has been copied to the clipboard.');
+  try {
+    await navigator.clipboard.writeText(createMosaicUrl(tiles, href));
+    showMessage('Your mosaic URL has been copied to the clipboard.');
+  } catch {
+    showAlert('The clipboard is not available.');
+  }
 };

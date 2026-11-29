@@ -4,6 +4,11 @@ import { ITEM_TYPES } from './processing/constants';
 import { loadItems } from './processing/load-items';
 import type { ConfigData, TaskItem } from './processing/types';
 import { RouterApp } from './router-app';
+import { showAlert } from './ui/message/show-alert';
+
+vi.mock('./ui/message/show-alert', () => ({
+  showAlert: vi.fn(),
+}));
 
 vi.mock('react-router', () => ({
   useLocation: vi.fn(),
@@ -39,6 +44,7 @@ describe('RouterApp', () => {
     mockedUseLocation.mockReturnValue({ pathname: '/science' } as ReturnType<typeof useLocation>);
     mockedNavigate = vi.fn();
     mockedUseNavigate.mockReturnValue((to: To | number, options?: NavigateOptions) => mockedNavigate(to, options));
+    vi.mocked(showAlert).mockClear();
   });
 
   afterEach(() => {
@@ -131,13 +137,10 @@ describe('RouterApp', () => {
   });
 
   it('renders an alert when cards fail to load', async () => {
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     mockedLoadItems.mockRejectedValue(new Error('network failure'));
 
     render(<RouterApp />);
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load cards for this path.');
-    expect(consoleError).toHaveBeenCalledWith('Unable to load "/science".', expect.any(Error));
-
-    consoleError.mockRestore();
+    expect(showAlert).toHaveBeenCalledWith('Unable to load "/science".   Error: network failure');
   });
 });

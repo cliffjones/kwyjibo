@@ -71,7 +71,7 @@ export const parseJson = (text: string): unknown => {
       return value;
     });
   } catch (error) {
-    console.error('Unable to parse JSON.', error);
+    showAlert(`Unable to parse JSON.   ${error}`);
   }
 
   return null;
