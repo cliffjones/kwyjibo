@@ -13,6 +13,10 @@
   position: relative;
   text-align: center;
 
+  &--has-topic {
+    padding-top: calc(space.$big + space.$mid);
+  }
+
   &-toolbar {
     align-items: flex-start;
     display: flex;

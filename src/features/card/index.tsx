@@ -42,7 +42,7 @@ export const Card = ({
   const validRating = rating && rating >= 1 && rating < 5 ? rating : 0;
 
   return (
-    <section className="card">
+    <section className={`card${topic ? ' card--has-topic' : ''}`}>
       <div className="card-toolbar" dir="ltr">
         {topic ? (
           <div className="card-topic" dir="auto">
