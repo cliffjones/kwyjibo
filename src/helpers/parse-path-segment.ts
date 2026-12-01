@@ -23,7 +23,7 @@ export const parsePathSegment = (segment: string) => {
 
   // A valid namespace means we should try to import a base file too.
   if (namespace) {
-    segments.push(`${namespace}.${FILE_EXTENSION}`, `${namespace}.${stem}.${FILE_EXTENSION}`);
+    segments.push(`${namespace}/index.${FILE_EXTENSION}`, `${namespace}/${stem}.${FILE_EXTENSION}`);
   } else {
     segments.push(`${stem}.${FILE_EXTENSION}`);
   }

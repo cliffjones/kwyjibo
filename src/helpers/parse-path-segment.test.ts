@@ -2,7 +2,7 @@ import { parsePathSegment } from './parse-path-segment';
 
 describe('parsePathSegment', () => {
   it('expands namespaced segments into base and topic files', () => {
-    expect(parsePathSegment('science:space')).toEqual(['science.k', 'science.space.k']);
+    expect(parsePathSegment('science:space')).toEqual(['science/index.k', 'science/space.k']);
     expect(parsePathSegment('hello%20world')).toEqual(['hello world.k']);
   });
 

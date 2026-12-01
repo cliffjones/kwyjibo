@@ -8,27 +8,41 @@ import { isTaskData } from './is-task-data';
 import { parseFileData } from './parse-file-data';
 import { parsePathSegment } from './parse-path-segment';
 import { resolvePrivateFiles } from './resolve-private-files';
+import { validatePathSegment } from './validate-path-segment';
 import type { ConfigData, TaskItem } from '../types';
 
 // Loads files corresponding to path segments, returning the combined config data and task items.
 export const loadItems = async (path = '/', tokens: string[] = []): Promise<[ConfigData, ...TaskItem[]]> => {
   // Each route segment should name a data file.
   const pathSegments = path.split('/').filter(Boolean);
+  const explicitNamespaces = new Set(
+    pathSegments
+      .filter((segment) => segment.includes(K_DELIMS.namespace) && parsePathSegment(segment).length === 2)
+      .map((segment) => validatePathSegment(segment.split(K_DELIMS.namespace, 1)[0]))
+      .filter(Boolean),
+  );
 
   // Build each path segment's files together so token checks apply to the segment, not each filename.
   const segmentFiles = pathSegments.map((segment) => {
     const files = parsePathSegment(segment);
-    if (segment !== DEFAULT_PATH && !segment.includes(K_DELIMS.namespace)) {
-      files.push(...parsePathSegment(`${segment}${K_DELIMS.namespace}${DEFAULT_PATH}`));
+    const stem = validatePathSegment(segment);
+    if (stem !== DEFAULT_PATH && stem !== 'index' && !segment.includes(K_DELIMS.namespace) && files.length) {
+      const namespaceFiles = parsePathSegment(`${segment}${K_DELIMS.namespace}${DEFAULT_PATH}`);
+      if (explicitNamespaces.has(stem)) {
+        namespaceFiles.pop();
+      }
+      files.push(...namespaceFiles);
     }
     return { segment, files: [...new Set(files)] };
   });
-  const candidateFiles = [...new Set(segmentFiles.flatMap(({ files }) => files))];
+  const globalIndex = `index.${FILE_EXTENSION}`;
+  const routeFiles = [...new Set(segmentFiles.flatMap(({ files }) => files))].filter((file) => file !== globalIndex);
 
-  // If there aren't any valid path segments, default to `index.k`.
-  if (!candidateFiles.length) {
-    candidateFiles.push(`${DEFAULT_PATH}.${FILE_EXTENSION}`);
+  // If there aren't any valid path segments, load the home page.
+  if (!pathSegments.length || !segmentFiles.some(({ files }) => files.length > 0)) {
+    routeFiles.push(`${DEFAULT_PATH}.${FILE_EXTENSION}`);
   }
+  const candidateFiles = [globalIndex, ...routeFiles];
 
   // Ask the server which route segments match the supplied tokens.
   const privateFiles = await resolvePrivateFiles(
@@ -39,9 +53,9 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
   // Load each file, ignoring any that fail to load, and expand any remote references within them.
   const itemGroups = await Promise.all(
     candidateFiles.map(async (file) => {
-      const privateContent = privateFiles.files.get(file);
+      const privateContent = file === globalIndex ? undefined : privateFiles.files.get(file);
       const privateSegmentMatched = segmentFiles.some(
-        ({ segment, files }) => privateFiles.segments.has(segment) && files.includes(file),
+        ({ segment, files }) => file !== globalIndex && privateFiles.segments.has(segment) && files.includes(file),
       );
       let data: string;
 
@@ -50,7 +64,7 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
       } else if (privateSegmentMatched) {
         return [];
       } else {
-        const response = await fetch(`${DATA_PATH}${encodeURIComponent(file)}`);
+        const response = await fetch(`${DATA_PATH}${file.split('/').map(encodeURIComponent).join('/')}`);
         if (response.status === 403 || response.status === 404) {
           return [];
         }

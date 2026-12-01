@@ -70,29 +70,29 @@ describe('RouterApp', () => {
 
   it('removes token segments from the route and persists non-empty tokens globally', async () => {
     window.localStorage.setItem('kwyjibo', JSON.stringify({ tokens: ['saved'], preference: 'compact' }));
-    mockedUseLocation.mockReturnValue({ pathname: '/=alpha/dev/=/=beta/=alpha' } as ReturnType<typeof useLocation>);
+    mockedUseLocation.mockReturnValue({ pathname: '/:alpha/es:help/:/:beta/:alpha' } as ReturnType<typeof useLocation>);
     mockedLoadItems.mockResolvedValue([{}, ...items]);
 
     const { rerender } = render(<RouterApp />);
 
-    expect(mockedNavigate).toHaveBeenCalledWith({ pathname: '/dev' }, { replace: true });
+    expect(mockedNavigate).toHaveBeenCalledWith({ pathname: '/es:help' }, { replace: true });
     expect(mockedLoadItems).not.toHaveBeenCalled();
     expect(JSON.parse(window.localStorage.getItem('kwyjibo') ?? 'null')).toEqual({
       tokens: ['saved', 'alpha', 'beta'],
       preference: 'compact',
     });
 
-    mockedUseLocation.mockReturnValue({ pathname: '/dev' } as ReturnType<typeof useLocation>);
+    mockedUseLocation.mockReturnValue({ pathname: '/es:help' } as ReturnType<typeof useLocation>);
     rerender(<RouterApp />);
 
     expect(await screen.findByRole('heading', { name: 'Kwyjibo' })).toBeInTheDocument();
-    expect(mockedLoadItems).toHaveBeenCalledWith('/dev', ['saved', 'alpha', 'beta']);
-    expect(JSON.parse(window.localStorage.getItem('kwyjibo:dev') ?? 'null').sourcePath).toBe('/dev');
+    expect(mockedLoadItems).toHaveBeenCalledWith('/es:help', ['saved', 'alpha', 'beta']);
+    expect(JSON.parse(window.localStorage.getItem('kwyjibo:es:help') ?? 'null').sourcePath).toBe('/es:help');
   });
 
   it('passes padded Base64URL tokens through from the browser path', async () => {
     const token = 'u_qGpgzlqkxA1sZns1tPNRi8o6XI9ZFqu2PxwCZR60Y=';
-    mockedUseLocation.mockReturnValue({ pathname: `/=${token}/test-private` } as ReturnType<typeof useLocation>);
+    mockedUseLocation.mockReturnValue({ pathname: `/:${token}/test-private` } as ReturnType<typeof useLocation>);
     mockedLoadItems.mockResolvedValue([{}, ...items]);
 
     const { rerender } = render(<RouterApp />);
@@ -103,6 +103,27 @@ describe('RouterApp', () => {
 
     expect(await screen.findByRole('heading', { name: 'Kwyjibo' })).toBeInTheDocument();
     expect(mockedLoadItems).toHaveBeenCalledWith('/test-private', [token]);
+  });
+
+  it('redirects a token-only route to the root', () => {
+    mockedUseLocation.mockReturnValue({ pathname: '/:alpha' } as ReturnType<typeof useLocation>);
+
+    render(<RouterApp />);
+
+    expect(mockedNavigate).toHaveBeenCalledWith({ pathname: '/' }, { replace: true });
+    expect(JSON.parse(window.localStorage.getItem('kwyjibo') ?? 'null').tokens).toEqual(['alpha']);
+    expect(mockedLoadItems).not.toHaveBeenCalled();
+  });
+
+  it('does not treat an equals-prefixed route as a token', async () => {
+    mockedUseLocation.mockReturnValue({ pathname: '/=alpha' } as ReturnType<typeof useLocation>);
+    mockedLoadItems.mockResolvedValue([{}, ...items]);
+
+    render(<RouterApp />);
+
+    expect(await screen.findByRole('heading', { name: 'Kwyjibo' })).toBeInTheDocument();
+    expect(mockedNavigate).not.toHaveBeenCalled();
+    expect(mockedLoadItems).toHaveBeenCalledWith('/=alpha', []);
   });
 
   it('sets the document language from the loaded deck config', async () => {

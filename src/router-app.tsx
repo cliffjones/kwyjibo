@@ -3,6 +3,7 @@ import { Provider } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { App } from './app';
 import { DEFAULT_LANG, LANG, PLACEHOLDER_PATTERN, RTL_LANGS } from './constants';
+import { K_DELIMS } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
 import { createAppStore, type AppStore } from './store';
 import { loadTokens } from './store/helpers/load-tokens';
@@ -24,11 +25,11 @@ export const RouterApp = () => {
       path
         .split('/')
         .filter((segment) => {
-          if (!segment.startsWith('=')) {
+          if (!segment.startsWith(K_DELIMS.namespace)) {
             return true;
           }
 
-          const token = segment.slice(1);
+          const token = segment.slice(K_DELIMS.namespace.length);
           if (token) {
             routeTokens.push(token);
           }

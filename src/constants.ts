@@ -1,4 +1,4 @@
-export const DEFAULT_PATH = 'index';
+export const DEFAULT_PATH = 'home';
 export const FILE_EXTENSION = 'k';
 export const MOSAIC_PATH = 'm';
 
