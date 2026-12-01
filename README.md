@@ -1,25 +1,19 @@
 # Kwyjibo
 
-Kwyjibo is a simple flashcard app with big ambitions.
+Kwyjibo is a customizable system for quizzes, flashcards, to-do lists, and activity tracking.
 
-## React + Vite
+## Architecture
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+- [src/main.tsx](./src/main.tsx) starts React and the router; [RouterApp](./src/router-app.tsx) loads route data and creates the store for [App](./src/app.tsx).
+- [src/features](./src/features) contains app-specific features; [src/ui](./src/ui) contains reusable interface components.
+- [src/store](./src/store) contains Redux actions, reducers, selectors, and persistence helpers. Shared app-domain types live in [src/types.ts](./src/types.ts).
+- `helpers` directories contain domain-specific functions owned by their feature, UI component, or store. [src/helpers](./src/helpers) is for App and RouterApp logic, including data loading and parsing.
+- [src/utils](./src/utils) contains project-independent, generally pure functions. A clock-dependent utility is an exception: `countDaysSince` uses the current time when no end time is supplied.
+- [src/style](./src/style) contains shared styling. Tests live alongside the modules they exercise.
 
-Currently, two official plugins are available:
+Run `npm run dev` for local development, `npm test` for tests, and `npm run lint` for linting and test type-checking.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-### React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-### Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-
-### Deploying to Apache
+## Deploying to Apache
 
 Set the `homepage` field in `package.json` to the public URL where the app will be hosted. Vite uses its pathname as the build base, including when the app is hosted in a subdirectory.
 

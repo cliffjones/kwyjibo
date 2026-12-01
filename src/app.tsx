@@ -14,7 +14,6 @@ import { Setup } from './features/setup';
 import { getResults } from './helpers/get-results';
 import { ITEM_TYPES, K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
-import { getTime } from './utils/get-time';
 import { sortResponses } from './helpers/sort-responses';
 import { reset, respond, setCustomData, type AppDispatch, type RootState } from './store';
 import './style/index.scss';
@@ -72,7 +71,9 @@ export const App = ({ path }: { path: string }) => {
     setRevealed(false);
     setLastRating(rating);
     setRatingAnimationKey((value) => value + 1);
-    setEndTime(getTime());
+    // The clock is read in response to a rating event, not during render.
+    // oxlint-disable-next-line react/purity
+    setEndTime(Date.now());
     dispatch(respond({ rating, response }));
   };
 

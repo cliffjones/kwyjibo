@@ -1,5 +1,4 @@
 import { createTaskItem } from '../../helpers/create-task-item';
-import { getTime } from '../../utils/get-time';
 import { parseFileData } from '../../helpers/parse-file-data';
 import { sortItems } from './sort-items';
 import type { ConfigData, HistoryItem, TaskData, TaskItem } from '../../types';
@@ -13,7 +12,7 @@ export const createInitialState = (
   customData = '',
   lightMode = false,
   initializing = true,
-  startTime = getTime(),
+  startTime = Date.now(),
   ratingTotal = 0,
   ratingCount = 0,
   resolvedCustomData?: string,

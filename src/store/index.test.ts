@@ -145,6 +145,66 @@ describe('app store', () => {
     }
   });
 
+  it('does not change progress for invalid ratings or when no item is active', () => {
+    const store = createAppStore('/test', {}, [
+      {
+        id: 0,
+        type: ITEM_TYPES.question,
+        topic: 'Science',
+        task: 'Question?',
+        solution: 'Answer.',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+
+    const initialState = store.getState();
+    store.dispatch(respond({ rating: 0 }));
+    store.dispatch(respond({ rating: 6 }));
+    expect(store.getState()).toEqual(initialState);
+
+    store.dispatch(respond({ rating: 5 }));
+    expect(store.getState().kwyjibo.currentId).toBeNull();
+    const completedState = store.getState();
+    store.dispatch(respond({ rating: 5 }));
+    expect(store.getState()).toEqual(completedState);
+  });
+
+  it('only updates mosaic tiles when enough points are available', () => {
+    const store = createAppStore('/test', {}, [
+      {
+        id: 0,
+        type: ITEM_TYPES.question,
+        topic: 'Science',
+        task: 'First?',
+        solution: 'Answer.',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: ITEM_TYPES.question,
+        topic: 'Science',
+        task: 'Second?',
+        solution: 'Answer.',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+
+    const initialMosaic = store.getState().mosaic;
+    store.dispatch(setMosaicTile({ tileKey: '0,0', colorOptions: ['#112233'] }));
+    expect(store.getState().mosaic).toEqual(initialMosaic);
+    expect(store.getState().pointBalance).toBe(0);
+
+    store.dispatch(respond({ rating: 5 }));
+    store.dispatch(respond({ rating: 5 }));
+    expect(store.getState().pointBalance).toBe(1);
+    store.dispatch(setMosaicTile({ tileKey: '0,0', colorOptions: ['#112233'] }));
+    expect(store.getState().mosaic.tiles['0,0']).toBe(initialMosaic.currentColor);
+    expect(store.getState().pointBalance).toBe(0);
+  });
+
   it('keeps streakStart and updates streakEnd when a rating occurs within 48 hours', () => {
     vi.useFakeTimers();
 
