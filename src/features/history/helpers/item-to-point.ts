@@ -1,7 +1,7 @@
-import { ITEM_TYPES } from '../../../processing/constants';
-import { extractFirstNumber } from '../../../processing/extract-first-number';
-import { ratingToPercent } from '../../../processing/rating-to-percent';
-import type { HistoryItem } from '../../../processing/types';
+import { ITEM_TYPES } from '../../../helpers/constants';
+import { extractFirstNumber } from '../../../utils/extract-first-number';
+import { ratingToPercent } from '../../rating/helpers/rating-to-percent';
+import type { HistoryItem } from '../../../helpers/types';
 import '../style.scss';
 import type { Point } from '../types';
 

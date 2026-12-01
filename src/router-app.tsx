@@ -3,10 +3,10 @@ import { Provider } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { App } from './app';
 import { DEFAULT_LANG, LANG, PLACEHOLDER_PATTERN, RTL_LANGS } from './constants';
-import { loadItems } from './processing/load-items';
+import { loadItems } from './helpers/load-items';
 import { createAppStore, type AppStore } from './store';
-import { loadTokens } from './store/load-tokens';
-import { saveTokens } from './store/save-tokens';
+import { loadTokens } from './store/helpers/load-tokens';
+import { saveTokens } from './store/helpers/save-tokens';
 import { showAlert } from './ui/message/helpers/show-alert';
 
 type RouteLoad = { path: string; sourcePath: string; store: AppStore } | { path: string; error: Error };

@@ -1,4 +1,4 @@
-import type { HistoryItem } from '../../../processing/types';
+import type { HistoryItem } from '../../../helpers/types';
 import { bucketItems } from './bucket-items';
 import { LINE_ALPHA } from '../constants';
 import { shiftColor } from './shift-color';

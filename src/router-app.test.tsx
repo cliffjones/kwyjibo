@@ -1,8 +1,8 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { useLocation, useNavigate, type NavigateOptions, type To } from 'react-router';
-import { ITEM_TYPES } from './processing/constants';
-import { loadItems } from './processing/load-items';
-import type { ConfigData, TaskItem } from './processing/types';
+import { ITEM_TYPES } from './helpers/constants';
+import { loadItems } from './helpers/load-items';
+import type { ConfigData, TaskItem } from './helpers/types';
 import { RouterApp } from './router-app';
 import { showAlert } from './ui/message/helpers/show-alert';
 
@@ -15,7 +15,7 @@ vi.mock('react-router', () => ({
   useNavigate: vi.fn(() => vi.fn()),
 }));
 
-vi.mock('./processing/load-items', () => ({
+vi.mock('./helpers/load-items', () => ({
   loadItems: vi.fn(),
 }));
 

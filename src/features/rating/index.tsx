@@ -1,4 +1,4 @@
-import { getField } from '../../processing/get-field';
+import { getField } from '../../helpers/get-field';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../../store';
 import { Button } from '../../ui/button';

@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { PLACEHOLDER_PATTERN } from '../../constants';
-import { getField } from '../../processing/get-field';
+import { getField } from '../../helpers/get-field';
 import { RootState } from '../../store';
 import { Content } from '../../ui/content';
 import { Icon } from '../../ui/icon';

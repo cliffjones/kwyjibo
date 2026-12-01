@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { getField } from '../../processing/get-field';
+import { getField } from '../../helpers/get-field';
 import { setMosaicColor, type AppDispatch, type RootState } from '../../store';
-import { selectStreakLength } from '../../store/select-streak-length';
+import { selectStreakLength } from '../../store/selectors/select-streak-length';
 import { Button } from '../../ui/button';
 import { Icon } from '../../ui/icon';
 import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS, MOSAIC_ERASER_COLOR } from './constants';

@@ -1,4 +1,4 @@
-import { extractLineConfig } from '../../processing/extract-line-config';
+import { extractLineConfig } from './helpers/extract-line-config';
 import { renderContent } from './helpers/render-content';
 import './style.scss';
 import { tokenizeContent } from './helpers/tokenize-content';

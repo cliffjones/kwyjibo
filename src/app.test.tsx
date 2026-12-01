@@ -3,12 +3,12 @@ import { Provider } from 'react-redux';
 import { MemoryRouter, useLocation } from 'react-router';
 import { App } from './app';
 import { LANG } from './constants';
-import { ITEM_TYPES } from './processing/constants';
+import { ITEM_TYPES } from './helpers/constants';
 import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
-import { loadItems } from './processing/load-items';
+import { loadItems } from './helpers/load-items';
 import { createAppStore, respond, setCustomData, setLightMode, startDeck } from './store';
 
-vi.mock('./processing/load-items', () => ({
+vi.mock('./helpers/load-items', () => ({
   loadItems: vi.fn(),
   hasRemoteBlock: vi.fn((text: string) => {
     const blocks = text
@@ -25,7 +25,7 @@ vi.mock('./processing/load-items', () => ({
     });
   }),
   parseCustomData: vi.fn(async (text: string) => {
-    const { parseFileData } = await import('./processing/parse-file-data');
+    const { parseFileData } = await import('./helpers/parse-file-data');
     return parseFileData(text);
   }),
   resolveRemoteText: vi.fn(async (text: string) => text),

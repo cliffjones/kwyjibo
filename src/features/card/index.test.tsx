@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { Provider } from 'react-redux';
-import type { ConfigData } from '../../processing/types';
+import type { ConfigData } from '../../helpers/types';
 import { createAppStore } from '../../store';
 import { Card } from './index';
 

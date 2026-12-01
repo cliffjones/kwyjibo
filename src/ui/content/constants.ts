@@ -1,3 +1,14 @@
+import type { LineConfigData } from './types';
+
+export const LINE_CONFIG_KEYS = [
+  'left',
+  'right',
+  'start',
+  'end',
+  'order',
+  'value',
+] satisfies (keyof LineConfigData)[] as string[];
+
 export const CONTENT_DELIMS = {
   code: '`',
   em: '*',

@@ -2,11 +2,12 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter, useLocation } from 'react-router';
 import { LANG } from '../../constants';
-import { DAY_IN_MS, ITEM_TYPES } from '../../processing/constants';
-import type { TaskItem } from '../../processing/types';
+import { ITEM_TYPES } from '../../helpers/constants';
+import { DAY_IN_MS } from '../../utils/constants';
+import type { TaskItem } from '../../helpers/types';
 import { createAppStore, startDeck } from '../../store';
 import { STORAGE_KEY } from '../../store/constants';
-import { getStorageKey } from '../../store/get-storage-key';
+import { getStorageKey } from '../../store/helpers/get-storage-key';
 import { Header } from './index';
 
 const items: TaskItem[] = [

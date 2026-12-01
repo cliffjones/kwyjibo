@@ -1,0 +1,35 @@
+import { ITEM_TYPES } from '../../helpers/constants';
+import { isPlainObject } from '../../utils/is-plain-object';
+import type { TaskItem } from '../../helpers/types';
+
+export const isTaskItem = (value: unknown): value is TaskItem => {
+  if (!isPlainObject(value)) {
+    return false;
+  }
+
+  if (typeof value.id !== 'number') {
+    return false;
+  }
+
+  if (typeof value.type !== 'string') {
+    return false;
+  }
+
+  if (typeof value.topic !== 'string') {
+    return false;
+  }
+
+  if (!value.task || typeof value.task !== 'string') {
+    return false;
+  }
+
+  if (value.type === ITEM_TYPES.question && (!value.solution || typeof value.solution !== 'string')) {
+    return false;
+  }
+
+  if (typeof value.rating !== 'number' || value.rating < 0 || value.rating > 5) {
+    return false;
+  }
+
+  return true;
+};

@@ -1,7 +1,7 @@
 import { ALTERNATION_PATTERN, PLACEHOLDER_PATTERN } from '../constants';
-import { formatDuration } from '../processing/format-duration';
-import { getField } from '../processing/get-field';
-import type { ConfigData } from '../processing/types';
+import { formatDuration } from './format-duration';
+import { getField } from './get-field';
+import type { ConfigData } from './types';
 
 // Calculates the accuracy percentage based on the total rating and the number of rated items.
 const getAccuracy = (total: number, count: number): number => {

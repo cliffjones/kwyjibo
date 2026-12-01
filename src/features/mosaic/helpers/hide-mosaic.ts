@@ -1,6 +1,6 @@
 import { NavigateFunction } from 'react-router';
 import { MOSAIC_PATH } from '../../../constants';
-import { K_DELIMS } from '../../../processing/constants';
+import { K_DELIMS } from '../../../helpers/constants';
 
 export const hideMosaic = (path: string, navigate: NavigateFunction) => {
   const segments = path

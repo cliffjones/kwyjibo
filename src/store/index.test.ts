@@ -1,6 +1,6 @@
-import { ITEM_TYPES } from '../processing/constants';
-import * as dataModule from '../processing/load-items';
-import { getStorageKey } from './get-storage-key';
+import { ITEM_TYPES } from '../helpers/constants';
+import * as dataModule from '../helpers/load-items';
+import { getStorageKey } from './helpers/get-storage-key';
 import { createAppStore, respond, setCustomData, setLightMode, setMosaicTile, startDeck } from './index';
 
 describe('app store', () => {

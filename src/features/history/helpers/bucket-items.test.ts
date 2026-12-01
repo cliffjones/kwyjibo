@@ -1,5 +1,5 @@
-import { ITEM_TYPES } from '../../../processing/constants';
-import type { HistoryItem } from '../../../processing/types';
+import { ITEM_TYPES } from '../../../helpers/constants';
+import type { HistoryItem } from '../../../helpers/types';
 import { bucketItems } from './bucket-items';
 
 const createItem = (time: number, rating: number): HistoryItem => ({

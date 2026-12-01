@@ -1,4 +1,4 @@
-import type { ConfigData, HistoryItem, TaskItem } from '../processing/types';
+import type { ConfigData, HistoryItem, TaskItem } from '../helpers/types';
 
 export type ProgressState = {
   pointBalance: number;

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useSelector } from 'react-redux';
-import { getField } from '../../processing/get-field';
-import { ratingToPercent } from '../../processing/rating-to-percent';
+import { getField } from '../../helpers/get-field';
+import { ratingToPercent } from '../rating/helpers/rating-to-percent';
 import { RootState } from '../../store';
 import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';

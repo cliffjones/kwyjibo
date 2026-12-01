@@ -1,7 +1,7 @@
 import { Chart, Legend, LineController, LineElement, LinearScale, PointElement, Tooltip } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { useSelector } from 'react-redux';
-import { getField } from '../../processing/get-field';
+import { getField } from '../../helpers/get-field';
 import type { RootState } from '../../store';
 import { DARK_MODE, LIGHT_MODE } from '../../style/constants';
 import { Card } from '../card';
