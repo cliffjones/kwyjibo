@@ -15,8 +15,9 @@ export const tokenizeContent = (value: string): ContentToken[] => {
 
     const listItemMatch = CONTENT_LIST_ITEM_PATTERN.exec(value.slice(position));
     if (listItemMatch?.[1]) {
-      if (position > textStart) {
-        tokens.push({ type: 'text', text: value.slice(textStart, position) });
+      const textEnd = position + (listItemMatch[0].startsWith('   - ') ? 3 : 0);
+      if (textEnd > textStart) {
+        tokens.push({ type: 'text', text: value.slice(textStart, textEnd) });
       }
       tokens.push({ type: 'list-item', text: listItemMatch[1].trim() });
       position += listItemMatch[0].length;

@@ -42,6 +42,20 @@ describe('Content', () => {
     expect(screen.getAllByRole('listitem').map((item) => item.querySelector('br'))).toEqual([null, null]);
   });
 
+  it('renders triple-space gaps before and between lists', () => {
+    const { container } = render(<Content text="Examples:   - First  - Second   - Third   After" />);
+    const lists = screen.getAllByRole('list');
+    const gaps = container.querySelectorAll('.content-gap');
+
+    expect(lists.map((list) => list.querySelectorAll('li').length)).toEqual([2, 1]);
+    expect(gaps).toHaveLength(3);
+    expect(gaps[0].nextElementSibling).toBe(lists[0]);
+    expect(lists[0].nextElementSibling).toBe(gaps[1]);
+    expect(gaps[1].nextElementSibling).toBe(lists[1]);
+    expect(lists[1].nextElementSibling).toBe(gaps[2]);
+    gaps.forEach((gap) => expect(gap).toBeEmptyDOMElement());
+  });
+
   it('renders an image inside a link', () => {
     render(<Content text="[![Kwyjibo](logo.png)](https://example.com)" />);
 
