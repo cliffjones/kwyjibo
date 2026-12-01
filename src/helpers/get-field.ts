@@ -1,5 +1,5 @@
 import { LANG } from '../constants';
-import type { ConfigData } from './types';
+import type { ConfigData } from '../types';
 
 type ConfigLangField = keyof ConfigData & keyof typeof LANG;
 

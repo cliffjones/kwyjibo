@@ -1,7 +1,7 @@
 import { ITEM_TYPES } from './constants';
 import { isPlainObject } from '../utils/is-plain-object';
 import { parseJson } from './parse-json';
-import type { TaskData, TaskItem } from './types';
+import type { TaskData, TaskItem } from '../types';
 
 export const createTaskItem = (item: TaskData, id: number): TaskItem => {
   const topic = item.topic ?? '';

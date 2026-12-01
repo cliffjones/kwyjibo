@@ -1,4 +1,4 @@
-import { TaskItem } from '../../helpers/types';
+import { TaskItem } from '../../types';
 
 // Sorts a given list of items by their rating values, shuffling items with equal ratings.
 export const sortItems = (items: TaskItem[]) =>

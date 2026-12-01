@@ -1,6 +1,6 @@
 import { ITEM_TYPES } from '../../helpers/constants';
 import { isPlainObject } from '../../utils/is-plain-object';
-import type { TaskItem } from '../../helpers/types';
+import type { TaskItem } from '../../types';
 
 export const isTaskItem = (value: unknown): value is TaskItem => {
   if (!isPlainObject(value)) {

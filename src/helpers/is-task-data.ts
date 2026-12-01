@@ -1,6 +1,6 @@
 import { isPlainObject } from '../utils/is-plain-object';
 import { isResponseData } from './is-response-data';
-import type { TaskData } from './types';
+import type { TaskData } from '../types';
 
 export const isTaskData = (value: unknown): value is TaskData => {
   if (!isPlainObject(value)) {

@@ -1,16 +1,4 @@
-import type { ConfigData, HistoryItem, TaskItem } from '../helpers/types';
-
-export type ProgressState = {
-  pointBalance: number;
-  streakStart: number;
-  streakEnd: number;
-};
-
-export type MosaicState = {
-  tiles: Record<string, string>;
-  currentColor: string;
-  colorOptions: string[];
-};
+import type { ConfigData, HistoryItem, TaskItem } from '../types';
 
 export type AppState = {
   sourcePath: string;
@@ -27,4 +15,16 @@ export type AppState = {
   remainingIds: number[];
   currentId: number | null;
   history: HistoryItem[];
+};
+
+export type ProgressState = {
+  pointBalance: number;
+  streakStart: number;
+  streakEnd: number;
+};
+
+export type MosaicState = {
+  tiles: Record<string, string>;
+  currentColor: string;
+  colorOptions: string[];
 };

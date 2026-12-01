@@ -5,7 +5,7 @@ import { getTime } from '../utils/get-time';
 import { loadItems } from '../helpers/load-items';
 import { parseFileData } from '../helpers/parse-file-data';
 import { sortItems } from './helpers/sort-items';
-import type { ConfigData, TaskData, TaskItem } from '../helpers/types';
+import type { ConfigData, TaskData, TaskItem } from '../types';
 import { createInitialState } from './helpers/create-initial-state';
 import { getStorageKey } from './helpers/get-storage-key';
 import { loadMosaic } from './helpers/load-mosaic';

@@ -1,5 +1,5 @@
 import { isPlainObject } from '../../utils/is-plain-object';
-import type { HistoryItem } from '../../helpers/types';
+import type { HistoryItem } from '../../types';
 
 export const isHistoryItem = (value: unknown): value is HistoryItem => {
   if (!isPlainObject(value)) {

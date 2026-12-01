@@ -3,7 +3,7 @@ import { isConfigData } from './is-config-data';
 import { isTaskData } from './is-task-data';
 import { normalizeDataText } from './normalize-data-text';
 import { parseJson } from './parse-json';
-import type { ConfigData, ResponseData, TaskData } from './types';
+import type { ConfigData, ResponseData, TaskData } from '../types';
 
 // Parses a K-format data string into a configuration object and an array of task objects.
 export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {

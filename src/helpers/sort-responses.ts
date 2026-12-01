@@ -1,4 +1,4 @@
-import { ResponseData } from './types';
+import { ResponseData } from '../types';
 
 // Sorts a given list of responses by their order values, shuffling items with equal orders.
 export const sortResponses = (items: ResponseData[]) =>

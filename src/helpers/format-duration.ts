@@ -1,6 +1,6 @@
 import { ALTERNATION_PATTERN } from '../constants';
 import { getField } from './get-field';
-import { ConfigData } from './types';
+import { ConfigData } from '../types';
 
 const SECONDS_IN_DAY = 24 * 60 * 60;
 const SECONDS_IN_HOUR = 60 * 60;

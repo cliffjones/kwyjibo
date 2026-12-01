@@ -2,7 +2,7 @@ import { createTaskItem } from '../../helpers/create-task-item';
 import { getTime } from '../../utils/get-time';
 import { parseFileData } from '../../helpers/parse-file-data';
 import { sortItems } from './sort-items';
-import type { ConfigData, HistoryItem, TaskData, TaskItem } from '../../helpers/types';
+import type { ConfigData, HistoryItem, TaskData, TaskItem } from '../../types';
 import type { AppState } from '../types';
 
 // Creates the initial app state, optionally using a set of loaded items and custom data.

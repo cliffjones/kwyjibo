@@ -1,4 +1,4 @@
-import type { HistoryItem } from '../../../helpers/types';
+import type { HistoryItem } from '../../../types';
 import { averagePoints } from './average-points';
 import { MAX_TIME_BUCKETS } from '../constants';
 import { itemToPoint } from './item-to-point';

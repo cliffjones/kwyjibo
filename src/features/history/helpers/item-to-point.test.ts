@@ -1,5 +1,5 @@
 import { ITEM_TYPES } from '../../../helpers/constants';
-import type { HistoryItem } from '../../../helpers/types';
+import type { HistoryItem } from '../../../types';
 import { itemToPoint } from './item-to-point';
 
 const createItem = (overrides: Partial<HistoryItem> = {}): HistoryItem => ({

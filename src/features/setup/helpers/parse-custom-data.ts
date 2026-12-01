@@ -1,7 +1,7 @@
 import { isValidUrl } from '../../../utils/is-valid-url';
 import { loadRemoteData } from '../../../helpers/load-remote-data';
 import { parseFileData } from '../../../helpers/parse-file-data';
-import type { ConfigData, TaskData } from '../../../helpers/types';
+import type { ConfigData, TaskData } from '../../../types';
 
 // Parses a user-supplied data string into a configuration object and an array of task objects.
 export const parseCustomData = async (text: string): Promise<[ConfigData, ...TaskData[]]> => {

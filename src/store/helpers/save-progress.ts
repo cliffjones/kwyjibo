@@ -1,5 +1,5 @@
 import { getField } from '../../helpers/get-field';
-import type { ConfigData } from '../../helpers/types';
+import type { ConfigData } from '../../types';
 import { showAlert } from '../../ui/message/helpers/show-alert';
 import { STORAGE_KEY } from '../constants';
 import { loadRootData } from './load-root-data';

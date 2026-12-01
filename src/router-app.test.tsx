@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { useLocation, useNavigate, type NavigateOptions, type To } from 'react-router';
 import { ITEM_TYPES } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
-import type { ConfigData, TaskItem } from './helpers/types';
+import type { ConfigData, TaskItem } from './types';
 import { RouterApp } from './router-app';
 import { showAlert } from './ui/message/helpers/show-alert';
 

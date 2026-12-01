@@ -1,6 +1,6 @@
 import { isValidUrl } from '../utils/is-valid-url';
 import { loadRemoteData } from './load-remote-data';
-import type { ConfigData, TaskData } from './types';
+import type { ConfigData, TaskData } from '../types';
 
 // Expands any remote data references within a group of task items, merging their config data into a single object.
 export const expandRemoteItems = async (group: [ConfigData, ...TaskData[]]): Promise<[ConfigData, ...TaskData[]]> => {

@@ -8,7 +8,7 @@ import { isTaskData } from './is-task-data';
 import { parseFileData } from './parse-file-data';
 import { parsePathSegment } from './parse-path-segment';
 import { resolvePrivateFiles } from './resolve-private-files';
-import type { ConfigData, TaskItem } from './types';
+import type { ConfigData, TaskItem } from '../types';
 
 // Loads files corresponding to path segments, returning the combined config data and task items.
 export const loadItems = async (path = '/', tokens: string[] = []): Promise<[ConfigData, ...TaskItem[]]> => {

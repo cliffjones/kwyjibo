@@ -1,6 +1,6 @@
 import { showAlert } from '../../../ui/message/helpers/show-alert';
 import { getField } from '../../../helpers/get-field';
-import type { ConfigData } from '../../../helpers/types';
+import type { ConfigData } from '../../../types';
 import { showMessage } from '../../../ui/message/helpers/show-message';
 import { createMosaicUrl } from './create-mosaic-url';
 

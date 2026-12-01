@@ -4,7 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router';
 import { LANG } from '../../constants';
 import { ITEM_TYPES } from '../../helpers/constants';
 import { DAY_IN_MS } from '../../utils/constants';
-import type { TaskItem } from '../../helpers/types';
+import type { TaskItem } from '../../types';
 import { createAppStore, startDeck } from '../../store';
 import { STORAGE_KEY } from '../../store/constants';
 import { getStorageKey } from '../../store/helpers/get-storage-key';

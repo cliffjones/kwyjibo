@@ -1,5 +1,5 @@
 import { isPlainObject } from '../utils/is-plain-object';
-import type { ConfigData } from './types';
+import type { ConfigData } from '../types';
 
 export const isConfigData = (value: unknown): value is ConfigData => {
   if (!isPlainObject(value)) {

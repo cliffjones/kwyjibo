@@ -1,5 +1,5 @@
 import { isPlainObject } from '../utils/is-plain-object';
-import type { ResponseData } from './types';
+import type { ResponseData } from '../types';
 
 export const isResponseData = (value: unknown): value is ResponseData => {
   if (!isPlainObject(value)) {
