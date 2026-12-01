@@ -1,6 +1,6 @@
 import { getField } from '../processing/get-field';
 import type { ConfigData } from '../processing/types';
-import { showAlert } from '../ui/message/show-alert';
+import { showAlert } from '../ui/message/helpers/show-alert';
 import { STORAGE_KEY } from './constants';
 import { loadRootData } from './load-root-data';
 import type { MosaicState } from './types';

@@ -1,4 +1,4 @@
-import { getRandomColor } from '../features/mosaic/get-random-color';
+import { getRandomColor } from '../features/mosaic/helpers/get-random-color';
 import { loadMosaic } from './load-mosaic';
 
 describe('loadMosaic', () => {

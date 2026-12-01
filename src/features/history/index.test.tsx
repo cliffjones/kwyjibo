@@ -3,7 +3,7 @@ import { Provider } from 'react-redux';
 import { ITEM_TYPES } from '../../processing/constants';
 import type { TaskItem } from '../../processing/types';
 import { createAppStore, respond, setLightMode } from '../../store';
-import { formatTime } from './format-time';
+import { formatTime } from './helpers/format-time';
 import { History } from './index';
 import type { GraphData, GraphOptions } from './types';
 

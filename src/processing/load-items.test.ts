@@ -1,8 +1,8 @@
-import { showAlert } from '../ui/message/show-alert';
+import { showAlert } from '../ui/message/helpers/show-alert';
 import { ITEM_TYPES } from './constants';
 import { loadItems } from './load-items';
 
-vi.mock('../ui/message/show-alert', () => ({
+vi.mock('../ui/message/helpers/show-alert', () => ({
   showAlert: vi.fn(),
 }));
 

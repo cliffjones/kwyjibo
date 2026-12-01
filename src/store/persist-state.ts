@@ -1,4 +1,4 @@
-import { showAlert } from '../ui/message/show-alert';
+import { showAlert } from '../ui/message/helpers/show-alert';
 import { getField } from '../processing/get-field';
 import { getStorageKey } from './get-storage-key';
 import { AppState } from './types';

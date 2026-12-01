@@ -1,6 +1,6 @@
 import JSON5 from 'json5';
 import { LANG } from '../constants';
-import { showAlert } from '../ui/message/show-alert';
+import { showAlert } from '../ui/message/helpers/show-alert';
 import { FORBIDDEN_JSON_KEYS } from './constants';
 
 // Interprets any keys with no value specified as unary flags, while leaving quoted strings alone.

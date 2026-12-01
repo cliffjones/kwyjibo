@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MessageSet } from './message-set';
-import { showMessage } from './show-message';
+import { showMessage } from './helpers/show-message';
 
 describe('MessageSet', () => {
   it('adds and removes messages through showMessage', () => {

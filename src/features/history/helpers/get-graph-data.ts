@@ -1,9 +1,9 @@
-import type { HistoryItem } from '../../processing/types';
+import type { HistoryItem } from '../../../processing/types';
 import { bucketItems } from './bucket-items';
-import { LINE_ALPHA } from './constants';
+import { LINE_ALPHA } from '../constants';
 import { shiftColor } from './shift-color';
-import './style.scss';
-import type { GraphData } from './types';
+import '../style.scss';
+import type { GraphData } from '../types';
 
 export const getGraphData = (history: HistoryItem[], color: string): GraphData => {
   // Divide up the history items by topic label.

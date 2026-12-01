@@ -1,4 +1,4 @@
-import './style.scss';
+import '../style.scss';
 
 // Converts a fractional number to a two-digit hexadecimal.
 const fractionToHex = (value: number) =>

@@ -7,7 +7,7 @@ import { loadItems } from './processing/load-items';
 import { createAppStore, type AppStore } from './store';
 import { loadTokens } from './store/load-tokens';
 import { saveTokens } from './store/save-tokens';
-import { showAlert } from './ui/message/show-alert';
+import { showAlert } from './ui/message/helpers/show-alert';
 
 type RouteLoad = { path: string; sourcePath: string; store: AppStore } | { path: string; error: Error };
 

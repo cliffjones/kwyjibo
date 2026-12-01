@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Image } from '../image';
-import { Link } from '../link';
+import { Image } from '../../image';
+import { Link } from '../../link';
 import { renderText } from './render-text';
-import type { InlineToken } from './types';
+import type { InlineToken } from '../types';
 
 // Renders one parsed inline token as its corresponding element.
 export const renderInlineToken = (token: InlineToken, key: number): ReactNode => {

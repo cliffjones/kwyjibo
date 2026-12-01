@@ -1,5 +1,5 @@
 import { matchInlineToken } from './match-inline-token';
-import type { InlineToken } from './types';
+import type { InlineToken } from '../types';
 
 export const tokenizeInline = (value: string): InlineToken[] => {
   const tokens: InlineToken[] = [];

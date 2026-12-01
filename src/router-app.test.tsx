@@ -4,9 +4,9 @@ import { ITEM_TYPES } from './processing/constants';
 import { loadItems } from './processing/load-items';
 import type { ConfigData, TaskItem } from './processing/types';
 import { RouterApp } from './router-app';
-import { showAlert } from './ui/message/show-alert';
+import { showAlert } from './ui/message/helpers/show-alert';
 
-vi.mock('./ui/message/show-alert', () => ({
+vi.mock('./ui/message/helpers/show-alert', () => ({
   showAlert: vi.fn(),
 }));
 

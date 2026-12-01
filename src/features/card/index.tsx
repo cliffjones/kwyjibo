@@ -7,9 +7,9 @@ import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';
 import { Content } from '../../ui/content';
 import { Icon } from '../../ui/icon';
-import { faceNumberToName } from '../../ui/icon/face-number-to-name';
+import { faceNumberToName } from '../../ui/icon/helpers/face-number-to-name';
 import { RATING_ICONS } from '../rating/constants';
-import { getTextSize } from './get-text-size';
+import { getTextSize } from './helpers/get-text-size';
 import './style.scss';
 
 export const Card = ({

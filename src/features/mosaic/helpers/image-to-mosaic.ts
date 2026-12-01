@@ -1,5 +1,5 @@
-import { showAlert } from '../../ui/message/show-alert';
-import { MOSAIC_GRID_SIZE } from './constants';
+import { showAlert } from '../../../ui/message/helpers/show-alert';
+import { MOSAIC_GRID_SIZE } from '../constants';
 import { isValidMosaicCoordinate } from './is-valid-mosaic-coordinate';
 
 type PixelData = Pick<ImageData, 'data' | 'height' | 'width'>;

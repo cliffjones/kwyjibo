@@ -1,6 +1,6 @@
-import { ITEM_TYPES } from '../../processing/constants';
-import type { HistoryItem } from '../../processing/types';
-import { MAX_TIME_BUCKETS } from './constants';
+import { ITEM_TYPES } from '../../../processing/constants';
+import type { HistoryItem } from '../../../processing/types';
+import { MAX_TIME_BUCKETS } from '../constants';
 import { getGraphData } from './get-graph-data';
 
 const createHistoryItem = (topic: string, time: number, rating: number): HistoryItem => ({

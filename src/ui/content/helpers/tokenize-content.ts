@@ -1,5 +1,5 @@
-import { CONTENT_LIST_ITEM_PATTERN } from './constants';
-import type { ContentToken } from './types';
+import { CONTENT_LIST_ITEM_PATTERN } from '../constants';
+import type { ContentToken } from '../types';
 
 export const tokenizeContent = (value: string): ContentToken[] => {
   const tokens: ContentToken[] = [];

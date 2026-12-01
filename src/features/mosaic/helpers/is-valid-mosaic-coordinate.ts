@@ -1,4 +1,4 @@
-import { MOSAIC_GRID_SIZE } from './constants';
+import { MOSAIC_GRID_SIZE } from '../constants';
 
 export const isValidMosaicCoordinate = (x: number, y: number) =>
   Number.isInteger(x) &&

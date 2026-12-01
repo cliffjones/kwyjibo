@@ -1,9 +1,9 @@
-import type { HistoryItem } from '../../processing/types';
+import type { HistoryItem } from '../../../processing/types';
 import { averagePoints } from './average-points';
-import { MAX_TIME_BUCKETS } from './constants';
+import { MAX_TIME_BUCKETS } from '../constants';
 import { itemToPoint } from './item-to-point';
-import './style.scss';
-import type { Point } from './types';
+import '../style.scss';
+import type { Point } from '../types';
 
 export const bucketItems = (items: HistoryItem[]): Point[] => {
   const points = items

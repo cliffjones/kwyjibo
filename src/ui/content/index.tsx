@@ -1,7 +1,7 @@
 import { extractLineConfig } from '../../processing/extract-line-config';
-import { renderContent } from './render-content';
+import { renderContent } from './helpers/render-content';
 import './style.scss';
-import { tokenizeContent } from './tokenize-content';
+import { tokenizeContent } from './helpers/tokenize-content';
 
 export const Content = ({ text }: { text: string }) => {
   const { config, content } = extractLineConfig(text);

@@ -1,7 +1,7 @@
-import { showAlert } from '../../ui/message/show-alert';
-import { getField } from '../../processing/get-field';
-import type { ConfigData } from '../../processing/types';
-import { showMessage } from '../../ui/message/show-message';
+import { showAlert } from '../../../ui/message/helpers/show-alert';
+import { getField } from '../../../processing/get-field';
+import type { ConfigData } from '../../../processing/types';
+import { showMessage } from '../../../ui/message/helpers/show-message';
 import { createMosaicUrl } from './create-mosaic-url';
 
 export const copyMosaicUrl = async (

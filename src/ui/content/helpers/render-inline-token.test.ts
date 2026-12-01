@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { renderInlineToken } from './render-inline-token';
-import type { InlineToken } from './types';
+import type { InlineToken } from '../types';
 
 describe('renderInlineToken', () => {
   it.each([

@@ -1,4 +1,4 @@
-import { getRandomColor } from '../features/mosaic/get-random-color';
+import { getRandomColor } from '../features/mosaic/helpers/get-random-color';
 import { MAX_MOSAIC_COLOR_OPTIONS } from '../features/mosaic/constants';
 import { isMosaicState } from './is-mosaic-state';
 import { loadRootData } from './load-root-data';

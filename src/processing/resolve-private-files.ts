@@ -1,5 +1,5 @@
 import { LANG } from '../constants';
-import { showAlert } from '../ui/message/show-alert';
+import { showAlert } from '../ui/message/helpers/show-alert';
 import { BASE_URL, EMPTY_PRIVATE_FILES } from './constants';
 import { isPrivateFilesResponse } from './is-private-files-response';
 import { PathSegmentFiles, PrivateFiles } from './types';

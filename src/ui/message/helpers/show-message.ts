@@ -1,5 +1,5 @@
-import { SHOW_MESSAGE_EVENT } from './constants';
-import type { ShowMessageDetail } from './types';
+import { SHOW_MESSAGE_EVENT } from '../constants';
+import type { ShowMessageDetail } from '../types';
 
 export const showMessage = (text: string, alert = false) => {
   if (typeof window === 'undefined') {

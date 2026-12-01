@@ -4,7 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router';
 import { App } from './app';
 import { LANG } from './constants';
 import { ITEM_TYPES } from './processing/constants';
-import { copyMosaicUrl } from './features/mosaic/copy-mosaic-url';
+import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
 import { loadItems } from './processing/load-items';
 import { createAppStore, respond, setCustomData, setLightMode, startDeck } from './store';
 
@@ -35,7 +35,7 @@ vi.mock('react-chartjs-2', () => ({
   Line: () => <div data-testid="history-chart" />,
 }));
 
-vi.mock('./features/mosaic/copy-mosaic-url', () => ({
+vi.mock('./features/mosaic/helpers/copy-mosaic-url', () => ({
   copyMosaicUrl: vi.fn(),
 }));
 

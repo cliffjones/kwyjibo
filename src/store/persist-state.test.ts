@@ -1,9 +1,9 @@
 import { ITEM_TYPES } from '../processing/constants';
 import { getStorageKey } from './get-storage-key';
 import { persistState } from './persist-state';
-import { showAlert } from '../ui/message/show-alert';
+import { showAlert } from '../ui/message/helpers/show-alert';
 
-vi.mock('../ui/message/show-alert', () => ({
+vi.mock('../ui/message/helpers/show-alert', () => ({
   showAlert: vi.fn(),
 }));
 

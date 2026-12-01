@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react';
-import { renderInline } from './render-inline';
-import type { ContentToken } from './types';
+import { renderInlineToken } from './render-inline-token';
+import { tokenizeInline } from './tokenize-inline';
+import type { ContentToken } from '../types';
+
+// Tokenizes and renders inline markup within a text segment.
+const renderInline = (value: string): ReactNode[] =>
+  tokenizeInline(value).map((token, index) => renderInlineToken(token, index));
 
 // Renders text segments and groups consecutive list items into lists.
 export const renderContent = (tokens: ContentToken[]): ReactNode[] => {

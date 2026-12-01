@@ -1,4 +1,4 @@
-import { MAX_LABEL_LENGTH, MAX_LABEL_LINES, TRUNCATION_MARKER } from './constants';
+import { MAX_LABEL_LENGTH, MAX_LABEL_LINES, TRUNCATION_MARKER } from '../constants';
 
 export const formatTooltipLabel = (datasetLabel: string, values: string[]): string[] => {
   const formattedValues = values.map((value) => {

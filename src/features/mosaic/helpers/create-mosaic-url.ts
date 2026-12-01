@@ -1,5 +1,5 @@
-import { MOSAIC_PATH } from '../../constants';
-import { K_DELIMS } from '../../processing/constants';
+import { MOSAIC_PATH } from '../../../constants';
+import { K_DELIMS } from '../../../processing/constants';
 import { encodeMosaic } from './encode-mosaic';
 
 export const createMosaicUrl = (tiles: Record<string, string>, href: string) => {

@@ -1,7 +1,7 @@
-import { showAlert } from '../ui/message/show-alert';
+import { showAlert } from '../ui/message/helpers/show-alert';
 import { parseJson } from './parse-json';
 
-vi.mock('../ui/message/show-alert', () => ({
+vi.mock('../ui/message/helpers/show-alert', () => ({
   showAlert: vi.fn(),
 }));
 

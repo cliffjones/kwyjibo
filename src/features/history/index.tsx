@@ -6,9 +6,9 @@ import type { RootState } from '../../store';
 import { DARK_MODE, LIGHT_MODE } from '../../style/constants';
 import { Card } from '../card';
 import { GRID_ALPHA, MAX_TIME_LABELS } from './constants';
-import { formatTime } from './format-time';
-import { formatTooltipLabel } from './format-tooltip-label';
-import { getGraphData } from './get-graph-data';
+import { formatTime } from './helpers/format-time';
+import { formatTooltipLabel } from './helpers/format-tooltip-label';
+import { getGraphData } from './helpers/get-graph-data';
 import './style.scss';
 import type { GraphOptions } from './types';
 

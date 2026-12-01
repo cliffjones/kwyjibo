@@ -1,7 +1,7 @@
 import { copyMosaicUrl } from './copy-mosaic-url';
-import { showMessage } from '../../ui/message/show-message';
+import { showMessage } from '../../../ui/message/helpers/show-message';
 
-vi.mock('../../ui/message/show-message', () => ({
+vi.mock('../../../ui/message/helpers/show-message', () => ({
   showMessage: vi.fn(),
 }));
 

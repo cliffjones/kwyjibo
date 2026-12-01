@@ -1,4 +1,4 @@
-import { MOSAIC_GRID_SIZE } from './constants';
+import { MOSAIC_GRID_SIZE } from '../constants';
 import { isValidMosaicCoordinate } from './is-valid-mosaic-coordinate';
 
 describe('isValidMosaicCoordinate', () => {

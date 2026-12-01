@@ -1,6 +1,6 @@
-import { CONTENT_DELIMS, CONTENT_IMAGE_LINK_PATTERN, CONTENT_IMAGE_PATTERN, CONTENT_LINK_PATTERN } from './constants';
+import { CONTENT_DELIMS, CONTENT_IMAGE_LINK_PATTERN, CONTENT_IMAGE_PATTERN, CONTENT_LINK_PATTERN } from '../constants';
 import { isSafeUrl } from './is-safe-url';
-import type { InlineMatch } from './types';
+import type { InlineMatch } from '../types';
 
 export const matchInlineToken = (value: string, position: number): InlineMatch | null => {
   const remainingText = value.slice(position);
