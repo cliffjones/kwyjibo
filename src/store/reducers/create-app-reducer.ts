@@ -3,6 +3,7 @@ import { parseFileData } from '../../helpers/parse-file-data';
 import { getNextId } from '../../utils/get-next-id';
 import { reset, respond, selectTopics, setCustomData, setLightMode, startDeck } from '../actions';
 import { createInitialState } from '../helpers/create-initial-state';
+import { createResetState } from '../helpers/create-reset-state';
 import { isValidRating } from '../helpers/is-valid-rating';
 import { sortItems } from '../helpers/sort-items';
 import type { AppState } from '../types';
@@ -118,25 +119,7 @@ export const createAppReducer = (initialState: AppState) => {
       })
 
       .addCase(reset.fulfilled, (state, action) => {
-        const [configData, ...items] = action.payload.items;
-        const nextState = createInitialState(
-          action.payload.path,
-          configData,
-          items,
-          state.customData,
-          state.lightMode,
-          true,
-          0,
-          0,
-          0,
-          state.resolvedCustomData,
-          undefined,
-          state.history,
-        );
-
-        // Keep the user's topic choices when rebuilding the loaded cards.
-        nextState.selectedTopics = state.selectedTopics;
-        return nextState;
+        return createResetState(state, action.payload.path, action.payload.items);
       });
   });
 };

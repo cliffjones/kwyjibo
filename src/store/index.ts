@@ -3,6 +3,7 @@ import type { ConfigData, TaskItem } from '../types';
 import { reset } from './actions';
 import { ACTIVE_WINDOW_MS } from './constants';
 import { createInitialState } from './helpers/create-initial-state';
+import { createResetState } from './helpers/create-reset-state';
 import { getStorageKey } from './helpers/get-storage-key';
 import { loadMosaic } from './helpers/load-mosaic';
 import { loadPersistedState } from './helpers/load-persisted-state';
@@ -28,8 +29,8 @@ export {
 // Creates a Redux store for the app, optionally using a set of loaded items and custom data.
 export const createAppStore = (
   sourcePath = '/',
-  configData: ConfigData = {},
-  items: TaskItem[] = [],
+  configData?: ConfigData,
+  items?: TaskItem[],
   tokens = loadTokens(),
 ) => {
   const savedState = loadPersistedState(sourcePath);
@@ -37,7 +38,11 @@ export const createAppStore = (
     savedState && getStorageKey(savedState.sourcePath) === getStorageKey(sourcePath)
       ? { ...savedState, sourcePath }
       : null;
-  const initialState = restoredState ?? createInitialState(sourcePath, configData, items);
+  const loadedData: [ConfigData, ...TaskItem[]] | null =
+    configData !== undefined && items !== undefined ? [configData, ...items] : null;
+  const initialState = restoredState && restoredState.currentId == null && loadedData
+    ? createResetState(restoredState, sourcePath, loadedData)
+    : restoredState ?? createInitialState(sourcePath, configData, items);
   const initialMosaic = loadMosaic();
   const storedProgress = loadProgress();
   const initialProgress =
@@ -49,8 +54,8 @@ export const createAppStore = (
     reducer: createRootReducer(initialState, initialMosaic, initialProgress, tokens),
   });
 
-  // Unless the user has a session in progress, reset to avoid stale data.
-  if (restoredState && restoredState.currentId == null) {
+  // Reload inactive sessions only when the caller did not already provide fresh data.
+  if (restoredState && restoredState.currentId == null && !loadedData) {
     void store.dispatch(reset(sourcePath));
   }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Provider } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { App } from './app';
@@ -8,6 +8,7 @@ import { loadItems } from './helpers/load-items';
 import { createAppStore, type AppStore } from './store';
 import { loadTokens } from './store/helpers/load-tokens';
 import { saveTokens } from './store/helpers/save-tokens';
+import type { ConfigData, TaskItem } from './types';
 import { showAlert } from './ui/message/helpers/show-alert';
 
 type RouteLoad = { path: string; sourcePath: string; store: AppStore } | { path: string; error: Error };
@@ -16,6 +17,7 @@ export const RouterApp = () => {
   const { pathname: path } = useLocation();
   const navigate = useNavigate();
   const [routeLoad, setRouteLoad] = useState<RouteLoad | null>(null);
+  const pendingLoad = useRef<{ key: string; promise: Promise<[ConfigData, ...TaskItem[]]> } | null>(null);
 
   useEffect(() => {
     let canceled = false;
@@ -48,7 +50,14 @@ export const RouterApp = () => {
       };
     }
 
-    void loadItems(sourcePath, tokens)
+    // Reuse an in-flight load when strict mode replays this effect.
+    const key = JSON.stringify([sourcePath, tokens]);
+    if (pendingLoad.current?.key !== key) {
+      pendingLoad.current = { key, promise: loadItems(sourcePath, tokens) };
+    }
+    const request = pendingLoad.current;
+
+    void request.promise
       .then((data) => {
         // A route change makes this request stale, so don't replace the active route with this result.
         if (!canceled) {
@@ -60,13 +69,18 @@ export const RouterApp = () => {
         }
       })
       .catch((error: unknown) => {
-        const message = LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${sourcePath}"`);
-        showAlert(`${message}   ${error}`);
         if (!canceled) {
+          const message = LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${sourcePath}"`);
+          showAlert(`${message}   ${error}`);
           setRouteLoad({
             path,
             error: error instanceof Error ? error : new Error(String(error)),
           });
+        }
+      })
+      .finally(() => {
+        if (pendingLoad.current === request) {
+          pendingLoad.current = null;
         }
       });
 

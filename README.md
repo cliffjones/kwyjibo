@@ -17,7 +17,7 @@ Run `npm run dev` for local development, `npm test` for tests, and `npm run lint
 
 Set the `homepage` field in `package.json` to the public URL where the app will be hosted. Vite uses its pathname as the build base, including when the app is hosted in a subdirectory.
 
-Run `npm run build`, then upload the contents of `dist/` to the matching Apache directory. The build generates an `.htaccess` file that serves existing files directly and falls back to `index.html` for other paths, including paths that match directory names. Within `data/`, only existing public `.k` files at the root or in a namespace folder are served; directory listings and other files are denied. Apache must have `mod_rewrite` enabled and allow `Options` and rewrite overrides for that directory.
+Run `npm run build`, then upload the contents of `dist/` to the matching Apache directory. The build generates an `.htaccess` file that serves existing files directly and falls back to `index.html` for other paths, including paths that match directory names. Within `data/`, only existing public `.k` files at the root or in a namespace folder are served; missing public `.k` files return an empty 204 response, and directory listings and other files are denied. Apache must have `mod_rewrite` enabled and allow `Options` and rewrite overrides for that directory.
 
 The optional `data/index.k` loads first on every route; later files can override its settings. The root route loads `data/home.k`. A route like `/es` loads `data/es/index.k` and `data/es/home.k`, while `/es:help` loads `data/es/index.k` and `data/es/help.k` instead of the namespace home. Ordinary root files, such as `data/help.k`, remain available at `/help`. No manifest update is needed.
 

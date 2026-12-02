@@ -1,4 +1,5 @@
 import { DEFAULT_PATH, FILE_EXTENSION, LANG, PLACEHOLDER_PATTERN } from '../constants';
+import type { ConfigData, TaskItem } from '../types';
 import { showAlert } from '../ui/message/helpers/show-alert';
 import { DATA_PATH, K_DELIMS } from './constants';
 import { createTaskItem } from './create-task-item';
@@ -9,7 +10,6 @@ import { parseFileData } from './parse-file-data';
 import { parsePathSegment } from './parse-path-segment';
 import { resolvePrivateFiles } from './resolve-private-files';
 import { validatePathSegment } from './validate-path-segment';
-import type { ConfigData, TaskItem } from '../types';
 
 // Loads files corresponding to path segments, returning the combined config data and task items.
 export const loadItems = async (path = '/', tokens: string[] = []): Promise<[ConfigData, ...TaskItem[]]> => {
@@ -64,8 +64,11 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
       } else if (privateSegmentMatched) {
         return [];
       } else {
-        const response = await fetch(`${DATA_PATH}${file.split('/').map(encodeURIComponent).join('/')}`);
-        if (response.status === 403 || response.status === 404) {
+        // A missing file can return 204. Don't cache that response after a file is added.
+        const response = await fetch(`${DATA_PATH}${file.split('/').map(encodeURIComponent).join('/')}`, {
+          cache: 'no-store',
+        });
+        if (response.status === 204 || response.status === 403 || response.status === 404) {
           return [];
         }
 

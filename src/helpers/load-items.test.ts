@@ -339,6 +339,18 @@ describe('loadItems', () => {
     ]);
   });
 
+  it('ignores empty responses for absent data files', async () => {
+    const response = createResponse('', 204);
+    const readBody = vi.spyOn(response, 'text');
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(response);
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(loadItems('/missing')).resolves.toEqual([{}]);
+    expect(fetchMock).toHaveBeenCalledWith('/data/missing.k', { cache: 'no-store' });
+    expect(readBody).not.toHaveBeenCalled();
+    expect(showAlert).not.toHaveBeenCalled();
+  });
+
   it('loads remote K data when a URL appears in its own block and ignores failed loads', async () => {
     const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) => {
       switch (String(input)) {
@@ -383,7 +395,7 @@ describe('loadItems', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     expect(await loadItems('/missing')).toEqual([{}]);
-    expect(fetchMock).toHaveBeenCalledWith('/data/missing.k');
+    expect(fetchMock).toHaveBeenCalledWith('/data/missing.k', { cache: 'no-store' });
   });
 
   it('ignores HTML deck file responses even when their content type is incorrect', async () => {

@@ -1,9 +1,11 @@
 import { cleanup, render, screen } from '@testing-library/react';
+import { StrictMode } from 'react';
 import { useLocation, useNavigate, type NavigateOptions, type To } from 'react-router';
 import { ITEM_TYPES } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
-import type { ConfigData, TaskItem } from './types';
 import { RouterApp } from './router-app';
+import { createAppStore } from './store';
+import type { ConfigData, TaskItem } from './types';
 import { showAlert } from './ui/message/helpers/show-alert';
 
 vi.mock('./ui/message/helpers/show-alert', () => ({
@@ -38,6 +40,7 @@ const items: TaskItem[] = [
 
 describe('RouterApp', () => {
   beforeEach(() => {
+    mockedLoadItems.mockReset();
     window.localStorage.clear();
     document.documentElement.lang = 'en';
     document.documentElement.dir = 'ltr';
@@ -66,6 +69,20 @@ describe('RouterApp', () => {
     expect(await screen.findByRole('heading', { name: 'Kwyjibo' })).toBeInTheDocument();
     expect(screen.getByText('What Do You Want to Work On Today?')).toBeInTheDocument();
     expect(mockedLoadItems).toHaveBeenCalledWith('/science', []);
+  });
+
+  it('does not duplicate the route load when strict mode replays the effect', async () => {
+    createAppStore('/science');
+    mockedLoadItems.mockResolvedValue([{}, ...items]);
+
+    render(
+      <StrictMode>
+        <RouterApp />
+      </StrictMode>,
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Kwyjibo' })).toBeInTheDocument();
+    expect(mockedLoadItems).toHaveBeenCalledTimes(1);
   });
 
   it('removes token segments from the route and persists non-empty tokens globally', async () => {

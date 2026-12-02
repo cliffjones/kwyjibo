@@ -19,6 +19,7 @@ const apacheSpaFallback = {
         'RewriteRule ^data/(?:.*/)?\\..* - [F,L]',
         'RewriteCond %{REQUEST_FILENAME} -f',
         'RewriteRule ^data/(?:[^/.]+/)?[^/.]+\\.k$ - [L]',
+        'RewriteRule ^data/(?:[^/.]+/)?[^/.]+\\.k$ - [R=204,L]',
         'RewriteRule ^data/ - [F,L]',
         'RewriteCond %{REQUEST_FILENAME} -f',
         'RewriteRule ^ - [L]',

@@ -408,4 +408,24 @@ describe('app store', () => {
     expect(loadItemsSpy).toHaveBeenCalledWith('/test', []);
     expect(store.getState().kwyjibo.currentId).toBe(0);
   });
+
+  it('reuses loaded route data when restoring an inactive session', () => {
+    const previous = createAppStore('/return');
+    previous.dispatch(setCustomData('Saved custom data'));
+    previous.dispatch(setLightMode(true));
+    const loadItemsSpy = vi.spyOn(dataModule, 'loadItems');
+    const item = { topic: 'Science', task: 'New?', solution: 'Answer', responses: [], id: 0, type: 'task', rating: 0 };
+
+    const store = createAppStore('/return', { title: 'Fresh' }, [item], []);
+
+    expect(loadItemsSpy).not.toHaveBeenCalled();
+    expect(store.getState().kwyjibo).toMatchObject({
+      configData: { title: 'Fresh' },
+      items: [expect.objectContaining({ task: 'New?' })],
+      customData: 'Saved custom data',
+      lightMode: true,
+      initializing: true,
+    });
+    loadItemsSpy.mockRestore();
+  });
 });
