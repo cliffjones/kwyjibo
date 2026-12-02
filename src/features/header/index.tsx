@@ -2,9 +2,7 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { ALTERNATION_PATTERN, DEFAULT_LANG, PLACEHOLDER_PATTERN } from '../../constants';
-import { showMosaic } from '../mosaic/helpers/show-mosaic';
 import { getField } from '../../helpers/get-field';
-import { ratingToPercent } from '../rating/helpers/rating-to-percent';
 import { setLightMode, type AppDispatch, type RootState } from '../../store';
 import { selectStreakLength } from '../../store/selectors/select-streak-length';
 import { Box } from '../../ui/box';
@@ -14,6 +12,8 @@ import { faceNumberToName } from '../../ui/icon/helpers/face-number-to-name';
 import { IconName } from '../../ui/icon/types';
 import { Link } from '../../ui/link';
 import { Selector } from '../../ui/selector';
+import { showMosaic } from '../mosaic/helpers/show-mosaic';
+import { ratingToPercent } from '../rating/helpers/rating-to-percent';
 import { LANGUAGES } from './constants';
 import './style.scss';
 
@@ -140,6 +140,10 @@ export const Header = ({
           >
             <Icon name={lightMode ? 'moon' : 'sun'} />
           </Button>
+
+          {/* <Button variant="text help" onClick={() => dispatch(showHelp())} title={getField(configData, 'helpMessage')}>
+            <Icon name="help" />
+          </Button> */}
         </div>
       </div>
 

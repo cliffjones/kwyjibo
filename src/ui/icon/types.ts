@@ -8,6 +8,7 @@ export type IconName =
   | 'flame'
   | 'globe'
   | 'heart'
+  | 'help'
   | 'moon'
   | 'point-down'
   | 'point-right'

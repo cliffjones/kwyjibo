@@ -27,4 +27,23 @@ describe('Icon', () => {
       unmount();
     });
   });
+
+  it('uses a distinct cutout mask for each help icon', () => {
+    const { container } = render(
+      <>
+        <Icon name="help" />
+        <Icon name="help" />
+      </>,
+    );
+    const icons = container.querySelectorAll('svg');
+    const masks = container.querySelectorAll('mask');
+
+    expect(masks).toHaveLength(2);
+    expect(masks[0].id).not.toBe(masks[1].id);
+    icons.forEach((icon, index) => {
+      expect(icon.querySelector('circle[fill="currentColor"]')).toHaveAttribute('mask', `url(#${masks[index].id})`);
+      expect(masks[index].querySelector('path')).toHaveAttribute('stroke', 'black');
+      expect(masks[index].querySelector('circle')).toHaveAttribute('fill', 'black');
+    });
+  });
 });
