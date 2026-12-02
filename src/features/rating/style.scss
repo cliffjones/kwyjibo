@@ -1,0 +1,9 @@
+@use '../../style/space';
+
+.rating {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: space.$mid;
+  justify-content: center;
+}
