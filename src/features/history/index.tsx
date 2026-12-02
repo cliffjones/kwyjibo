@@ -5,10 +5,10 @@ import { getField } from '../../helpers/get-field';
 import type { RootState } from '../../store';
 import { DARK_MODE, LIGHT_MODE } from '../../style/constants';
 import { Card } from '../../ui/card';
-import { GRID_ALPHA, MAX_TIME_LABELS } from './constants';
+import { CHART_HEIGHT, CHART_HEIGHT_INCREMENT, GRID_ALPHA, MAX_TIME_LABELS } from './constants';
 import { formatTime } from './helpers/format-time';
-import { formatTooltipLabel } from './helpers/format-tooltip-label';
 import { getGraphData } from './helpers/get-graph-data';
+import { tooltipLabelFromContext } from './helpers/tooltip-label-from-context';
 import './style.scss';
 import type { GraphOptions } from './types';
 
@@ -47,17 +47,7 @@ export const History = () => {
       tooltip: {
         callbacks: {
           title: (items) => formatTime(items[0]?.parsed.x),
-          label: (context) => {
-            const rawPoint = context.raw;
-            const tooltipLabels =
-              typeof rawPoint === 'object' &&
-              rawPoint !== null &&
-              'tooltipLabels' in rawPoint &&
-              Array.isArray(rawPoint.tooltipLabels)
-                ? rawPoint.tooltipLabels.filter((label): label is string => typeof label === 'string')
-                : undefined;
-            return formatTooltipLabel(context.dataset.label ?? '', tooltipLabels ?? [`${context.parsed.y}%`]);
-          },
+          label: tooltipLabelFromContext,
         },
       },
     },
@@ -78,9 +68,17 @@ export const History = () => {
     },
   };
 
+  // Count the distinct topic labels shown in the chart legend.
+  const legendSize = new Set(data.datasets.map((dataset) => dataset.label)).size;
+
   return (
     <Card heading={getField(configData, 'historyHeading')}>
-      <div className="history-chart" role="img" aria-label={getField(configData, 'historyHeading')}>
+      <div
+        className="history-chart"
+        style={{ height: CHART_HEIGHT + CHART_HEIGHT_INCREMENT * legendSize }}
+        role="img"
+        aria-label={getField(configData, 'historyHeading')}
+      >
         <Line data={data} options={options} />
       </div>
     </Card>

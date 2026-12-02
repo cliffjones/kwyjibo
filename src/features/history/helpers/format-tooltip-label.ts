@@ -1,5 +1,6 @@
 import { MAX_LABEL_LENGTH, MAX_LABEL_LINES, TRUNCATION_MARKER } from '../constants';
 
+// Formats a set of tooltip label text for display.
 export const formatTooltipLabel = (datasetLabel: string, values: string[]): string[] => {
   const formattedValues = values.map((value) => {
     const characters = Array.from(value);

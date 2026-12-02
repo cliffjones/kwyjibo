@@ -1,3 +1,6 @@
+export const CHART_HEIGHT = 300;
+export const CHART_HEIGHT_INCREMENT = 5;
+
 export const GRID_ALPHA = '40';
 export const LINE_ALPHA = '80';
 
