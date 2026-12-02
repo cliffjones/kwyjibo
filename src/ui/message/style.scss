@@ -1,6 +1,5 @@
 @use '../../style/color';
 @use '../../style/layer';
-@use '../../style/size';
 @use '../../style/space';
 
 .message {
@@ -9,15 +8,12 @@
   animation-timing-function: linear;
   backface-visibility: hidden;
   background: color.$message;
-  border-radius: size.$corner;
-  box-shadow: 0 space.$small size.$shadow color.$shadow;
   box-sizing: border-box;
   color: color.$ink;
   margin: 0 auto;
   opacity: 1;
   padding: space.$big space.$huge;
   pointer-events: auto;
-  position: relative;
   text-align: start;
   max-width: 100%;
   width: fit-content;
@@ -25,14 +21,6 @@
 
   &--alert {
     background: color.$alert;
-  }
-
-  &-toolbar {
-    display: flex;
-    justify-content: flex-end;
-    position: absolute;
-    right: space.$small;
-    top: space.$small;
   }
 
   &-set {

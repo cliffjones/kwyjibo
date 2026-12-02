@@ -13,34 +13,33 @@
   position: relative;
   text-align: center;
 
-  &--has-topic {
-    padding-top: calc(space.$big + space.$mid);
+  &--has-toolbar {
+    padding-top: space.$huge;
   }
 
   &-toolbar {
-    align-items: flex-start;
     display: flex;
     gap: space.$mid;
-    justify-content: left;
+    justify-content: space-between;
     left: space.$small;
     position: absolute;
     right: space.$small;
     top: space.$small;
-
-    &--right {
-      justify-content: right;
-    }
   }
 
-  &-topic {
-    color: color.$pencil;
-    font-size: size.$text;
-    line-height: 1;
+  &-toolbar-left,
+  &-toolbar-right {
+    align-items: flex-start;
+    display: flex;
+    gap: space.$mid;
+  }
+
+  &-toolbar-left {
     min-width: 0;
-    overflow-x: clip;
-    text-align: start;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  }
+
+  &-toolbar-right {
+    flex-shrink: 0;
   }
 
   &-heading {

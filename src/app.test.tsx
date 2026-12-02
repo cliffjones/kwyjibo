@@ -176,7 +176,29 @@ describe('App', () => {
       response: '42',
       rating: 4,
     });
+
     expect(screen.getByRole('textbox', { name: 'Enter the answer.' })).toHaveValue('');
+  });
+
+  it('preserves an entered answer when reset confirmation is cancelled', () => {
+    const store = createAppStore('/input-reset', {}, [
+      {
+        id: 0,
+        type: ITEM_TYPES.input,
+        topic: 'Math',
+        task: 'Enter the answer.',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+    renderApp('/input-reset', store);
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Enter the answer.' }), { target: { value: '42' } });
+    fireEvent.click(screen.getByTitle('Reset'));
+    fireEvent.click(screen.getByRole('button', { name: 'No' }));
+    expect(screen.getByRole('textbox', { name: 'Enter the answer.' })).toHaveValue('42');
   });
 
   it('records the selected quiz response in rating history', () => {
@@ -232,12 +254,14 @@ describe('App', () => {
 
     renderApp('/test', store);
 
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal' }));
     fireEvent.click(screen.getByTitle('Reset'));
     expect(screen.getByText('Really reset the cards?')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'No' }));
     expect(screen.queryByText('Really reset the cards?')).not.toBeInTheDocument();
     expect(screen.getByText('Question one?')).toBeInTheDocument();
+    expect(screen.getByText('Answer one.')).toBeInTheDocument();
   });
 
   it('shows the mastery summary when all items have been rated', () => {

@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { getField } from '../../helpers/get-field';
 import type { RootState } from '../../store';
 import { DARK_MODE, LIGHT_MODE } from '../../style/constants';
-import { Card } from '../card';
+import { Card } from '../../ui/card';
 import { GRID_ALPHA, MAX_TIME_LABELS } from './constants';
 import { formatTime } from './helpers/format-time';
 import { formatTooltipLabel } from './helpers/format-tooltip-label';

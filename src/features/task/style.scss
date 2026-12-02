@@ -1,0 +1,20 @@
+@use '../../style/color';
+@use '../../style/size';
+@use '../../style/space';
+
+.task:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: space.$huge;
+}
+
+.task-topic {
+  color: color.$pencil;
+  font-size: size.$text;
+  line-height: 1;
+  min-width: 0;
+  overflow-x: clip;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

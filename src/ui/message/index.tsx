@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Content } from '../content';
 import { Button } from '../button';
+import { Card } from '../card';
 import { getClassString } from '../get-class-string';
 import { Icon } from '../icon';
 import { MESSAGE_DURATION } from './constants';
@@ -38,20 +39,20 @@ export const Message = ({
   }, [paused]);
 
   return (
-    <div
+    <Card
       className={getClassString('message', variant)}
       role="status"
+      rightToolbar={
+        <Button variant="text" title="Close message" onClick={onClose}>
+          <Icon name="x" />
+        </Button>
+      }
       style={{
         animationDuration: `${MESSAGE_DURATION}ms`,
         animationPlayState: paused ? 'paused' : 'running',
       }}
     >
-      <div className="message-toolbar" dir="ltr">
-        <Button variant="text" title="Close message" onClick={onClose}>
-          <Icon name="x" />
-        </Button>
-      </div>
       <Content text={text} />
-    </div>
+    </Card>
   );
 };

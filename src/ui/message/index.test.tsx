@@ -12,6 +12,7 @@ describe('Message', () => {
     render(<Message text="Remember `this`." onClose={onClose} />);
 
     expect(screen.getByRole('status')).toHaveTextContent('Remember this.');
+    expect(screen.getByRole('status')).toHaveClass('card', 'card--has-toolbar');
     expect(screen.getByText('this').tagName).toBe('CODE');
     fireEvent.click(screen.getByRole('button', { name: 'Close message' }));
     expect(onClose).toHaveBeenCalledTimes(1);

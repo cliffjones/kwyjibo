@@ -1,0 +1,61 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { ITEM_TYPES } from '../../helpers/constants';
+import { createAppStore } from '../../store';
+import type { TaskItem } from '../../types';
+import { Task } from './index';
+
+const item: TaskItem = {
+  id: 0,
+  type: ITEM_TYPES.question,
+  topic: 'العلوم',
+  task: 'Question?',
+  solution: 'Answer.',
+  responses: [],
+  rating: 3,
+};
+
+describe('Task', () => {
+  it('renders the topic and rating, then reveals and rates the answer', () => {
+    const handleRating = vi.fn();
+    const store = createAppStore('/task', { lastRatingMessage: 'Previous rating:' });
+    const { container } = render(<Provider store={store}><Task item={item} handleRating={handleRating} /></Provider>);
+
+    const topic = screen.getByText('العلوم');
+    expect(topic).toHaveAttribute('dir', 'auto');
+    expect(topic.closest('.card-toolbar')).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByRole('img', { name: 'Previous rating: 50%' })).toBeInTheDocument();
+    expect(container.querySelectorAll('.card')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal' }));
+    expect(screen.getByText('Answer.')).toBeInTheDocument();
+    expect(container.querySelectorAll('.card')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Yes!' }));
+    expect(handleRating).toHaveBeenCalledWith(5, undefined);
+    expect(screen.queryByText('Answer.')).not.toBeInTheDocument();
+  });
+
+  it('keeps reveal state independent across tasks', () => {
+    const store = createAppStore('/tasks');
+    render(
+      <Provider store={store}>
+        <Task item={item} handleRating={vi.fn()} />
+        <Task item={{ ...item, id: 1, task: 'Another?', solution: 'Another answer.' }} handleRating={vi.fn()} />
+      </Provider>,
+    );
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Reveal' })[0]);
+    expect(screen.getByText('Answer.')).toBeInTheDocument();
+    expect(screen.queryByText('Another answer.')).not.toBeInTheDocument();
+  });
+
+  it('does not reserve toolbar space when the task has no topic or rating', () => {
+    const store = createAppStore('/plain-task');
+    const { container } = render(
+      <Provider store={store}>
+        <Task item={{ ...item, topic: '', rating: 0 }} handleRating={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(container.querySelector('.card')).not.toHaveClass('card--has-toolbar');
+  });
+});

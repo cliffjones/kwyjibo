@@ -10,11 +10,12 @@ import { selectAvailableTopics } from '../../store/selectors/select-available-to
 import { selectItemCounts } from '../../store/selectors/select-item-counts';
 import { Button } from '../../ui/button';
 import { ButtonSet } from '../../ui/button/button-set';
+import { Card } from '../../ui/card';
+import { Content } from '../../ui/content';
 import { Icon } from '../../ui/icon';
 import { Input } from '../../ui/input';
 import { Option } from '../../ui/option';
 import { OptionList } from '../../ui/option/option-list';
-import { Card } from '../card';
 
 export const Setup = ({
   customData,
@@ -53,7 +54,8 @@ export const Setup = ({
   };
 
   return (
-    <Card heading={getField(configData, 'heading')} intro={configData.intro}>
+    <Card heading={getField(configData, 'heading')}>
+      {configData.intro ? <Content text={configData.intro} /> : null}
       {availableTopics.length ? (
         <OptionList label={getField(configData, 'preloadedDataHeading')}>
           {availableTopics.map((topic) => {

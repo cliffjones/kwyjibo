@@ -1,35 +1,31 @@
-import { Suspense, lazy, useId, useState, type ChangeEvent } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { MOSAIC_PATH } from './constants';
-import { Card } from './features/card';
 import { Footer } from './features/footer';
 import { Header } from './features/header';
 import { Mosaic } from './features/mosaic';
 import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
 import { decodeMosaic } from './features/mosaic/helpers/decode-mosaic';
 import { hideMosaic } from './features/mosaic/helpers/hide-mosaic';
-import { Rating } from './features/rating';
 import { Setup } from './features/setup';
+import { Task } from './features/task';
 import { getResults } from './helpers/get-results';
-import { ITEM_TYPES, K_DELIMS } from './helpers/constants';
+import { K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
-import { sortResponses } from './helpers/sort-responses';
 import { reset, respond, setCustomData, type AppDispatch, type RootState } from './store';
 import './style/index.scss';
 import { Button } from './ui/button';
 import { ButtonSet } from './ui/button/button-set';
+import { Card } from './ui/card';
 import { Content } from './ui/content';
 import { Icon } from './ui/icon';
-import { Input } from './ui/input';
 
 const History = lazy(() => import('./features/history').then(({ History }) => ({ default: History })));
 
 export const App = ({ path }: { path: string }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
-
-  const taskLabelId = useId();
 
   const initializing = useSelector((state: RootState) => state.kwyjibo.initializing);
   const customData = useSelector((state: RootState) => state.kwyjibo.customData);
@@ -45,9 +41,7 @@ export const App = ({ path }: { path: string }) => {
   const pointBalance = useSelector((state: RootState) => state.pointBalance);
   const mosaicTiles = useSelector((state: RootState) => state.mosaic.tiles);
 
-  const [revealed, setRevealed] = useState(false);
   const [confirmingReset, setConfirmingReset] = useState(false);
-  const [inputValue, setInputValue] = useState('');
   const [lastRating, setLastRating] = useState(0);
   const [ratingAnimationKey, setRatingAnimationKey] = useState(0);
   const [endTime, setEndTime] = useState(0);
@@ -63,12 +57,7 @@ export const App = ({ path }: { path: string }) => {
     ?.slice(`m${K_DELIMS.namespace}`.length);
   const sharedMosaicCode = mosaicCode && decodeMosaic(mosaicCode) ? mosaicCode : undefined;
 
-  const handleReveal = () => {
-    setRevealed(true);
-  };
-
   const handleRating = (rating: number, response?: string) => {
-    setRevealed(false);
     setLastRating(rating);
     setRatingAnimationKey((value) => value + 1);
     // The clock is read in response to a rating event, not during render.
@@ -86,8 +75,6 @@ export const App = ({ path }: { path: string }) => {
   };
 
   const handleReset = async () => {
-    setRevealed(false);
-
     const result = await dispatch(reset(path));
     if (reset.fulfilled.match(result)) {
       setConfirmingReset(false);
@@ -96,8 +83,6 @@ export const App = ({ path }: { path: string }) => {
   };
 
   const shareMosaic = async () => await copyMosaicUrl(mosaicTiles, window.location.href, configData);
-
-  const sortedResponses = sortResponses(currentItem?.responses ?? []);
 
   return (
     <main className="app" data-path={path}>
@@ -113,8 +98,15 @@ export const App = ({ path }: { path: string }) => {
           {sharedMosaicCode && (
             <Card
               heading={getField(configData, 'sharedMosaicHeading')}
-              closeHint={getField(configData, 'mosaicCloseHint')}
-              onClose={() => hideMosaic(path, navigate)}
+              rightToolbar={
+                <Button
+                  variant="text"
+                  title={getField(configData, 'mosaicCloseHint')}
+                  onClick={() => hideMosaic(path, navigate)}
+                >
+                  <Icon name="x" />
+                </Button>
+              }
             >
               <Mosaic code={sharedMosaicCode} />
             </Card>
@@ -122,12 +114,22 @@ export const App = ({ path }: { path: string }) => {
 
           <Card
             heading={getField(configData, 'mosaicHeading')}
-            intro={mosaicEditable ? undefined : getField(configData, 'mosaicIntro')}
-            shareHint={getField(configData, 'mosaicShareHint')}
-            onShare={shareMosaic}
-            closeHint={getField(configData, 'mosaicCloseHint')}
-            onClose={() => hideMosaic(path, navigate)}
+            rightToolbar={
+              <>
+                <Button variant="text" title={getField(configData, 'mosaicShareHint')} onClick={shareMosaic}>
+                  <Icon name="share" />
+                </Button>
+                <Button
+                  variant="text"
+                  title={getField(configData, 'mosaicCloseHint')}
+                  onClick={() => hideMosaic(path, navigate)}
+                >
+                  <Icon name="x" />
+                </Button>
+              </>
+            }
           >
+            {!mosaicEditable ? <Content text={getField(configData, 'mosaicIntro')} /> : null}
             <Mosaic editable={mosaicEditable} />
           </Card>
         </>
@@ -146,82 +148,35 @@ export const App = ({ path }: { path: string }) => {
                 </Suspense>
               ) : null}
             </>
-          ) : confirmingReset ? (
-            <Card heading={getField(configData, 'resetConfirmation')}>
-              <ButtonSet>
-                <Button variant="yes" onClick={handleReset}>
-                  <Icon name="check" />
-                  {getField(configData, 'yesButton')}
-                </Button>
-                <Button variant="no" onClick={cancelReset}>
-                  <Icon name="x" />
-                  {getField(configData, 'noButton')}
-                </Button>
-              </ButtonSet>
-            </Card>
-          ) : remainingIds.length && currentItem ? (
-            <>
-              <Card
-                content={currentItem.task}
-                contentId={taskLabelId}
-                topic={currentItem.topic}
-                rating={currentItem.rating}
-              >
-                {currentItem.type === ITEM_TYPES.quiz && sortedResponses.length ? (
-                  <ButtonSet variant="responses">
-                    {sortedResponses.map((response, index) => (
-                      <Button
-                        key={`${index}: ${response.text}`}
-                        onClick={() => handleRating(response.value, response.text)}
-                      >
-                        <Content text={response.text} />
-                      </Button>
-                    ))}
-                  </ButtonSet>
-                ) : currentItem.type === ITEM_TYPES.input ? (
-                  <>
-                    <Input
-                      label={currentItem.solution}
-                      aria-labelledby={currentItem.solution ? undefined : taskLabelId}
-                      value={inputValue}
-                      onChange={({ target: { value } }: ChangeEvent<HTMLInputElement>) => setInputValue(value)}
-                    />
-                    <Rating
-                      handleRating={(rating) => {
-                        handleRating(rating, inputValue);
-                        setInputValue('');
-                      }}
-                    />
-                  </>
-                ) : currentItem.solution ? (
-                  revealed ? null : (
-                    <ButtonSet>
-                      <Button onClick={handleReveal}>
-                        <Icon name="point-down" />
-                        {getField(configData, 'revealButton')}
-                      </Button>
-                    </ButtonSet>
-                  )
-                ) : (
-                  <Rating handleRating={handleRating} />
-                )}
-              </Card>
-
-              {currentItem.solution && revealed && (
-                <Card content={currentItem.solution}>
-                  <Rating handleRating={handleRating} />
-                </Card>
-              )}
-            </>
           ) : (
-            <Card heading={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, configData)}>
-              <ButtonSet>
-                <Button onClick={handleReset}>
-                  <Icon name="reset" />
-                  {getField(configData, 'resetButton')}
-                </Button>
-              </ButtonSet>
-            </Card>
+            <>
+              {confirmingReset ? (
+                <Card heading={getField(configData, 'resetConfirmation')}>
+                  <ButtonSet>
+                    <Button variant="yes" onClick={handleReset}>
+                      <Icon name="check" />
+                      {getField(configData, 'yesButton')}
+                    </Button>
+                    <Button variant="no" onClick={cancelReset}>
+                      <Icon name="x" />
+                      {getField(configData, 'noButton')}
+                    </Button>
+                  </ButtonSet>
+                </Card>
+              ) : null}
+              {remainingIds.length && currentItem ? (
+                <Task key={currentItem.id} item={currentItem} handleRating={handleRating} hidden={confirmingReset} />
+              ) : !confirmingReset ? (
+                <Card heading={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, configData)}>
+                  <ButtonSet>
+                    <Button onClick={handleReset}>
+                      <Icon name="reset" />
+                      {getField(configData, 'resetButton')}
+                    </Button>
+                  </ButtonSet>
+                </Card>
+              ) : null}
+            </>
           )}
         </>
       )}
