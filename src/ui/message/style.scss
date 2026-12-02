@@ -15,7 +15,7 @@
   color: color.$ink;
   margin: 0 auto;
   opacity: 1;
-  padding: space.$big;
+  padding: space.$big space.$huge;
   pointer-events: auto;
   position: relative;
   text-align: start;
@@ -25,10 +25,6 @@
 
   &--alert {
     background: color.$alert;
-  }
-
-  .content {
-    padding-right: space.$big;
   }
 
   &-toolbar {
