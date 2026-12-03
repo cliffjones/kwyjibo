@@ -14,7 +14,6 @@
   helpMessage: 'Comment ça marche ?',
   helpHeading: 'Aide',
   helpCloseHint: 'Quitter le mode aide',
-  help: 'Coming soon!',
   homeMessage: 'Actualiser sans données préchargées',
   title: 'En français',
   heading: 'Sur quoi voulez-vous travailler aujourd’hui ?',

@@ -14,7 +14,6 @@
   helpMessage: 'Come funziona?',
   helpHeading: 'Aiuto',
   helpCloseHint: 'Esci dalla modalità aiuto',
-  help: 'Coming soon!',
   homeMessage: 'Ricarica senza dati precaricati',
   title: 'In italiano',
   heading: 'Su cosa vuoi lavorare oggi?',

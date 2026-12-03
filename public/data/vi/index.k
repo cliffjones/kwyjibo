@@ -14,7 +14,6 @@
   helpMessage: 'Cái này hoạt động như thế nào?',
   helpHeading: 'Trợ giúp',
   helpCloseHint: 'Thoát chế độ trợ giúp',
-  help: 'Coming soon!',
   homeMessage: 'Tải lại mà không dùng dữ liệu tải sẵn',
   title: 'Bằng tiếng Việt',
   heading: 'Hôm nay bạn muốn học gì?',

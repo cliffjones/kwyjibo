@@ -1,6 +1,8 @@
+import { trimDataText } from './trim-data-text';
+
 export const normalizeDataText = (text: string) => {
   // Standardize line breaks.
-  const newText = text.trim().replaceAll('\r', '');
+  const newText = trimDataText(text).replaceAll('\r', '');
 
   // If the data contains tab characters, convert it from compact mode.
   if (newText.includes('\t')) {

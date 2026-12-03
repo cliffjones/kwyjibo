@@ -14,7 +14,6 @@
   helpMessage: 'ده بيشتغل إزاي؟',
   helpHeading: 'المساعدة',
   helpCloseHint: 'اخرج من وضع المساعدة',
-  help: 'Coming soon!',
   homeMessage: 'إعادة التحميل من غير بيانات محمّلة مسبقًا',
   title: 'بالمصري',
   heading: 'حابب تشتغل على إيه النهارده؟',

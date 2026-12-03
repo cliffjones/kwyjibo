@@ -1,7 +1,43 @@
 import { render, screen } from '@testing-library/react';
+import { LANG } from '../../constants';
 import { Content } from './index';
 
 describe('Content', () => {
+  it('renders the help guide without duplicate React keys', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      render(<Content text={LANG.help} />);
+
+      expect(screen.getByRole('heading', { level: 3, name: 'Create a deck' })).toBeVisible();
+      expect(consoleError).not.toHaveBeenCalled();
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
+  it('renders headings with inline formatting and preserves gaps around lists', () => {
+    const { container } = render(<Content text="  # *Title*  Intro   # Next   - First  - Second   # End  Done" />);
+    const headings = screen.getAllByRole('heading', { level: 3 });
+    const list = screen.getByRole('list');
+    const gaps = container.querySelectorAll('.content-gap');
+
+    expect(headings.map((heading) => heading.textContent)).toEqual(['Title', 'Next', 'End']);
+    expect(headings[0]).toHaveClass('content-heading');
+    expect(headings[0].querySelector('em')).toHaveTextContent('Title');
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(gaps).toHaveLength(3);
+    expect(gaps[1].nextElementSibling).toBe(list);
+    expect(list.nextElementSibling).toBe(gaps[2]);
+    expect(container.querySelector('br')).toBeNull();
+  });
+
+  it('keeps heading-like text inside code and ordinary text', () => {
+    const { container } = render(<Content text="Text # Not heading  `example  # code`  #No heading" />);
+
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    expect(container.querySelector('code')).toHaveTextContent('example# code');
+  });
+
   it('renders Markdown-style links and images', () => {
     render(<Content text={'Visit [Kwyjibo](https://example.com "Home") ![A card](images/card.png)'} />);
 

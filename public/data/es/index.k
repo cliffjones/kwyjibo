@@ -14,7 +14,6 @@
   helpMessage: '¿Cómo funciona esto?',
   helpHeading: 'Ayuda',
   helpCloseHint: 'Salir del modo de ayuda',
-  help: 'Coming soon!',
   homeMessage: 'Recargar sin datos precargados',
   title: 'En español',
   heading: '¿En qué quieres trabajar hoy?',

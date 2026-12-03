@@ -14,7 +14,6 @@
   helpMessage: 'Hvordan fungerer det?',
   helpHeading: 'Hjælp',
   helpCloseHint: 'Luk hjælpetilstand',
-  help: 'Coming soon!',
   homeMessage: 'Opdater uden forudindlæste data',
   title: 'På dansk',
   heading: 'Hvad vil du lære i dag?',

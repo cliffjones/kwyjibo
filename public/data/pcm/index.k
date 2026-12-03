@@ -14,7 +14,6 @@
   helpMessage: 'How dis one dey work?',
   helpHeading: 'Help',
   helpCloseHint: 'Comot for help mode',
-  help: 'Coming soon!',
   homeMessage: 'Reload am without data wey dem don load before',
   title: 'For Naijá',
   heading: 'Wetin you wan work on today?',

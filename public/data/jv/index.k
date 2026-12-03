@@ -14,7 +14,6 @@
   helpMessage: 'Kepiye carane iki bisa digunakake?',
   helpHeading: 'Pitulung',
   helpCloseHint: 'Metu saka mode pitulung',
-  help: 'Coming soon!',
   homeMessage: 'Muat maneh tanpa data sing wis dimuat',
   title: 'Ing basa Jawa',
   heading: 'Dina iki sampeyan pengin sinau apa?',

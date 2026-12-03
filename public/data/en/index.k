@@ -14,7 +14,6 @@
   helpMessage: 'How does this work?',
   helpHeading: 'Help',
   helpCloseHint: 'Exit help mode',
-  help: 'Coming soon!',
   homeMessage: 'Refresh with no preloaded data',
   title: 'In English',
   heading: 'What Do You Want to Work On Today?',

@@ -14,7 +14,6 @@
   helpMessage: 'Jak to działa?',
   helpHeading: 'Pomoc',
   helpCloseHint: 'Zamknij tryb pomocy',
-  help: 'Coming soon!',
   homeMessage: 'Odśwież bez wstępnie załadowanych danych',
   title: 'Po polsku',
   heading: 'Czym chcesz się dziś zająć?',

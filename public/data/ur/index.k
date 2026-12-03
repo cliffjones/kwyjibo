@@ -14,7 +14,6 @@
   helpMessage: 'یہ کیسے کام کرتا ہے؟',
   helpHeading: 'مدد',
   helpCloseHint: 'مدد کے موڈ سے باہر نکلیں',
-  help: 'Coming soon!',
   homeMessage: 'پہلے سے لوڈ کیے گئے ڈیٹا کے بغیر دوبارہ لوڈ کریں',
   title: 'اردو میں',
   heading: 'آپ آج کس چیز پر کام کرنا چاہتے ہیں؟',

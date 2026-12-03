@@ -14,7 +14,6 @@
   helpMessage: 'این چگونه کار می‌کند؟',
   helpHeading: 'راهنما',
   helpCloseHint: 'خروج از حالت راهنما',
-  help: 'Coming soon!',
   homeMessage: 'بارگذاری دوباره بدون داده‌های ازپیش‌بارگذاری‌شده',
   title: 'به فارسی',
   heading: 'امروز می‌خواهید روی چه چیزی کار کنید؟',

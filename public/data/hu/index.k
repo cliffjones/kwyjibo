@@ -14,7 +14,6 @@
   helpMessage: 'Hogyan működik ez?',
   helpHeading: 'Súgó',
   helpCloseHint: 'Kilépés a súgóból',
-  help: 'Coming soon!',
   homeMessage: 'Frissítés előre betöltött adatok nélkül',
   title: 'Magyarul',
   heading: 'Mit szeretne ma tanulni?',

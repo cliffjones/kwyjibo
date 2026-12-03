@@ -14,7 +14,6 @@
   helpMessage: 'Kiel ĉi tio funkcias?',
   helpHeading: 'Helpo',
   helpCloseHint: 'Eliri la helpreĝimon',
-  help: 'Coming soon!',
   homeMessage: 'Reŝargi sen antaŭŝargitaj datumoj',
   title: 'Esperante',
   heading: 'Pri kio vi volas labori hodiaŭ?',

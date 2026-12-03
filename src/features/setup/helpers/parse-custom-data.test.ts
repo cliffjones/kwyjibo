@@ -27,4 +27,15 @@ describe('parseCustomData', () => {
       { topic: 'Math', task: '2 + 2', solution: '4' },
     ]);
   });
+
+  it('preserves escaped headings on both sides of a remote reference', async () => {
+    vi.mocked(loadRemoteData).mockResolvedValue([{}, { task: 'Remote' }]);
+
+    await expect(parseCustomData('  # First\n\nhttps://example.com/cards.k\n\n  # Last')).resolves.toEqual([
+      {},
+      { topic: '', task: '  # First', solution: '' },
+      { task: 'Remote' },
+      { topic: '', task: '  # Last', solution: '' },
+    ]);
+  });
 });

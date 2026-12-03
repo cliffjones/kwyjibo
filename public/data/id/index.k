@@ -14,7 +14,6 @@
   helpMessage: 'Bagaimana cara kerjanya?',
   helpHeading: 'Bantuan',
   helpCloseHint: 'Keluar dari mode bantuan',
-  help: 'Coming soon!',
   homeMessage: 'Muat ulang tanpa data yang dimuat sebelumnya',
   title: 'Dalam bahasa Indonesia',
   heading: 'Apa yang ingin kamu pelajari hari ini?',

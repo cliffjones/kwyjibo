@@ -14,7 +14,6 @@
   helpMessage: 'Wie funktioniert das?',
   helpHeading: 'Hilfe',
   helpCloseHint: 'Hilfemodus verlassen',
-  help: 'Coming soon!',
   homeMessage: 'Ohne vorgeladene Daten neu laden',
   title: 'Auf Deutsch',
   heading: 'Woran möchtest du heute arbeiten?',

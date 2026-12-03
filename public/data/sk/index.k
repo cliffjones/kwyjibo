@@ -14,7 +14,6 @@
   helpMessage: 'Ako to funguje?',
   helpHeading: 'Pomocník',
   helpCloseHint: 'Ukončiť režim pomocníka',
-  help: 'Coming soon!',
   homeMessage: 'Obnoviť bez prednačítaných údajov',
   title: 'Po slovensky',
   heading: 'Na čom chcete dnes pracovať?',

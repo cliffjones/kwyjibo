@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { renderInlineToken } from './render-inline-token';
 import { tokenizeInline } from './tokenize-inline';
 import type { ContentToken } from '../types';
@@ -7,7 +7,7 @@ import type { ContentToken } from '../types';
 const renderInline = (value: string): ReactNode[] =>
   tokenizeInline(value).map((token, index) => renderInlineToken(token, index));
 
-// Renders text segments and groups consecutive list items into lists.
+// Renders text and headings and groups consecutive list items into lists.
 export const renderContent = (tokens: ContentToken[]): ReactNode[] => {
   const content: ReactNode[] = [];
   let index = 0;
@@ -15,7 +15,17 @@ export const renderContent = (tokens: ContentToken[]): ReactNode[] => {
   while (index < tokens.length) {
     const token = tokens[index];
     if (token.type === 'text') {
-      content.push(...renderInline(token.text));
+      content.push(<Fragment key={`text-${index}`}>{renderInline(token.text)}</Fragment>);
+      index++;
+      continue;
+    }
+
+    if (token.type === 'heading') {
+      content.push(
+        <h3 key={`heading-${index}`} className="content-heading">
+          {renderInline(token.text)}
+        </h3>,
+      );
       index++;
       continue;
     }
@@ -33,7 +43,7 @@ export const renderContent = (tokens: ContentToken[]): ReactNode[] => {
       index++;
     }
     content.push(
-      <ul key={index} className="content-list">
+      <ul key={`list-${index}`} className="content-list">
         {items}
       </ul>,
     );

@@ -14,7 +14,6 @@
   helpMessage: 'Kako ovo funkcionira?',
   helpHeading: 'Pomoć',
   helpCloseHint: 'Izađi iz načina pomoći',
-  help: 'Coming soon!',
   homeMessage: 'Osvježi bez unaprijed učitanih podataka',
   title: 'Na hrvatskom',
   heading: 'Što želite danas učiti?',

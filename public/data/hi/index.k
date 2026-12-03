@@ -14,7 +14,6 @@
   helpMessage: 'यह कैसे काम करता है?',
   helpHeading: 'सहायता',
   helpCloseHint: 'सहायता मोड से बाहर निकलें',
-  help: 'Coming soon!',
   homeMessage: 'पहले से लोड किए गए डेटा के बिना फिर से लोड करें',
   title: 'हिंदी में',
   heading: 'आज आप किस विषय पर काम करना चाहते हैं?',

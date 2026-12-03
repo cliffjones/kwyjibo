@@ -3,11 +3,12 @@ import { isConfigData } from './is-config-data';
 import { isTaskData } from './is-task-data';
 import { normalizeDataText } from './normalize-data-text';
 import { parseJson } from './parse-json';
+import { trimDataText } from './trim-data-text';
 import type { ConfigData, ResponseData, TaskData } from '../types';
 
 // Parses a K-format data string into a configuration object and an array of task objects.
 export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
-  let newData = data.trim();
+  let newData = trimDataText(data);
   let configData: ConfigData = {};
 
   // If the data looks like a JSON array, treat it as such.
@@ -30,7 +31,7 @@ export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
       const parsedObject = parseJson(newData.slice(0, closingPos + 1));
       if (isConfigData(parsedObject)) {
         configData = parsedObject;
-        newData = newData.slice(closingPos + 1).trimStart();
+        newData = trimDataText(newData.slice(closingPos + 1));
       }
     }
   }
@@ -47,7 +48,7 @@ export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
         if (result.length === 0) {
           result.push([]);
         }
-        result[result.length - 1].push(line.trim());
+        result[result.length - 1].push(trimDataText(line));
       }
       return result;
     }, [])

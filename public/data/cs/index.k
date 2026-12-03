@@ -14,7 +14,6 @@
   helpMessage: 'Jak to funguje?',
   helpHeading: 'Nápověda',
   helpCloseHint: 'Ukončit režim nápovědy',
-  help: 'Coming soon!',
   homeMessage: 'Obnovit bez předem načtených dat',
   title: 'Česky',
   heading: 'Co se chcete dnes naučit?',

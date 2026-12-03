@@ -14,7 +14,6 @@
   helpMessage: 'Как работи това?',
   helpHeading: 'Помощ',
   helpCloseHint: 'Изход от режима за помощ',
-  help: 'Coming soon!',
   homeMessage: 'Обновяване без предварително заредени данни',
   title: 'На български',
   heading: 'Какво искате да научите днес?',

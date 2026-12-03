@@ -14,7 +14,6 @@
   helpMessage: 'ایہ کیویں کم کردا اے؟',
   helpHeading: 'مدد',
   helpCloseHint: 'مدد موڈ توں باہر نکلو',
-  help: 'Coming soon!',
   homeMessage: 'پہلاں لوڈ کیتے ڈیٹا توں بغیر تازہ کرو',
   title: 'لہندا وچ',
   heading: 'اج تسی کی سکھنا چاہندے او؟',

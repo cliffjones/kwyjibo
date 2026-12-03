@@ -22,6 +22,11 @@ type ListItemToken = {
   text: string;
 };
 
+type HeadingToken = {
+  type: 'heading';
+  text: string;
+};
+
 type ImageToken = {
   type: 'image';
   text: string;
@@ -37,7 +42,7 @@ type LinkToken = {
 };
 
 export type InlineToken = TextToken | FormattedToken | ImageToken | LinkToken;
-export type ContentToken = TextToken | ListItemToken;
+export type ContentToken = TextToken | ListItemToken | HeadingToken;
 
 export type InlineMatch = {
   token: InlineToken;

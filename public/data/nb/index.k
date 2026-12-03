@@ -14,7 +14,6 @@
   helpMessage: 'Hvordan fungerer dette?',
   helpHeading: 'Hjelp',
   helpCloseHint: 'Avslutt hjelpemodus',
-  help: 'Coming soon!',
   homeMessage: 'Oppdater uten forhåndslastede data',
   title: 'På norsk bokmål',
   heading: 'Hva vil du lære i dag?',

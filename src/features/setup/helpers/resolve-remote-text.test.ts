@@ -22,4 +22,12 @@ describe('resolveRemoteText', () => {
       'Remote question?\nRemote answer.\n\n# Math\n\n2 + 2\n4',
     );
   });
+
+  it('preserves escaped headings while resolving remote blocks', async () => {
+    vi.mocked(loadRemoteText).mockResolvedValue('Remote');
+
+    await expect(resolveRemoteText('  # First\n\nhttps://example.com/cards.k\n\n  # Last')).resolves.toBe(
+      '  # First\n\nRemote\n\n  # Last',
+    );
+  });
 });

@@ -14,7 +14,6 @@
   helpMessage: 'Как это работает?',
   helpHeading: 'Помощь',
   helpCloseHint: 'Выйти из режима помощи',
-  help: 'Coming soon!',
   homeMessage: 'Обновить без предварительно загруженных данных',
   title: 'На русском',
   heading: 'Чем займёмся сегодня?',

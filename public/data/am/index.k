@@ -14,7 +14,6 @@
   helpMessage: 'ይህ እንዴት ይሰራል?',
   helpHeading: 'እርዳታ',
   helpCloseHint: 'ከእርዳታ ሁነታ ውጣ',
-  help: 'Coming soon!',
   homeMessage: 'አስቀድሞ የተጫነ ውሂብ ሳይኖር እንደገና አድስ',
   title: 'በአማርኛ',
   heading: 'ዛሬ ምን መማር ይፈልጋሉ፧',

@@ -14,7 +14,6 @@
   helpMessage: 'Як це працює?',
   helpHeading: 'Допомога',
   helpCloseHint: 'Вийти з режиму допомоги',
-  help: 'Coming soon!',
   homeMessage: 'Оновити без попередньо завантажених даних',
   title: 'Українською',
   heading: 'Що ви хочете вивчити сьогодні?',

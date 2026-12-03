@@ -14,7 +14,6 @@
   helpMessage: 'Hii inafanyaje kazi?',
   helpHeading: 'Msaada',
   helpCloseHint: 'Toka kwenye hali ya msaada',
-  help: 'Coming soon!',
   homeMessage: 'Onyesha upya bila data iliyopakiwa awali',
   title: 'Kwa Kiswahili',
   heading: 'Unataka kujifunza nini leo?',

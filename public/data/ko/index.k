@@ -14,7 +14,6 @@
   helpMessage: '이것은 어떻게 작동하나요?',
   helpHeading: '도움말',
   helpCloseHint: '도움말 모드 종료',
-  help: 'Coming soon!',
   homeMessage: '미리 불러온 데이터 없이 새로고침',
   title: '한국어',
   heading: '오늘은 무엇을 공부하고 싶으세요?',

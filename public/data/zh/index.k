@@ -14,7 +14,6 @@
   helpMessage: '这是怎么工作的？',
   helpHeading: '帮助',
   helpCloseHint: '退出帮助模式',
-  help: 'Coming soon!',
   homeMessage: '不使用预加载数据刷新',
   title: '中文版',
   heading: '今天想学习什么？',

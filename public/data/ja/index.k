@@ -14,7 +14,6 @@
   helpMessage: 'これはどのように機能しますか？',
   helpHeading: 'ヘルプ',
   helpCloseHint: 'ヘルプモードを終了',
-  help: 'Coming soon!',
   homeMessage: '事前読み込みデータなしで再読み込み',
   title: '日本語',
   heading: '今日は何に取り組みますか？',

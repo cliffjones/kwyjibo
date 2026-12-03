@@ -14,7 +14,6 @@
   helpMessage: 'Miten tämä toimii?',
   helpHeading: 'Ohje',
   helpCloseHint: 'Poistu ohjetilasta',
-  help: 'Coming soon!',
   homeMessage: 'Päivitä ilman esiladattuja tietoja',
   title: 'Suomeksi',
   heading: 'Mitä haluat oppia tänään?',

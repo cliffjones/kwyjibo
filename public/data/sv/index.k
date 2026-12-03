@@ -14,7 +14,6 @@
   helpMessage: 'Hur fungerar det här?',
   helpHeading: 'Hjälp',
   helpCloseHint: 'Avsluta hjälpläget',
-  help: 'Coming soon!',
   homeMessage: 'Uppdatera utan förladdade data',
   title: 'På svenska',
   heading: 'Vad vill du lära dig i dag?',

@@ -14,7 +14,6 @@
   helpMessage: 'Hoe werkt dit?',
   helpHeading: 'Hulp',
   helpCloseHint: 'Helpmodus afsluiten',
-  help: 'Coming soon!',
   homeMessage: 'Vernieuwen zonder vooraf geladen gegevens',
   title: 'In het Nederlands',
   heading: 'Waar wil je vandaag aan werken?',

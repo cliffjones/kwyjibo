@@ -1,11 +1,12 @@
 import { isValidUrl } from '../../../utils/is-valid-url';
 import { loadRemoteText } from '../../../helpers/load-remote-text';
+import { trimDataText } from '../../../helpers/trim-data-text';
 
 // Resolves any remote references in a data string, returning the combined text.
 export const resolveRemoteText = async (text: string): Promise<string> => {
   const blocks = text
     .split(/\r?\n\r?\n/)
-    .map((block) => block.trim())
+    .map(trimDataText)
     .filter(Boolean);
 
   if (!blocks.length) {

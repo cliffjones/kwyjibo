@@ -14,7 +14,6 @@
   helpMessage: 'Kaip tai veikia?',
   helpHeading: 'Pagalba',
   helpCloseHint: 'Išeiti iš pagalbos režimo',
-  help: 'Coming soon!',
   homeMessage: 'Atnaujinti be iš anksto įkeltų duomenų',
   title: 'Lietuvių kalba',
   heading: 'Ką norite šiandien išmokti?',

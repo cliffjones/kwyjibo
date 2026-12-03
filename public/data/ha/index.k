@@ -14,7 +14,6 @@
   helpMessage: 'Yaya wannan yake aiki?',
   helpHeading: 'Taimako',
   helpCloseHint: 'Fita daga yanayin taimako',
-  help: 'Coming soon!',
   homeMessage: 'Sabunta ba tare da bayanan da aka riga aka ɗora ba',
   title: 'Da harshen Hausa',
   heading: 'Me kake son koya a yau?',

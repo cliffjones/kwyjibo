@@ -14,7 +14,6 @@
   helpMessage: 'איך זה עובד?',
   helpHeading: 'עזרה',
   helpCloseHint: 'יציאה ממצב עזרה',
-  help: 'Coming soon!',
   homeMessage: 'רענון ללא נתונים שנטענו מראש',
   title: 'בעברית',
   heading: 'מה תרצו ללמוד היום?',

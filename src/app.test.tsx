@@ -337,6 +337,17 @@ describe('App', () => {
     expect(screen.getByRole('textbox', { name: 'Enter the answer.' })).toHaveValue('42');
   });
 
+  it('renders the default help guide when localized config has no help text', () => {
+    const store = createAppStore('/es', { language: 'es', helpHeading: 'Ayuda' });
+    const { container } = renderApp('/es/h', store);
+
+    expect(screen.getByRole('heading', { name: 'Ayuda' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 3, name: 'Create a deck' })).toBeVisible();
+    expect(screen.getByText('Private decks')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Ko-fi' })).toHaveAttribute('href', 'https://ko-fi.com/cliff');
+    expect(container.querySelector('.content--start .content-gap')).toBeInTheDocument();
+  });
+
   it('hides the mosaic until all help segments are closed', () => {
     const store = createAppStore('/science/m');
     renderApp('/science/h/m/h', store);

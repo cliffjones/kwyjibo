@@ -1,4 +1,5 @@
 import { CONTENT_LIST_ITEM_PATTERN } from '../constants';
+import { matchInlineToken } from './match-inline-token';
 import type { ContentToken } from '../types';
 
 export const tokenizeContent = (value: string): ContentToken[] => {
@@ -8,6 +9,40 @@ export const tokenizeContent = (value: string): ContentToken[] => {
 
   while (position < value.length) {
     const character = value[position];
+    if (character === '#') {
+      const spaces = / *$/.exec(value.slice(0, position))?.[0].length ?? 0;
+      if ((position === 0 || spaces >= 2) && value[position + 1] === ' ') {
+        const textEnd = Math.max(textStart, position - spaces);
+        if (textEnd > textStart) {
+          tokens.push({ type: 'text', text: value.slice(textStart, textEnd) });
+        }
+        if (spaces === 3 && position - spaces >= textStart) {
+          tokens.push({ type: 'text', text: '   ' });
+        }
+
+        const headingStart = position + 2;
+        const separator = / {2,}/.exec(value.slice(headingStart));
+        const headingEnd = separator ? headingStart + separator.index : value.length;
+        tokens.push({ type: 'heading', text: value.slice(headingStart, headingEnd) });
+        position = headingEnd;
+        if (separator) {
+          if (separator[0].length === 3) {
+            tokens.push({ type: 'text', text: '   ' });
+          }
+          position += separator[0].length;
+        }
+        textStart = position;
+        continue;
+      }
+    }
+
+    // Keep block markers inside inline markup from being interpreted as content structure.
+    const inlineMatch = '`*_!['.includes(character) ? matchInlineToken(value, position) : null;
+    if (inlineMatch) {
+      position += inlineMatch.length;
+      continue;
+    }
+
     if (character !== '-' && character !== '\r' && character !== '\n' && character !== ' ') {
       position++;
       continue;

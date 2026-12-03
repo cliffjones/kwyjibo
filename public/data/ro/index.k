@@ -14,7 +14,6 @@
   helpMessage: 'Cum funcționează?',
   helpHeading: 'Ajutor',
   helpCloseHint: 'Ieșiți din modul de ajutor',
-  help: 'Coming soon!',
   homeMessage: 'Reîmprospătați fără date preîncărcate',
   title: 'În română',
   heading: 'Ce doriți să învățați astăzi?',

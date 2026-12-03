@@ -1,6 +1,35 @@
 import { tokenizeContent } from './tokenize-content';
 
 describe('tokenizeContent', () => {
+  it('recognizes headings at the start and after space-separated lines', () => {
+    expect(tokenizeContent('# First  Text   # *Second*  More    # Third')).toEqual([
+      { type: 'heading', text: 'First' },
+      { type: 'text', text: 'Text' },
+      { type: 'text', text: '   ' },
+      { type: 'heading', text: '*Second*' },
+      { type: 'text', text: 'More' },
+      { type: 'heading', text: 'Third' },
+    ]);
+  });
+
+  it('does not interpret hashes without a line boundary or within inline markup', () => {
+    expect(tokenizeContent('Text # Not a heading  #No heading  `example  # code`')).toEqual([
+      { type: 'text', text: 'Text # Not a heading  #No heading  `example  # code`' },
+    ]);
+  });
+
+  it('keeps gaps around headings and lists while consuming line breaks', () => {
+    expect(tokenizeContent('  # Title   - First  - Second   # End  Done')).toEqual([
+      { type: 'heading', text: 'Title' },
+      { type: 'text', text: '   ' },
+      { type: 'list-item', text: 'First' },
+      { type: 'list-item', text: 'Second' },
+      { type: 'text', text: '   ' },
+      { type: 'heading', text: 'End' },
+      { type: 'text', text: 'Done' },
+    ]);
+  });
+
   it('splits list items from surrounding text', () => {
     expect(tokenizeContent('Before\n- First item\n- Second item')).toEqual([
       { type: 'text', text: 'Before' },

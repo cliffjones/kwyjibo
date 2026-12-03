@@ -1,13 +1,14 @@
 import { isValidUrl } from '../../../utils/is-valid-url';
 import { loadRemoteData } from '../../../helpers/load-remote-data';
 import { parseFileData } from '../../../helpers/parse-file-data';
+import { trimDataText } from '../../../helpers/trim-data-text';
 import type { ConfigData, TaskData } from '../../../types';
 
 // Parses a user-supplied data string into a configuration object and an array of task objects.
 export const parseCustomData = async (text: string): Promise<[ConfigData, ...TaskData[]]> => {
   const blocks = text
     .split(/\r?\n\r?\n/)
-    .map((block) => block.trim())
+    .map(trimDataText)
     .filter(Boolean);
 
   const configData: ConfigData = {};

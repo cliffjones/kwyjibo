@@ -14,7 +14,6 @@
   helpMessage: 'Bu nasıl çalışır?',
   helpHeading: 'Yardım',
   helpCloseHint: 'Yardım modundan çık',
-  help: 'Coming soon!',
   homeMessage: 'Önceden yüklenmiş veriler olmadan yenile',
   title: 'Türkçe',
   heading: 'Bugün ne üzerinde çalışmak istiyorsunuz?',

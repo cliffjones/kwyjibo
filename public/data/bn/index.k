@@ -14,7 +14,6 @@
   helpMessage: 'এটি কীভাবে কাজ করে?',
   helpHeading: 'সাহায্য',
   helpCloseHint: 'সাহায্য মোড থেকে বের হন',
-  help: 'Coming soon!',
   homeMessage: 'আগে থেকে লোড করা ডেটা ছাড়া আবার লোড করুন',
   title: 'বাংলায়',
   heading: 'আজ আপনি কী নিয়ে কাজ করতে চান?',

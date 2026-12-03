@@ -14,7 +14,6 @@
   helpMessage: 'Πώς λειτουργεί αυτό;',
   helpHeading: 'Βοήθεια',
   helpCloseHint: 'Έξοδος από τη λειτουργία βοήθειας',
-  help: 'Coming soon!',
   homeMessage: 'Ανανέωση χωρίς προφορτωμένα δεδομένα',
   title: 'Στα ελληνικά',
   heading: 'Τι θέλετε να μάθετε σήμερα;',
