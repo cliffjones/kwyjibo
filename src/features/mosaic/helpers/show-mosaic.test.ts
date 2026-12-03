@@ -2,9 +2,9 @@ import type { NavigateOptions, To } from 'react-router';
 import { showMosaic } from './show-mosaic';
 
 describe('showMosaic', () => {
-  it('replaces existing mosaic segments with the editable route', () => {
+  it('replaces help and mosaic segments with the editable route', () => {
     const navigate = vi.fn<(to: To | number, options?: NavigateOptions) => void>();
-    showMosaic('/science/m:abc/math/m', navigate);
+    showMosaic('/science/h/m:abc/math/m', navigate);
     expect(navigate).toHaveBeenCalledWith({ pathname: '/science/math/m' });
   });
 

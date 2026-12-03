@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { useLocation, useNavigate, type NavigateOptions, type To } from 'react-router';
 import { ITEM_TYPES } from './helpers/constants';
@@ -83,6 +83,63 @@ describe('RouterApp', () => {
 
     expect(await screen.findByRole('heading', { name: 'Kwyjibo' })).toBeInTheDocument();
     expect(mockedLoadItems).toHaveBeenCalledTimes(1);
+  });
+
+  it('loads the underlying route and preserves task state when help is opened and closed', async () => {
+    mockedLoadItems.mockResolvedValue([{}, {
+      ...items[0],
+      type: ITEM_TYPES.input,
+      task: 'Enter the answer.',
+      solution: '',
+    }]);
+    const { rerender } = render(<RouterApp />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Enter the answer.' }), { target: { value: '42' } });
+
+    mockedUseLocation.mockReturnValue({ pathname: '/science/h/h' } as ReturnType<typeof useLocation>);
+    rerender(<RouterApp />);
+    expect(screen.getByRole('heading', { name: 'Help' })).toBeVisible();
+    expect(screen.queryByRole('textbox', { name: 'Enter the answer.' })).not.toBeInTheDocument();
+    expect(mockedLoadItems).toHaveBeenCalledTimes(1);
+    expect(mockedLoadItems).toHaveBeenCalledWith('/science', []);
+
+    mockedUseLocation.mockReturnValue({ pathname: '/science' } as ReturnType<typeof useLocation>);
+    rerender(<RouterApp />);
+    expect(screen.getByRole('textbox', { name: 'Enter the answer.' })).toHaveValue('42');
+    expect(mockedLoadItems).toHaveBeenCalledTimes(1);
+  });
+
+  it('loads root data when navigating directly to help', async () => {
+    mockedUseLocation.mockReturnValue({ pathname: '/h' } as ReturnType<typeof useLocation>);
+    mockedLoadItems.mockResolvedValue([{}]);
+    render(<RouterApp />);
+    expect(await screen.findByRole('heading', { name: 'Help' })).toBeVisible();
+    expect(mockedLoadItems).toHaveBeenCalledWith('/', []);
+  });
+
+  it.each([
+    ['/science/m:old/h', '/science/h', '/science', 'Help'],
+    ['/science/h/m', '/science/m', '/science/m', 'Your Mosaic'],
+  ])('normalizes conflicting section routes, keeping the last section', async (path, normalized, dataPath, heading) => {
+    mockedUseLocation.mockReturnValue({ pathname: path } as ReturnType<typeof useLocation>);
+    mockedLoadItems.mockResolvedValue([{}]);
+    render(<RouterApp />);
+    expect(mockedNavigate).toHaveBeenCalledWith({ pathname: normalized }, { replace: true });
+    expect(await screen.findByRole('heading', { name: heading })).toBeVisible();
+    expect(mockedLoadItems).toHaveBeenCalledWith(dataPath, []);
+  });
+
+  it('preserves help while consuming a token', async () => {
+    mockedUseLocation.mockReturnValue({ pathname: '/:alpha/h' } as ReturnType<typeof useLocation>);
+    mockedLoadItems.mockResolvedValue([{}]);
+    const { rerender } = render(<RouterApp />);
+    expect(mockedNavigate).toHaveBeenCalledWith({ pathname: '/h' }, { replace: true });
+    expect(mockedLoadItems).not.toHaveBeenCalled();
+
+    mockedUseLocation.mockReturnValue({ pathname: '/h' } as ReturnType<typeof useLocation>);
+    rerender(<RouterApp />);
+    expect(await screen.findByRole('heading', { name: 'Help' })).toBeVisible();
+    expect(mockedLoadItems).toHaveBeenCalledWith('/', ['alpha']);
   });
 
   it('removes token segments from the route and persists non-empty tokens globally', async () => {

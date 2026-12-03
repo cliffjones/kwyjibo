@@ -1,9 +1,10 @@
 import { Suspense, lazy, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { MOSAIC_PATH } from './constants';
+import { HELP_PATH, MOSAIC_PATH } from './constants';
 import { Footer } from './features/footer';
 import { Header } from './features/header';
+import { hideHelp } from './features/help/helpers/hide-help';
 import { Mosaic } from './features/mosaic';
 import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
 import { decodeMosaic } from './features/mosaic/helpers/decode-mosaic';
@@ -46,6 +47,7 @@ export const App = ({ path }: { path: string }) => {
   const [ratingAnimationKey, setRatingAnimationKey] = useState(0);
   const [endTime, setEndTime] = useState(0);
 
+  const helpMode = path.split('/').includes(HELP_PATH);
   const mosaicSegments = path
     .split('/')
     .filter(Boolean)
@@ -93,93 +95,108 @@ export const App = ({ path }: { path: string }) => {
         ratingAnimationKey={ratingAnimationKey}
       />
 
-      {mosaicMode ? (
-        <>
-          {sharedMosaicCode && (
+      {helpMode ? (
+        <Card
+          heading={getField(configData, 'helpHeading')}
+          rightToolbar={
+            <Button variant="text" title={getField(configData, 'helpCloseHint')} onClick={() => hideHelp(path, navigate)}>
+              <Icon name="x" />
+            </Button>
+          }
+        >
+          <Content text={getField(configData, 'help')} />
+        </Card>
+      ) : null}
+
+      <div className="app-content" hidden={helpMode}>
+        {mosaicMode ? (
+          <>
+            {sharedMosaicCode && (
+              <Card
+                heading={getField(configData, 'sharedMosaicHeading')}
+                rightToolbar={
+                  <Button
+                    variant="text"
+                    title={getField(configData, 'mosaicCloseHint')}
+                    onClick={() => hideMosaic(path, navigate)}
+                  >
+                    <Icon name="x" />
+                  </Button>
+                }
+              >
+                <Mosaic code={sharedMosaicCode} />
+              </Card>
+            )}
+
             <Card
-              heading={getField(configData, 'sharedMosaicHeading')}
+              heading={getField(configData, 'mosaicHeading')}
               rightToolbar={
-                <Button
-                  variant="text"
-                  title={getField(configData, 'mosaicCloseHint')}
-                  onClick={() => hideMosaic(path, navigate)}
-                >
-                  <Icon name="x" />
-                </Button>
+                <>
+                  <Button variant="text" title={getField(configData, 'mosaicShareHint')} onClick={shareMosaic}>
+                    <Icon name="share" />
+                  </Button>
+                  <Button
+                    variant="text"
+                    title={getField(configData, 'mosaicCloseHint')}
+                    onClick={() => hideMosaic(path, navigate)}
+                  >
+                    <Icon name="x" />
+                  </Button>
+                </>
               }
             >
-              <Mosaic code={sharedMosaicCode} />
+              {!mosaicEditable ? <Content text={getField(configData, 'mosaicIntro')} /> : null}
+              <Mosaic editable={mosaicEditable} />
             </Card>
-          )}
-
-          <Card
-            heading={getField(configData, 'mosaicHeading')}
-            rightToolbar={
+          </>
+        ) : (
+          <>
+            {initializing ? (
               <>
-                <Button variant="text" title={getField(configData, 'mosaicShareHint')} onClick={shareMosaic}>
-                  <Icon name="share" />
-                </Button>
-                <Button
-                  variant="text"
-                  title={getField(configData, 'mosaicCloseHint')}
-                  onClick={() => hideMosaic(path, navigate)}
-                >
-                  <Icon name="x" />
-                </Button>
-              </>
-            }
-          >
-            {!mosaicEditable ? <Content text={getField(configData, 'mosaicIntro')} /> : null}
-            <Mosaic editable={mosaicEditable} />
-          </Card>
-        </>
-      ) : (
-        <>
-          {initializing ? (
-            <>
-              <Setup
-                customData={customData}
-                handleTextChange={({ target: { value } }) => dispatch(setCustomData(value))}
-              />
+                <Setup
+                  customData={customData}
+                  handleTextChange={({ target: { value } }) => dispatch(setCustomData(value))}
+                />
 
-              {history.length ? (
-                <Suspense fallback={null}>
-                  <History />
-                </Suspense>
-              ) : null}
-            </>
-          ) : (
-            <>
-              {confirmingReset ? (
-                <Card heading={getField(configData, 'resetConfirmation')}>
-                  <ButtonSet>
-                    <Button variant="yes" onClick={handleReset}>
-                      <Icon name="check" />
-                      {getField(configData, 'yesButton')}
-                    </Button>
-                    <Button variant="no" onClick={cancelReset}>
-                      <Icon name="x" />
-                      {getField(configData, 'noButton')}
-                    </Button>
-                  </ButtonSet>
-                </Card>
-              ) : null}
-              {remainingIds.length && currentItem ? (
-                <Task key={currentItem.id} item={currentItem} handleRating={handleRating} hidden={confirmingReset} />
-              ) : !confirmingReset ? (
-                <Card heading={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, configData)}>
-                  <ButtonSet>
-                    <Button onClick={handleReset}>
-                      <Icon name="reset" />
-                      {getField(configData, 'resetButton')}
-                    </Button>
-                  </ButtonSet>
-                </Card>
-              ) : null}
-            </>
-          )}
-        </>
-      )}
+                {history.length ? (
+                  <Suspense fallback={null}>
+                    <History />
+                  </Suspense>
+                ) : null}
+              </>
+            ) : (
+              <>
+                {confirmingReset ? (
+                  <Card heading={getField(configData, 'resetConfirmation')}>
+                    <ButtonSet>
+                      <Button variant="yes" onClick={handleReset}>
+                        <Icon name="check" />
+                        {getField(configData, 'yesButton')}
+                      </Button>
+                      <Button variant="no" onClick={cancelReset}>
+                        <Icon name="x" />
+                        {getField(configData, 'noButton')}
+                      </Button>
+                    </ButtonSet>
+                  </Card>
+                ) : null}
+                {remainingIds.length && currentItem ? (
+                  <Task key={currentItem.id} item={currentItem} handleRating={handleRating} hidden={confirmingReset} />
+                ) : !confirmingReset ? (
+                  <Card heading={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, configData)}>
+                    <ButtonSet>
+                      <Button onClick={handleReset}>
+                        <Icon name="reset" />
+                        {getField(configData, 'resetButton')}
+                      </Button>
+                    </ButtonSet>
+                  </Card>
+                ) : null}
+              </>
+            )}
+          </>
+        )}
+      </div>
 
       <Footer />
     </main>

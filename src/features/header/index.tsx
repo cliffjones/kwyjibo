@@ -12,6 +12,7 @@ import { faceNumberToName } from '../../ui/icon/helpers/face-number-to-name';
 import { IconName } from '../../ui/icon/types';
 import { Link } from '../../ui/link';
 import { Selector } from '../../ui/selector';
+import { showHelp } from '../help/helpers/show-help';
 import { showMosaic } from '../mosaic/helpers/show-mosaic';
 import { ratingToPercent } from '../rating/helpers/rating-to-percent';
 import { LANGUAGES } from './constants';
@@ -141,9 +142,9 @@ export const Header = ({
             <Icon name={lightMode ? 'moon' : 'sun'} />
           </Button>
 
-          {/* <Button variant="text help" onClick={() => dispatch(showHelp())} title={getField(configData, 'helpMessage')}>
+          <Button variant="text help" onClick={() => showHelp(path, navigate)} title={getField(configData, 'helpMessage')}>
             <Icon name="help" />
-          </Button> */}
+          </Button>
         </div>
       </div>
 

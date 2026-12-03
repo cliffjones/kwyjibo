@@ -1,6 +1,7 @@
 export const DEFAULT_PATH = 'home';
 export const FILE_EXTENSION = 'k';
 export const MOSAIC_PATH = 'm';
+export const HELP_PATH = 'h';
 
 export const RTL_LANGS = ['arb', 'arz', 'fa', 'he', 'lah', 'ur'];
 
@@ -27,6 +28,10 @@ export const LANG = {
   eraserMessage: 'Remove a tile',
   languageMessage: 'Choose your language',
   lightModeMessage: 'Switch to {dark|light} mode',
+  helpMessage: 'How does this work?',
+  helpHeading: 'Help',
+  helpCloseHint: 'Exit help mode',
+  help: 'Coming soon!',
   homeMessage: 'Refresh with no preloaded data',
   heading: 'What Do You Want to Work On Today?',
   cardsLoadedMessage: '{} {card|cards} loaded.',

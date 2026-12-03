@@ -2,6 +2,10 @@ export type ConfigData = {
   language?: string;
   languageMessage?: string;
   lightModeMessage?: string;
+  helpMessage?: string;
+  helpHeading?: string;
+  helpCloseHint?: string;
+  help?: string;
   homeMessage?: string;
   mosaicHint?: string;
   streakHint?: string;

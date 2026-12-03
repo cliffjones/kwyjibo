@@ -2,29 +2,30 @@ import { useEffect, useRef, useState } from 'react';
 import { Provider } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { App } from './app';
-import { DEFAULT_LANG, LANG, PLACEHOLDER_PATTERN, RTL_LANGS } from './constants';
+import { DEFAULT_LANG, HELP_PATH, LANG, PLACEHOLDER_PATTERN, RTL_LANGS } from './constants';
 import { K_DELIMS } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
+import { normalizeSectionPath } from './helpers/normalize-section-path';
 import { createAppStore, type AppStore } from './store';
 import { loadTokens } from './store/helpers/load-tokens';
 import { saveTokens } from './store/helpers/save-tokens';
 import type { ConfigData, TaskItem } from './types';
 import { showAlert } from './ui/message/helpers/show-alert';
 
-type RouteLoad = { path: string; sourcePath: string; store: AppStore } | { path: string; error: Error };
+type RouteLoad = { path: string; store: AppStore } | { path: string; error: Error };
 
 export const RouterApp = () => {
   const { pathname: path } = useLocation();
   const navigate = useNavigate();
+  const sectionPath = normalizeSectionPath(path);
+  const dataPath = sectionPath.split('/').filter((segment) => segment !== HELP_PATH).join('/') || '/';
   const [routeLoad, setRouteLoad] = useState<RouteLoad | null>(null);
   const pendingLoad = useRef<{ key: string; promise: Promise<[ConfigData, ...TaskItem[]]> } | null>(null);
 
   useEffect(() => {
-    let canceled = false;
-
     const routeTokens: string[] = [];
-    const sourcePath =
-      path
+    const tokenlessPath =
+      sectionPath
         .split('/')
         .filter((segment) => {
           if (!segment.startsWith(K_DELIMS.namespace)) {
@@ -38,22 +39,28 @@ export const RouterApp = () => {
           return false;
         })
         .join('/') || '/';
-    const tokens = [...new Set([...loadTokens(), ...routeTokens])];
-    if (routeTokens.length) {
-      saveTokens(tokens);
+    if (path !== tokenlessPath) {
+      if (routeTokens.length) {
+        saveTokens([...new Set([...loadTokens(), ...routeTokens])]);
+      }
+      navigate({ pathname: tokenlessPath }, { replace: true });
     }
+  }, [navigate, path, sectionPath]);
 
-    if (path !== sourcePath) {
-      navigate({ pathname: sourcePath }, { replace: true });
+  useEffect(() => {
+    let canceled = false;
+    if (dataPath.split('/').some((segment) => segment.startsWith(K_DELIMS.namespace))) {
       return () => {
         canceled = true;
       };
     }
 
+    const tokens = loadTokens();
+
     // Reuse an in-flight load when strict mode replays this effect.
-    const key = JSON.stringify([sourcePath, tokens]);
+    const key = JSON.stringify([dataPath, tokens]);
     if (pendingLoad.current?.key !== key) {
-      pendingLoad.current = { key, promise: loadItems(sourcePath, tokens) };
+      pendingLoad.current = { key, promise: loadItems(dataPath, tokens) };
     }
     const request = pendingLoad.current;
 
@@ -65,15 +72,15 @@ export const RouterApp = () => {
           const language = configData.language || DEFAULT_LANG;
           document.documentElement.lang = language;
           document.documentElement.dir = RTL_LANGS.includes(language) ? 'rtl' : 'ltr';
-          setRouteLoad({ path, sourcePath, store: createAppStore(sourcePath, configData, items, tokens) });
+          setRouteLoad({ path: dataPath, store: createAppStore(dataPath, configData, items, tokens) });
         }
       })
       .catch((error: unknown) => {
         if (!canceled) {
-          const message = LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${sourcePath}"`);
+          const message = LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${dataPath}"`);
           showAlert(`${message}   ${error}`);
           setRouteLoad({
-            path,
+            path: dataPath,
             error: error instanceof Error ? error : new Error(String(error)),
           });
         }
@@ -87,9 +94,9 @@ export const RouterApp = () => {
     return () => {
       canceled = true;
     };
-  }, [navigate, path]);
+  }, [dataPath]);
 
-  if (!routeLoad || routeLoad.path !== path) {
+  if (!routeLoad || routeLoad.path !== dataPath) {
     return <div role="status">{LANG.loadingMessage}</div>;
   }
 
@@ -99,7 +106,7 @@ export const RouterApp = () => {
 
   return (
     <Provider store={routeLoad.store}>
-      <App path={routeLoad.sourcePath} />
+      <App path={sectionPath} />
     </Provider>
   );
 };

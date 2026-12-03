@@ -58,6 +58,10 @@ body {
   width: min(600px, 100%);
 }
 
+.app-content:not([hidden]) {
+  display: contents;
+}
+
 @font-face {
   font-family: 'Roboto Slab';
   font-style: normal;

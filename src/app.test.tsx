@@ -307,6 +307,73 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Restart quiz' })).toBeInTheDocument();
   });
 
+  it('opens help with configured content and restores the current task on close', () => {
+    const store = createAppStore('/help-test', {
+      helpMessage: 'Open help',
+      helpHeading: 'Guide',
+      helpCloseHint: 'Close guide',
+      help: 'Read this.',
+    }, [{
+      id: 0,
+      type: ITEM_TYPES.input,
+      topic: 'Math',
+      task: 'Enter the answer.',
+      solution: '',
+      responses: [],
+      rating: 0,
+    }]);
+    store.dispatch(startDeck());
+    renderApp('/help-test', store);
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Enter the answer.' }), { target: { value: '42' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Open help' }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/help-test/h');
+    expect(screen.getByRole('heading', { name: 'Guide' })).toBeVisible();
+    expect(screen.getByText('Read this.')).toBeVisible();
+    expect(screen.queryByRole('textbox', { name: 'Enter the answer.' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close guide' }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/help-test');
+    expect(screen.getByRole('textbox', { name: 'Enter the answer.' })).toHaveValue('42');
+  });
+
+  it('hides the mosaic until all help segments are closed', () => {
+    const store = createAppStore('/science/m');
+    renderApp('/science/h/m/h', store);
+
+    expect(screen.getByRole('heading', { name: LANG.helpHeading })).toBeVisible();
+    expect(screen.queryByRole('heading', { name: LANG.mosaicHeading })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: LANG.helpCloseHint }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/science/m');
+    expect(screen.getByRole('heading', { name: LANG.mosaicHeading })).toBeVisible();
+  });
+
+  it('switches from a shared mosaic to help and closes back to the deck', () => {
+    const store = createAppStore('/science');
+    renderApp('/science/m:00123456', store);
+
+    expect(screen.getByRole('heading', { name: LANG.sharedMosaicHeading })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: LANG.helpMessage }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/science/h');
+    expect(screen.getByRole('heading', { name: LANG.helpHeading })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: LANG.helpCloseHint }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/science');
+    expect(screen.getByRole('heading', { name: LANG.heading })).toBeVisible();
+  });
+
+  it('switches from help to the mosaic and closes back to the deck', () => {
+    const store = createAppStore('/science');
+    renderApp('/science/h', store);
+
+    fireEvent.click(screen.getByRole('button', { name: LANG.mosaicHint }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/science/m');
+    expect(screen.getByRole('heading', { name: LANG.mosaicHeading })).toBeVisible();
+    expect(screen.queryByRole('heading', { name: LANG.helpHeading })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: LANG.mosaicCloseHint }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/science');
+    expect(screen.getByRole('heading', { name: LANG.heading })).toBeVisible();
+  });
+
   it('uses configured mosaic text', () => {
     const store = createAppStore('/mosaic-text', {
       mosaicHeading: 'Custom mosaic',
