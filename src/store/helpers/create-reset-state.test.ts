@@ -3,7 +3,7 @@ import { createResetState } from './create-reset-state';
 
 describe('createResetState', () => {
   it('replaces loaded data while preserving user choices and history', () => {
-    const saved = createInitialState('/old', { title: 'Old' }, [], 'Custom', true);
+    const saved = createInitialState('/old', { title: 'Old' }, [], 'Custom');
     saved.selectedTopics = ['Chosen'];
     saved.history = [{ time: 1, type: 'task', topic: 'Chosen', task: 'Done', rating: 5 }];
     saved.resolvedCustomData = 'Resolved';
@@ -17,7 +17,6 @@ describe('createResetState', () => {
       items: [expect.objectContaining({ task: 'New' })],
       customData: 'Custom',
       resolvedCustomData: 'Resolved',
-      lightMode: true,
       selectedTopics: ['Chosen'],
       history: saved.history,
       initializing: true,

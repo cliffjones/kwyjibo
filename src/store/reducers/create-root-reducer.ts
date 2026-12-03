@@ -1,5 +1,5 @@
-import { combineReducers } from '@reduxjs/toolkit';
-import { respond, setMosaicTile } from '../actions';
+import { combineReducers, createReducer } from '@reduxjs/toolkit';
+import { respond, setLightMode, setMosaicTile } from '../actions';
 import { ACTIVE_WINDOW_MS } from '../constants';
 import { isValidRating } from '../helpers/is-valid-rating';
 import type { AppState, MosaicState, ProgressState } from '../types';
@@ -12,10 +12,14 @@ export const createRootReducer = (
   initialMosaic: MosaicState,
   initialProgress: ProgressState,
   tokens: string[],
+  initialLightMode: boolean,
 ) => {
   const combinedReducer = combineReducers({
     kwyjibo: createAppReducer(initialState),
     tokens: (state: string[] = tokens) => state,
+    lightMode: createReducer(initialLightMode, (builder) =>
+      builder.addCase(setLightMode, (_, action) => action.payload),
+    ),
     mosaic: createMosaicReducer(initialMosaic),
     pointBalance: createTilesEarnedReducer(initialProgress.pointBalance),
     streakStart: (state: number = initialProgress.streakStart) => state,

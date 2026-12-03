@@ -6,11 +6,13 @@ import { createInitialState } from './helpers/create-initial-state';
 import { createResetState } from './helpers/create-reset-state';
 import { getStorageKey } from './helpers/get-storage-key';
 import { loadMosaic } from './helpers/load-mosaic';
+import { loadLightMode } from './helpers/load-light-mode';
 import { loadPersistedState } from './helpers/load-persisted-state';
 import { loadProgress } from './helpers/load-progress';
 import { loadTokens } from './helpers/load-tokens';
 import { persistState } from './helpers/persist-state';
 import { saveMosaic } from './helpers/save-mosaic';
+import { saveLightMode } from './helpers/save-light-mode';
 import { saveProgress } from './helpers/save-progress';
 import { createRootReducer } from './reducers/create-root-reducer';
 import type { AppState } from './types';
@@ -34,10 +36,16 @@ export const createAppStore = (
   tokens = loadTokens(),
 ) => {
   const savedState = loadPersistedState(sourcePath);
-  const restoredState: AppState | null =
-    savedState && getStorageKey(savedState.sourcePath) === getStorageKey(sourcePath)
-      ? { ...savedState, sourcePath }
-      : null;
+  // @todo Remove route-scoped lightMode migration once legacy saved states are no longer supported.
+  let legacyLightMode: unknown;
+  let restoredState: AppState | null = null;
+  if (savedState && getStorageKey(savedState.sourcePath) === getStorageKey(sourcePath)) {
+    const { lightMode, ...savedAppState } = savedState;
+    legacyLightMode = lightMode;
+    restoredState = { ...savedAppState, sourcePath };
+  }
+  const globalLightMode = loadLightMode();
+  const initialLightMode = globalLightMode ?? (typeof legacyLightMode === 'boolean' ? legacyLightMode : false);
   const loadedData: [ConfigData, ...TaskItem[]] | null =
     configData !== undefined && items !== undefined ? [configData, ...items] : null;
   const initialState = restoredState && restoredState.currentId == null && loadedData
@@ -51,7 +59,7 @@ export const createAppStore = (
       : storedProgress;
 
   const store = configureStore({
-    reducer: createRootReducer(initialState, initialMosaic, initialProgress, tokens),
+    reducer: createRootReducer(initialState, initialMosaic, initialProgress, tokens, initialLightMode),
   });
 
   // Reload inactive sessions only when the caller did not already provide fresh data.
@@ -59,7 +67,17 @@ export const createAppStore = (
     void store.dispatch(reset(sourcePath));
   }
 
-  persistState(store.getState().kwyjibo);
+  // @todo Remove this fallback once route-scoped lightMode migration is no longer needed.
+  let pendingLegacyMigration = globalLightMode === undefined && typeof legacyLightMode === 'boolean';
+  if (saveLightMode(initialLightMode, initialState.configData)) {
+    pendingLegacyMigration = false;
+  }
+  const persistAppState = () => {
+    const state = store.getState();
+    const persistedState = pendingLegacyMigration ? { ...state.kwyjibo, lightMode: state.lightMode } : state.kwyjibo;
+    persistState(persistedState);
+  };
+  persistAppState();
   saveMosaic(store.getState().mosaic, store.getState().kwyjibo.configData);
   saveProgress({
     pointBalance: store.getState().pointBalance,
@@ -67,11 +85,19 @@ export const createAppStore = (
     streakEnd: store.getState().streakEnd,
   }, store.getState().kwyjibo.configData);
   let previousMosaic = store.getState().mosaic;
+  let previousLightMode = store.getState().lightMode;
   let previousTilesEarned = store.getState().pointBalance;
   let previousStreakStart = store.getState().streakStart;
   let previousStreakEnd = store.getState().streakEnd;
   store.subscribe(() => {
-    persistState(store.getState().kwyjibo);
+    const lightMode = store.getState().lightMode;
+    if (lightMode !== previousLightMode || pendingLegacyMigration) {
+      previousLightMode = lightMode;
+      if (saveLightMode(lightMode, store.getState().kwyjibo.configData)) {
+        pendingLegacyMigration = false;
+      }
+    }
+    persistAppState();
     const { pointBalance, streakStart, streakEnd } = store.getState();
     if (
       pointBalance !== previousTilesEarned ||

@@ -15,7 +15,7 @@ describe('createAppReducer', () => {
   };
 
   it('records a response and removes a mastered item without mutating the input', () => {
-    const initial = createInitialState('/science', {}, [item], '', false, false, 1);
+    const initial = createInitialState('/science', {}, [item], '', false, 1);
     const reducer = createAppReducer(initial);
     const result = reducer(initial, respond({ rating: 5, response: 'Answer' }));
 
@@ -29,7 +29,7 @@ describe('createAppReducer', () => {
   });
 
   it('starts a new deck and preserves selected topics and history when reset completes', () => {
-    const initial = createInitialState('/science', {}, [item], '', false, false, 1);
+    const initial = createInitialState('/science', {}, [item], '', false, 1);
     const reducer = createAppReducer(initial);
     const answered = reducer(initial, respond({ rating: 3 }));
     const selected = reducer(answered, selectTopics(['Science']));

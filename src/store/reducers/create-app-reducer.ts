@@ -1,7 +1,7 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { parseFileData } from '../../helpers/parse-file-data';
 import { getNextId } from '../../utils/get-next-id';
-import { reset, respond, selectTopics, setCustomData, setLightMode, startDeck } from '../actions';
+import { reset, respond, selectTopics, setCustomData, startDeck } from '../actions';
 import { createInitialState } from '../helpers/create-initial-state';
 import { createResetState } from '../helpers/create-reset-state';
 import { isValidRating } from '../helpers/is-valid-rating';
@@ -89,10 +89,6 @@ export const createAppReducer = (initialState: AppState) => {
         state.customData = action.payload;
       })
 
-      .addCase(setLightMode, (state, action) => {
-        state.lightMode = action.payload;
-      })
-
       .addCase(startDeck, (state, action) => {
         const selectedItems = state.items.filter(({ topic, task }) => state.selectedTopics.includes(topic || task));
         const customDataForStart = action.payload?.customData ?? state.customData;
@@ -105,7 +101,6 @@ export const createAppReducer = (initialState: AppState) => {
           state.configData,
           selectedItems,
           customDataForStart,
-          state.lightMode,
           false,
           Date.now(),
           0,

@@ -85,6 +85,24 @@ describe('RouterApp', () => {
     expect(mockedLoadItems).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the selected theme when changing decks and opening help', async () => {
+    mockedLoadItems.mockResolvedValue([{}, ...items]);
+    const { rerender } = render(<RouterApp />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Switch to light mode' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+
+    mockedUseLocation.mockReturnValue({ pathname: '/math' } as ReturnType<typeof useLocation>);
+    rerender(<RouterApp />);
+    expect(await screen.findByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+
+    mockedUseLocation.mockReturnValue({ pathname: '/math/h' } as ReturnType<typeof useLocation>);
+    rerender(<RouterApp />);
+    expect(screen.getByRole('heading', { name: 'Help' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+  });
+
   it('loads the underlying route and preserves task state when help is opened and closed', async () => {
     mockedLoadItems.mockResolvedValue([{}, {
       ...items[0],

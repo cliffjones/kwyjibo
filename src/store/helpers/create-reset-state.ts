@@ -12,7 +12,6 @@ export const createResetState = (
     configData,
     items,
     state.customData,
-    state.lightMode,
     true,
     0,
     0,

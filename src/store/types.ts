@@ -6,7 +6,6 @@ export type AppState = {
   items: TaskItem[];
   customData: string;
   resolvedCustomData?: string;
-  lightMode: boolean;
   initializing: boolean;
   startTime: number;
   ratingTotal: number;

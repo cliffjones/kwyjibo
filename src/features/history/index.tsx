@@ -17,7 +17,7 @@ Chart.register(LineController, LinearScale, PointElement, LineElement, Tooltip, 
 export const History = () => {
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
   const history = useSelector((state: RootState) => state.kwyjibo.history);
-  const lightMode = useSelector((state: RootState) => state.kwyjibo.lightMode);
+  const lightMode = useSelector((state: RootState) => state.lightMode);
 
   if (!history.length) {
     return null;

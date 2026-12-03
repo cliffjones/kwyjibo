@@ -34,10 +34,6 @@ export const isAppState = (value: unknown): value is AppState => {
     return false;
   }
 
-  if (typeof state.lightMode !== 'boolean') {
-    return false;
-  }
-
   if (typeof state.initializing !== 'boolean') {
     return false;
   }

@@ -27,6 +27,7 @@ describe('createRootReducer', () => {
       mosaic,
       { pointBalance: 0, streakStart: 0, streakEnd: 0 },
       ['token'],
+      false,
     );
     const initial = reducer(undefined, { type: 'init' });
     const rated = reducer(initial, respond({ rating: 4 }));
@@ -45,6 +46,7 @@ describe('createRootReducer', () => {
       mosaic,
       { pointBalance: 0, streakStart: 0, streakEnd: 0 },
       [],
+      false,
     );
     const initial = reducer(undefined, { type: 'init' });
     const action = setMosaicTile({ tileKey: '0,0', colorOptions: ['#112233'] });

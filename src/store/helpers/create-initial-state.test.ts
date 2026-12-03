@@ -46,7 +46,7 @@ describe('createInitialState', () => {
       { task: 'Custom question?', solution: 'Custom answer.' },
     ] as any;
 
-    const state = createInitialState('/test', {}, [], '', false, false, 123, 3, 2, undefined, parsedCustomData);
+    const state = createInitialState('/test', {}, [], '', false, 123, 3, 2, undefined, parsedCustomData);
 
     expect(state.configData).toEqual({ title: 'Custom deck' });
     expect(state.startTime).toBe(123);

@@ -4,7 +4,8 @@ import { isAppState } from './is-app-state';
 import { AppState } from '../types';
 
 // Loads the persisted app state from local storage, if available and valid.
-export const loadPersistedState = (sourcePath: string): AppState | null => {
+// @todo Remove the legacy lightMode property after existing route states have been migrated.
+export const loadPersistedState = (sourcePath: string): (AppState & { lightMode?: unknown }) | null => {
   if (typeof window === 'undefined') {
     return null;
   }

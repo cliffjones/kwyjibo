@@ -1,6 +1,7 @@
 import { ITEM_TYPES } from '../helpers/constants';
 import * as dataModule from '../helpers/load-items';
 import { getStorageKey } from './helpers/get-storage-key';
+import { createInitialState } from './helpers/create-initial-state';
 import { createAppStore, respond, setCustomData, setLightMode, setMosaicTile, startDeck } from './index';
 
 describe('app store', () => {
@@ -29,22 +30,78 @@ describe('app store', () => {
 
     const scienceStore = createAppStore('/science');
     expect(scienceStore.getState().kwyjibo.customData).toBe('');
-    expect(scienceStore.getState().kwyjibo.lightMode).toBe(false);
+    expect(scienceStore.getState().lightMode).toBe(false);
     scienceStore.dispatch(setCustomData('Science-specific deck'));
     scienceStore.dispatch(setLightMode(true));
 
     const mathStore = createAppStore('/math');
     expect(mathStore.getState().kwyjibo.customData).toBe('');
-    expect(mathStore.getState().kwyjibo.lightMode).toBe(false);
+    expect(mathStore.getState().lightMode).toBe(true);
     mathStore.dispatch(setCustomData('Math-specific deck'));
 
     const restoredScienceStore = createAppStore('/science');
     expect(restoredScienceStore.getState().kwyjibo.customData).toBe('Science-specific deck');
-    expect(restoredScienceStore.getState().kwyjibo.lightMode).toBe(true);
+    expect(restoredScienceStore.getState().lightMode).toBe(true);
 
     const restoredMathStore = createAppStore('/math');
     expect(restoredMathStore.getState().kwyjibo.customData).toBe('Math-specific deck');
-    expect(restoredMathStore.getState().kwyjibo.lightMode).toBe(false);
+    expect(restoredMathStore.getState().lightMode).toBe(true);
+  });
+
+  it('migrates the current route theme once without losing its saved deck', () => {
+    const legacy = { ...createInitialState('/science'), customData: 'Saved deck', lightMode: true };
+    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify(legacy));
+    window.localStorage.setItem('kwyjibo', JSON.stringify({ tokens: ['abc'], pointBalance: 2 }));
+
+    const store = createAppStore('/science');
+    expect(store.getState().lightMode).toBe(true);
+    expect(store.getState().kwyjibo.customData).toBe('Saved deck');
+    expect(store.getState().kwyjibo).not.toHaveProperty('lightMode');
+    expect(JSON.parse(window.localStorage.getItem('kwyjibo') ?? '{}')).toMatchObject({
+      lightMode: true, tokens: ['abc'], pointBalance: 2,
+    });
+    expect(JSON.parse(window.localStorage.getItem(getStorageKey('/science')) ?? '{}')).not.toHaveProperty('lightMode');
+    expect(createAppStore('/other').getState().lightMode).toBe(true);
+  });
+
+  it('prefers the global theme over a conflicting legacy route theme', () => {
+    window.localStorage.setItem('kwyjibo', JSON.stringify({ lightMode: false }));
+    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify({
+      ...createInitialState('/science'), customData: 'Saved deck', lightMode: true,
+    }));
+
+    const store = createAppStore('/science');
+    expect(store.getState().lightMode).toBe(false);
+    expect(store.getState().kwyjibo.customData).toBe('Saved deck');
+  });
+
+  it('retains the legacy theme if writing the global preference fails', () => {
+    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify({
+      ...createInitialState('/science'), customData: 'Saved deck', lightMode: true,
+    }));
+    const originalSetItem = Storage.prototype.setItem;
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key, value) {
+      if (key === 'kwyjibo') {
+        throw new Error('disk full');
+      }
+      return originalSetItem.call(this, key, value);
+    });
+
+    const store = createAppStore('/science', {}, []);
+    expect(store.getState().lightMode).toBe(true);
+    expect(JSON.parse(window.localStorage.getItem(getStorageKey('/science')) ?? '{}')).toMatchObject({
+      customData: 'Saved deck', lightMode: true,
+    });
+    setItem.mockRestore();
+    expect(createAppStore('/science', {}, []).getState().lightMode).toBe(true);
+  });
+
+  it('defaults to dark when the current route has no legacy preference', () => {
+    window.localStorage.setItem(getStorageKey('/other'), JSON.stringify({
+      ...createInitialState('/other'), lightMode: true,
+    }));
+    expect(createAppStore('/new').getState().lightMode).toBe(false);
+    expect(createAppStore('/other').getState().lightMode).toBe(false);
   });
 
   it('preserves history when the route differs only by trailing slashes', () => {
@@ -423,9 +480,9 @@ describe('app store', () => {
       configData: { title: 'Fresh' },
       items: [expect.objectContaining({ task: 'New?' })],
       customData: 'Saved custom data',
-      lightMode: true,
       initializing: true,
     });
+    expect(store.getState().lightMode).toBe(true);
     loadItemsSpy.mockRestore();
   });
 });

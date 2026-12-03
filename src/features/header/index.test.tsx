@@ -7,7 +7,6 @@ import { DAY_IN_MS } from '../../utils/constants';
 import type { TaskItem } from '../../types';
 import { createAppStore, startDeck } from '../../store';
 import { STORAGE_KEY } from '../../store/constants';
-import { getStorageKey } from '../../store/helpers/get-storage-key';
 import { Header } from './index';
 
 const items: TaskItem[] = [
@@ -81,11 +80,11 @@ describe('Header', () => {
     fireEvent.click(screen.getByTitle('Switch to light mode'));
 
     expect(document.documentElement).toHaveAttribute('data-theme', 'light');
-    expect(store.getState().kwyjibo.lightMode).toBe(true);
-    expect(JSON.parse(window.localStorage.getItem(getStorageKey('/test')) ?? '{}').lightMode).toBe(true);
+    expect(store.getState().lightMode).toBe(true);
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}').lightMode).toBe(true);
 
     const restoredStore = createAppStore('/test');
-    expect(restoredStore.getState().kwyjibo.lightMode).toBe(true);
+    expect(restoredStore.getState().lightMode).toBe(true);
 
     unmount();
     render(
@@ -99,7 +98,7 @@ describe('Header', () => {
 
     fireEvent.click(screen.getByTitle('Switch to dark mode'));
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
-    expect(restoredStore.getState().kwyjibo.lightMode).toBe(false);
+    expect(restoredStore.getState().lightMode).toBe(false);
   });
 
   it('uses configured header labels with defaults as fallback', () => {

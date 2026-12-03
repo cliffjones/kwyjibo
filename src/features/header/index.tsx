@@ -34,7 +34,7 @@ export const Header = ({
   const dispatch = useDispatch<AppDispatch>();
 
   const initializing = useSelector((state: RootState) => state.kwyjibo.initializing);
-  const lightMode = useSelector((state: RootState) => state.kwyjibo.lightMode);
+  const lightMode = useSelector((state: RootState) => state.lightMode);
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
   const itemCount = useSelector((state: RootState) => state.kwyjibo.items.length);
   const remainingIds = useSelector((state: RootState) => state.kwyjibo.remainingIds);

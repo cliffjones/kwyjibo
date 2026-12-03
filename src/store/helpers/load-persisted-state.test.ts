@@ -63,6 +63,12 @@ describe('loadPersistedState', () => {
     expect(loadPersistedState('/science')).toEqual(state);
   });
 
+  it('loads newer route state without a legacy theme', () => {
+    const { lightMode: _, ...state } = createState();
+    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify(state));
+    expect(loadPersistedState('/science')).toEqual(state);
+  });
+
   it('ignores invalid payloads', () => {
     window.localStorage.setItem(getStorageKey('/science'), '{bad json');
     expect(loadPersistedState('/science')).toBeNull();

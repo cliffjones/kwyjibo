@@ -43,7 +43,6 @@ describe('persistState', () => {
       },
     ],
     customData: '',
-    lightMode: true,
     initializing: false,
     startTime: 0,
     ratingTotal: 3,
