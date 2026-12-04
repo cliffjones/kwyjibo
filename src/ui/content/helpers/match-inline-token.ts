@@ -1,8 +1,36 @@
-import { CONTENT_DELIMS, CONTENT_IMAGE_LINK_PATTERN, CONTENT_IMAGE_PATTERN, CONTENT_LINK_PATTERN } from '../constants';
+import {
+  CONTENT_DELIMS,
+  CONTENT_ESCAPABLE_DELIMS,
+  CONTENT_FORMAT_DELIMS,
+  CONTENT_IMAGE_LINK_PATTERN,
+  CONTENT_IMAGE_PATTERN,
+  CONTENT_LINK_PATTERN,
+} from '../constants';
 import { isSafeUrl } from './is-safe-url';
 import type { InlineMatch } from '../types';
 
+const unescapeText = (value: string): string => {
+  let result = '';
+  for (let index = 0; index < value.length; index++) {
+    if (
+      value[index] === CONTENT_DELIMS.escape &&
+      CONTENT_ESCAPABLE_DELIMS.includes(value[index + 1])
+    ) {
+      index++;
+    }
+    result += value[index];
+  }
+  return result;
+};
+
 export const matchInlineToken = (value: string, position: number): InlineMatch | null => {
+  if (
+    value[position] === CONTENT_DELIMS.escape &&
+    CONTENT_ESCAPABLE_DELIMS.includes(value[position + 1])
+  ) {
+    return { token: { type: 'text', text: value[position + 1] }, length: 2 };
+  }
+
   const remainingText = value.slice(position);
   const imageLinkMatch = CONTENT_IMAGE_LINK_PATTERN.exec(remainingText);
   if (imageLinkMatch) {
@@ -13,8 +41,8 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
           type: 'link',
           text: '',
           url: url.trim(),
-          ...(title ? { title } : {}),
-          image: { text: imageText, url: imageUrl.trim() },
+          ...(title ? { title: unescapeText(title) } : {}),
+          image: { text: unescapeText(imageText), url: imageUrl.trim() },
         },
         length: imageLinkMatch[0].length,
       };
@@ -26,7 +54,7 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
     const [, label, url] = imageMatch;
     if (isSafeUrl(url)) {
       return {
-        token: { type: 'image', text: label, url: url.trim() },
+        token: { type: 'image', text: unescapeText(label), url: url.trim() },
         length: imageMatch[0].length,
       };
     }
@@ -39,9 +67,9 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
       return {
         token: {
           type: 'link',
-          text: label,
+          text: unescapeText(label),
           url: url.trim(),
-          ...(title ? { title } : {}),
+          ...(title ? { title: unescapeText(title) } : {}),
         },
         length: linkMatch[0].length,
       };
@@ -49,7 +77,7 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
   }
 
   const delimiter = value[position];
-  if (!Object.values(CONTENT_DELIMS).includes(delimiter)) {
+  if (!CONTENT_FORMAT_DELIMS.includes(delimiter)) {
     return null;
   }
 
@@ -58,12 +86,21 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
   while (closingPosition < value.length && delimiters.length) {
     const character = value[closingPosition];
     const current = delimiters[delimiters.length - 1];
+    if (
+      character === CONTENT_DELIMS.escape &&
+      (current.character === CONTENT_DELIMS.code
+        ? [CONTENT_DELIMS.escape, CONTENT_DELIMS.code].includes(value[closingPosition + 1])
+        : CONTENT_ESCAPABLE_DELIMS.includes(value[closingPosition + 1]))
+    ) {
+      closingPosition += 2;
+      continue;
+    }
     if (character === current.character) {
       if (closingPosition === current.position + 1) {
         return null;
       }
       delimiters.pop();
-    } else if (current.character !== CONTENT_DELIMS.code && Object.values(CONTENT_DELIMS).includes(character)) {
+    } else if (current.character !== CONTENT_DELIMS.code && CONTENT_FORMAT_DELIMS.includes(character)) {
       delimiters.push({ character, position: closingPosition });
     } else if (current.character !== CONTENT_DELIMS.code && (character === '!' || character === '[')) {
       const nested = matchInlineToken(value, closingPosition);
@@ -83,7 +120,9 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
   return {
     token: {
       type: delimiter === CONTENT_DELIMS.code ? 'code' : delimiter === CONTENT_DELIMS.em ? 'em' : 'strong',
-      text: value.slice(position + 1, closingPosition - 1),
+      text: delimiter === CONTENT_DELIMS.code
+        ? value.slice(position + 1, closingPosition - 1).replaceAll(`${CONTENT_DELIMS.escape}${delimiter}`, delimiter)
+        : value.slice(position + 1, closingPosition - 1),
     },
     length: closingPosition - position,
   };

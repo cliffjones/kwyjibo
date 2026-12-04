@@ -1,6 +1,6 @@
-import { CONTENT_LIST_ITEM_PATTERN } from '../constants';
-import { matchInlineToken } from './match-inline-token';
+import { CONTENT_INLINE_STARTERS, CONTENT_LIST_ITEM_PATTERN } from '../constants';
 import type { ContentToken } from '../types';
+import { matchInlineToken } from './match-inline-token';
 
 export const tokenizeContent = (value: string): ContentToken[] => {
   const tokens: ContentToken[] = [];
@@ -37,7 +37,7 @@ export const tokenizeContent = (value: string): ContentToken[] => {
     }
 
     // Keep block markers inside inline markup from being interpreted as content structure.
-    const inlineMatch = '`*_!['.includes(character) ? matchInlineToken(value, position) : null;
+    const inlineMatch = CONTENT_INLINE_STARTERS.includes(character) ? matchInlineToken(value, position) : null;
     if (inlineMatch) {
       position += inlineMatch.length;
       continue;

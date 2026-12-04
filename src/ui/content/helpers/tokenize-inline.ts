@@ -1,5 +1,6 @@
-import { matchInlineToken } from './match-inline-token';
+import { CONTENT_INLINE_STARTERS } from '../constants';
 import type { InlineToken } from '../types';
+import { matchInlineToken } from './match-inline-token';
 
 export const tokenizeInline = (value: string): InlineToken[] => {
   const tokens: InlineToken[] = [];
@@ -8,7 +9,7 @@ export const tokenizeInline = (value: string): InlineToken[] => {
 
   while (position < value.length) {
     const character = value[position];
-    if (character !== '!' && character !== '[' && character !== '`' && character !== '*' && character !== '_') {
+    if (!CONTENT_INLINE_STARTERS.includes(character)) {
       position++;
       continue;
     }

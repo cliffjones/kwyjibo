@@ -89,6 +89,93 @@ describe('Content', () => {
     expect(container.querySelector('code em, code strong, code a')).toBeNull();
   });
 
+  it('renders escaped delimiters as literal text without formatting them', () => {
+    const { container } = render(<Content text={'\\*plain\\* \\_highlight\\_ \\`code\\` \\q \\'} />);
+
+    expect(container.textContent).toBe('*plain* _highlight_ `code` \\q \\');
+    expect(container.querySelector('em, strong, code')).toBeNull();
+  });
+
+  it('supports escaped delimiters in nested formatting and backticks inside code', () => {
+    const { container } = render(<Content text={'*first \\* still _nested \\_ ok_ `a\\`b \\* \\_` end*'} />);
+
+    const emphasis = container.querySelector('em');
+    expect(emphasis).toHaveTextContent('first * still nested _ ok a`b \\* \\_ end');
+    expect(emphasis?.querySelector('strong')).toHaveTextContent('nested _ ok');
+    expect(emphasis?.querySelector('code')).toHaveTextContent('a`b \\* \\_');
+  });
+
+  it('handles escaped backslashes before delimiters', () => {
+    const { container } = render(<Content text={'\\\\*bold* \\\\\\*literal\\*'} />);
+
+    expect(container.textContent).toBe('\\bold \\*literal*');
+    expect(container.querySelector('em')).toHaveTextContent('bold');
+    expect(container.querySelectorAll('em')).toHaveLength(1);
+  });
+
+  it('preserves literal backslashes in code and closes after an even number of them', () => {
+    const { container } = render(<Content text={'`path\\\\` after'} />);
+
+    expect(container.querySelector('code')?.textContent).toBe('path\\\\');
+    expect(container.textContent).toBe('path\\\\ after');
+  });
+
+  it('displays escaped delimiters in link labels, titles, and image descriptions', () => {
+    render(<Content text={'[\\*label\\*](/cards "An \\_example\\_") ![\\`image\\`](image.png)'} />);
+
+    expect(screen.getByRole('link', { name: 'An _example_' })).toHaveTextContent('*label*');
+    expect(screen.getByRole('img', { name: '`image`' })).toBeVisible();
+  });
+
+  it('keeps escaped markers from swallowing lists and headings', () => {
+    render(<Content text={'\\*Before  - Item  # Heading*'} />);
+
+    expect(screen.getByText('*Before')).toBeInTheDocument();
+    expect(screen.getByRole('listitem')).toHaveTextContent('Item');
+    expect(screen.getByRole('heading', { level: 3, name: 'Heading*' })).toBeVisible();
+  });
+
+  it('renders escaped delimiters in headings and list items', () => {
+    render(<Content text={'# \\*Heading\\*  - \\_Item\\_'} />);
+
+    expect(screen.getByRole('heading', { level: 3, name: '*Heading*' })).toBeVisible();
+    expect(screen.getByRole('listitem')).toHaveTextContent('_Item_');
+  });
+
+  it('renders escaped heading and list markers as text at line boundaries', () => {
+    const { container } = render(<Content text={'\\# Not a heading  \\- Not a list  # Heading  - Item'} />);
+
+    expect(container.textContent).toContain('# Not a heading');
+    expect(container.textContent).toContain('- Not a list');
+    expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Heading']);
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Item']);
+  });
+
+  it('renders an escaped opening brace without applying line configuration', () => {
+    const { container } = render(<Content text={'\\{left} content'} />);
+
+    expect(container.firstElementChild).not.toHaveClass('content--left');
+    expect(container.textContent).toBe('{left} content');
+  });
+
+  it('renders escaped link and image markers literally while retaining real links and images', () => {
+    const { container } = render(
+      <Content text={'\\[label](/literal) \\!\\[image](img.png) [link](/actual) ![image](img.png)'} />,
+    );
+
+    expect(container.textContent).toContain('[label](/literal) ![image](img.png)');
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'link' })).toHaveAttribute('href', '/actual');
+    expect(screen.getAllByRole('img')).toHaveLength(1);
+  });
+
+  it('supports escaped markers inside formatting while preserving them literally inside code', () => {
+    const { container } = render(<Content text={'*\\# \\[ \\- \\{ \\!* `\\# \\[ \\- \\{ \\!`'} />);
+
+    expect(container.querySelector('em')).toHaveTextContent('# [ - { !');
+    expect(container.querySelector('code')).toHaveTextContent('\\# \\[ \\- \\{ \\!');
+  });
+
   it('keeps crossing or unmatched delimiters as text', () => {
     const { container } = render(<Content text="_cross *nested_ end*" />);
 

@@ -64,6 +64,29 @@ describe('matchInlineToken', () => {
     });
   });
 
+  it('unescapes formatting delimiters in link labels, titles, and image descriptions', () => {
+    expect(matchInlineToken('[\\*label\\*](/cards "An \\_example\\_")', 0)?.token).toEqual({
+      type: 'link',
+      text: '*label*',
+      url: '/cards',
+      title: 'An _example_',
+    });
+    expect(matchInlineToken('![\\`image\\`](image.png)', 0)?.token).toEqual({
+      type: 'image',
+      text: '`image`',
+      url: 'image.png',
+    });
+  });
+
+  it('unescapes additional markers in link labels and image descriptions', () => {
+    expect(matchInlineToken('[\\# \\[ \\- \\{ \\!](/cards)', 0)?.token).toEqual({
+      type: 'link', text: '# [ - { !', url: '/cards',
+    });
+    expect(matchInlineToken('![\\# \\[ \\- \\{ \\!](image.png)', 0)?.token).toEqual({
+      type: 'image', text: '# [ - { !', url: 'image.png',
+    });
+  });
+
   it('returns null for malformed or unsafe markdown spans', () => {
     expect(matchInlineToken('[unsafe](javascript:alert(1))', 0)).toBeNull();
     expect(matchInlineToken('*no close', 0)).toBeNull();

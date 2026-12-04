@@ -25,4 +25,15 @@ describe('tokenizeInline', () => {
       { type: 'text', text: '*' },
     ]);
   });
+
+  it('treats escaped delimiters and escaped backslashes as text', () => {
+    expect(tokenizeInline('\\*word\\* \\\\*emphasis*')).toEqual([
+      { type: 'text', text: '*' },
+      { type: 'text', text: 'word' },
+      { type: 'text', text: '*' },
+      { type: 'text', text: ' ' },
+      { type: 'text', text: '\\' },
+      { type: 'em', text: 'emphasis' },
+    ]);
+  });
 });

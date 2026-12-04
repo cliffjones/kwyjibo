@@ -18,6 +18,14 @@ describe('tokenizeContent', () => {
     ]);
   });
 
+  it('does not let escaped delimiters hide subsequent block markers', () => {
+    expect(tokenizeContent('\\*Before  - Item  # Heading*')).toEqual([
+      { type: 'text', text: '\\*Before' },
+      { type: 'list-item', text: 'Item' },
+      { type: 'heading', text: 'Heading*' },
+    ]);
+  });
+
   it('keeps gaps around headings and lists while consuming line breaks', () => {
     expect(tokenizeContent('  # Title   - First  - Second   # End  Done')).toEqual([
       { type: 'heading', text: 'Title' },
