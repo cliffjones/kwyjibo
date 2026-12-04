@@ -7,6 +7,7 @@ describe('createResetState', () => {
     saved.selectedTopics = ['Chosen'];
     saved.history = [{ time: 1, type: 'task', topic: 'Chosen', task: 'Done', rating: 5 }];
     saved.resolvedCustomData = 'Resolved';
+    saved.scrollPositions = { '/old': 27.5 };
     const item = { id: 4, type: 'task', topic: 'Chosen', task: 'New', solution: '', responses: [], rating: 0 };
 
     const reset = createResetState(saved, '/new', [{ title: 'New' }, item]);
@@ -19,6 +20,7 @@ describe('createResetState', () => {
       resolvedCustomData: 'Resolved',
       selectedTopics: ['Chosen'],
       history: saved.history,
+      scrollPositions: { '/old': 27.5 },
       initializing: true,
     });
   });

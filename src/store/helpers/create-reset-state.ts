@@ -21,5 +21,6 @@ export const createResetState = (
     state.history,
   );
   nextState.selectedTopics = state.selectedTopics;
+  nextState.scrollPositions = state.scrollPositions;
   return nextState;
 };

@@ -14,6 +14,8 @@ export type AppState = {
   remainingIds: number[];
   currentId: number | null;
   history: HistoryItem[];
+  /** @todo Make this required once states saved before scroll tracking no longer need support. */
+  scrollPositions?: Record<string, number>;
 };
 
 export type ProgressState = {

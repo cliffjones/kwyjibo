@@ -6,6 +6,7 @@ import { loadTokens } from './helpers/load-tokens';
 export const selectTopics = createAction<string[]>('kwyjibo/selectTopics');
 export const setCustomData = createAction<string>('kwyjibo/setCustomData');
 export const setLightMode = createAction<boolean>('kwyjibo/setLightMode');
+export const setScrollPosition = createAction<{ path: string; percentage: number }>('kwyjibo/setScrollPosition');
 export const setMosaicColor = createAction<string>('kwyjibo/setMosaicColor');
 export const setMosaicTile = createAction<{ tileKey: string; colorOptions: string[] }>('kwyjibo/setMosaicTile');
 export const startDeck = createAction<

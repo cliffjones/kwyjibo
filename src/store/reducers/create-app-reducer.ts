@@ -1,7 +1,7 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { parseFileData } from '../../helpers/parse-file-data';
 import { getNextId } from '../../utils/get-next-id';
-import { reset, respond, selectTopics, setCustomData, startDeck } from '../actions';
+import { reset, respond, selectTopics, setCustomData, setScrollPosition, startDeck } from '../actions';
 import { createInitialState } from '../helpers/create-initial-state';
 import { createResetState } from '../helpers/create-reset-state';
 import { isValidRating } from '../helpers/is-valid-rating';
@@ -89,6 +89,15 @@ export const createAppReducer = (initialState: AppState) => {
         state.customData = action.payload;
       })
 
+      .addCase(setScrollPosition, (state, action) => {
+        const { path, percentage } = action.payload;
+        if (!Number.isFinite(percentage) || percentage < 0 || percentage > 100) {
+          return;
+        }
+        state.scrollPositions ??= {};
+        state.scrollPositions[path] = percentage;
+      })
+
       .addCase(startDeck, (state, action) => {
         const selectedItems = state.items.filter(({ topic, task }) => state.selectedTopics.includes(topic || task));
         const customDataForStart = action.payload?.customData ?? state.customData;
@@ -110,6 +119,7 @@ export const createAppReducer = (initialState: AppState) => {
           state.history,
         );
 
+        nextState.scrollPositions = state.scrollPositions;
         return nextState;
       })
 

@@ -23,6 +23,7 @@ export {
   selectTopics,
   setCustomData,
   setLightMode,
+  setScrollPosition,
   setMosaicColor,
   setMosaicTile,
   startDeck,

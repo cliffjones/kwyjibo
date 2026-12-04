@@ -30,6 +30,7 @@ describe('isAppState', () => {
 
   it('accepts a valid persisted app state', () => {
     expect(isAppState(createState())).toBe(true);
+    expect(isAppState({ ...createState(), scrollPositions: { '/science': 12.5 } })).toBe(true);
   });
 
   it('rejects malformed or inconsistent app state', () => {
@@ -40,5 +41,7 @@ describe('isAppState', () => {
     expect(isAppState({ ...state, currentId: null, remainingIds: [] })).toBe(true);
     expect(isAppState({ ...state, currentId: 2 })).toBe(false);
     expect(isAppState({ ...state, history: [{ ...state.history[0], response: 7 }] })).toBe(false);
+    expect(isAppState({ ...state, scrollPositions: { '/science': 101 } })).toBe(false);
+    expect(isAppState({ ...state, scrollPositions: { '/science': '50' } })).toBe(false);
   });
 });

@@ -48,6 +48,19 @@ describe('app store', () => {
     expect(restoredMathStore.getState().lightMode).toBe(true);
   });
 
+  it('preserves older saved states without scroll positions', () => {
+    const { scrollPositions: _, ...legacy } = createInitialState('/science');
+    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify({
+      ...legacy,
+      customData: 'Saved deck',
+      history: [{ time: 1, type: 'reminder', topic: '', task: 'Done', rating: 5 }],
+    }));
+
+    const state = createAppStore('/science', {}, []).getState().kwyjibo;
+    expect(state.customData).toBe('Saved deck');
+    expect(state.history).toHaveLength(1);
+  });
+
   it('migrates the current route theme once without losing its saved deck', () => {
     const legacy = { ...createInitialState('/science'), customData: 'Saved deck', lightMode: true };
     window.localStorage.setItem(getStorageKey('/science'), JSON.stringify(legacy));

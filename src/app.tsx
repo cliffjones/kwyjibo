@@ -14,6 +14,7 @@ import { Task } from './features/task';
 import { getResults } from './helpers/get-results';
 import { K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
+import { useScrollPosition } from './hooks/use-scroll-position';
 import { reset, respond, setCustomData, type AppDispatch, type RootState } from './store';
 import './style/index.scss';
 import { Button } from './ui/button';
@@ -27,6 +28,7 @@ const History = lazy(() => import('./features/history').then(({ History }) => ({
 export const App = ({ path }: { path: string }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
+  useScrollPosition(path);
 
   const initializing = useSelector((state: RootState) => state.kwyjibo.initializing);
   const customData = useSelector((state: RootState) => state.kwyjibo.customData);
