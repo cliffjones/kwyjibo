@@ -21,10 +21,15 @@ export const renderContent = (tokens: ContentToken[]): ReactNode[] => {
     }
 
     if (token.type === 'heading') {
+      const level = token.level ?? 3;
+      const Heading = level === 4 ? 'h4' : 'h3';
       content.push(
-        <h3 key={`heading-${index}`} className="content-heading">
+        <Heading
+          key={`heading-${index}`}
+          className={`content-heading${level === 4 ? ' content-heading--secondary' : ''}`}
+        >
           {renderInline(token.text)}
-        </h3>,
+        </Heading>,
       );
       index++;
       continue;

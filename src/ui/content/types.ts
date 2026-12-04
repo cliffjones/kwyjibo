@@ -25,6 +25,7 @@ type ListItemToken = {
 type HeadingToken = {
   type: 'heading';
   text: string;
+  level?: 3 | 4;
 };
 
 type ImageToken = {

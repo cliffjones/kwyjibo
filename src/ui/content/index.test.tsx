@@ -30,6 +30,20 @@ describe('Content', () => {
     expect(container.querySelector('br')).toBeNull();
   });
 
+  it('renders secondary headings as h4 elements with the secondary class', () => {
+    const { container } = render(
+      <Content text="# Primary  Intro  ## *Secondary `code`*   - Item   ## Another  End" />,
+    );
+
+    expect(screen.getByRole('heading', { level: 3, name: 'Primary' })).toHaveClass('content-heading');
+    const secondary = screen.getAllByRole('heading', { level: 4 });
+    expect(secondary.map((heading) => heading.textContent)).toEqual(['Secondary code', 'Another']);
+    expect(secondary[0]).toHaveClass('content-heading', 'content-heading--secondary');
+    expect(secondary[0].querySelector('em')).toHaveTextContent('Secondary code');
+    expect(secondary[0].querySelector('code')).toHaveTextContent('code');
+    expect(container.querySelectorAll('h3')).toHaveLength(1);
+  });
+
   it('keeps heading-like text inside code and ordinary text', () => {
     const { container } = render(<Content text="Text # Not heading  `example  # code`  #No heading" />);
 

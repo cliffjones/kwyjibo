@@ -46,9 +46,14 @@
 
   &-heading {
     color: color.$pencil;
-    font-size: 120%;
+    font-size: 125%;
     font-weight: normal;
     margin: space.$mid 0 0;
+
+    &--secondary {
+      font-size: 100%;
+      margin: 0;
+    }
   }
 
   &-gap {

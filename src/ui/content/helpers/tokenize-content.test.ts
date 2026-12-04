@@ -3,12 +3,35 @@ import { tokenizeContent } from './tokenize-content';
 describe('tokenizeContent', () => {
   it('recognizes headings at the start and after space-separated lines', () => {
     expect(tokenizeContent('# First  Text   # *Second*  More    # Third')).toEqual([
-      { type: 'heading', text: 'First' },
+      { type: 'heading', level: 3, text: 'First' },
       { type: 'text', text: 'Text' },
       { type: 'text', text: '   ' },
-      { type: 'heading', text: '*Second*' },
+      { type: 'heading', level: 3, text: '*Second*' },
       { type: 'text', text: 'More' },
-      { type: 'heading', text: 'Third' },
+      { type: 'heading', level: 3, text: 'Third' },
+    ]);
+  });
+
+  it('recognizes secondary headings separately from primary headings', () => {
+    expect(tokenizeContent('## First  Text   # Second   ## *Third*')).toEqual([
+      { type: 'heading', level: 4, text: 'First' },
+      { type: 'text', text: 'Text' },
+      { type: 'text', text: '   ' },
+      { type: 'heading', level: 3, text: 'Second' },
+      { type: 'text', text: '   ' },
+      { type: 'heading', level: 4, text: '*Third*' },
+    ]);
+  });
+
+  it('does not treat extra hash marks or headings without separators as headings', () => {
+    expect(tokenizeContent('### Not a heading  Text## Not a heading  ##No heading')).toEqual([
+      { type: 'text', text: '### Not a heading  Text## Not a heading  ##No heading' },
+    ]);
+  });
+
+  it('keeps escaped primary and secondary headings as text', () => {
+    expect(tokenizeContent('\\# Primary  \\## Secondary')).toEqual([
+      { type: 'text', text: '\\# Primary  \\## Secondary' },
     ]);
   });
 
@@ -22,18 +45,18 @@ describe('tokenizeContent', () => {
     expect(tokenizeContent('\\*Before  - Item  # Heading*')).toEqual([
       { type: 'text', text: '\\*Before' },
       { type: 'list-item', text: 'Item' },
-      { type: 'heading', text: 'Heading*' },
+      { type: 'heading', level: 3, text: 'Heading*' },
     ]);
   });
 
   it('keeps gaps around headings and lists while consuming line breaks', () => {
     expect(tokenizeContent('  # Title   - First  - Second   # End  Done')).toEqual([
-      { type: 'heading', text: 'Title' },
+      { type: 'heading', level: 3, text: 'Title' },
       { type: 'text', text: '   ' },
       { type: 'list-item', text: 'First' },
       { type: 'list-item', text: 'Second' },
       { type: 'text', text: '   ' },
-      { type: 'heading', text: 'End' },
+      { type: 'heading', level: 3, text: 'End' },
       { type: 'text', text: 'Done' },
     ]);
   });

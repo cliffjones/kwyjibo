@@ -11,7 +11,8 @@ export const tokenizeContent = (value: string): ContentToken[] => {
     const character = value[position];
     if (character === '#') {
       const spaces = / *$/.exec(value.slice(0, position))?.[0].length ?? 0;
-      if ((position === 0 || spaces >= 2) && value[position + 1] === ' ') {
+      const secondary = value[position + 1] === '#' && value[position + 2] === ' ';
+      if ((position === 0 || spaces >= 2) && (value[position + 1] === ' ' || secondary)) {
         const textEnd = Math.max(textStart, position - spaces);
         if (textEnd > textStart) {
           tokens.push({ type: 'text', text: value.slice(textStart, textEnd) });
@@ -20,10 +21,14 @@ export const tokenizeContent = (value: string): ContentToken[] => {
           tokens.push({ type: 'text', text: '   ' });
         }
 
-        const headingStart = position + 2;
+        const headingStart = position + (secondary ? 3 : 2);
         const separator = / {2,}/.exec(value.slice(headingStart));
         const headingEnd = separator ? headingStart + separator.index : value.length;
-        tokens.push({ type: 'heading', text: value.slice(headingStart, headingEnd) });
+        tokens.push({
+          type: 'heading',
+          level: secondary ? 4 : 3,
+          text: value.slice(headingStart, headingEnd),
+        });
         position = headingEnd;
         if (separator) {
           if (separator[0].length === 3) {
