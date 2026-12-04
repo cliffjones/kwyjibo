@@ -1,23 +1,16 @@
 import { parseFileData } from './parse-file-data';
-import { LANG } from '../constants';
-import { tokenizeInline } from '../ui/content/helpers/tokenize-inline';
 import { createTaskItem } from './create-task-item';
 
 describe('parseFileData', () => {
-  it('parses the card examples shown in the help guide', () => {
-    const examples = tokenizeInline(LANG.help).filter((token) => token.type === 'code').map(({ text }) => text);
-    const itemFromExample = (start: string) => {
-      const example = examples.find((text) => text.startsWith(start));
-      if (!example) {
-        throw new Error(`Missing help example: ${start}`);
-      }
-      const [, item] = parseFileData(`# Example\n\n${example.replaceAll('  ', '\n')}`);
+  it('parses and infers the supported card types', () => {
+    const itemFromExample = (example: string) => {
+      const [, item] = parseFileData(`# Example\n\n${example}`);
       return createTaskItem(item, 0);
     };
 
     expect(itemFromExample('Drink water.')).toMatchObject({ type: 'reminder', task: 'Drink water.' });
-    expect(itemFromExample('What is H2O?')).toMatchObject({ type: 'question', solution: 'Water.' });
-    expect(itemFromExample('What is 2 + 2?')).toMatchObject({
+    expect(itemFromExample('What is H2O?\nWater.')).toMatchObject({ type: 'question', solution: 'Water.' });
+    expect(itemFromExample('What is 2 + 2?\n4\n3\n5')).toMatchObject({
       type: 'quiz',
       responses: [
         { text: '4', value: 5 },
@@ -25,7 +18,7 @@ describe('parseFileData', () => {
         { text: '5', value: 1 },
       ],
     });
-    expect(itemFromExample('Walk today.')).toMatchObject({ type: 'input', solution: 'Minutes walked?' });
+    expect(itemFromExample('Walk today.\nMinutes walked? {}')).toMatchObject({ type: 'input', solution: 'Minutes walked?' });
   });
 
   it('parses array-based config and task data', () => {

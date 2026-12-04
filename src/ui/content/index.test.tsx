@@ -1,14 +1,13 @@
 import { render, screen } from '@testing-library/react';
-import { LANG } from '../../constants';
 import { Content } from './index';
 
 describe('Content', () => {
-  it('renders the help guide without duplicate React keys', () => {
+  it('renders multiple formatted sections without duplicate React keys', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
-      render(<Content text={LANG.help} />);
+      render(<Content text="Intro `one`   # Section  Text `two`   # Another  Text `three`" />);
 
-      expect(screen.getByRole('heading', { level: 3, name: 'Create a deck' })).toBeVisible();
+      expect(screen.getByRole('heading', { level: 3, name: 'Section' })).toBeVisible();
       expect(consoleError).not.toHaveBeenCalled();
     } finally {
       consoleError.mockRestore();
@@ -60,6 +59,48 @@ describe('Content', () => {
     expect(screen.getByText('emphatic').tagName).toBe('EM');
     expect(screen.getByText('strong').tagName).toBe('STRONG');
     expect(screen.getByRole('link', { name: 'link' })).toHaveAttribute('href', '/cards');
+  });
+
+  it('nests emphasis, highlighting, and literal code in either order', () => {
+    const { container } = render(
+      <Content text="_Strong *emphasis `a_b*c`* end_ and *emphasis _highlight_ end*" />,
+    );
+
+    const strong = container.querySelector('strong');
+    const nestedEm = strong?.querySelector('em');
+    expect(nestedEm).toHaveTextContent('emphasis a_b*c');
+    expect(nestedEm?.querySelector('code')).toHaveTextContent('a_b*c');
+    expect(nestedEm?.querySelector('code')?.children).toHaveLength(0);
+    expect(container.querySelector('em > strong')).toHaveTextContent('highlight');
+  });
+
+  it('handles repeated nested marker types and links within formatted text', () => {
+    const { container } = render(<Content text="_Outer *middle _inner_* [guide](/my_deck)_" />);
+
+    expect(container.querySelector('strong > em > strong')).toHaveTextContent('inner');
+    expect(container.querySelector('strong')).toContainElement(screen.getByRole('link', { name: 'guide' }));
+    expect(screen.getByRole('link', { name: 'guide' })).toHaveAttribute('href', '/my_deck');
+  });
+
+  it('keeps formatting markers literal within code spans', () => {
+    const { container } = render(<Content text="`*not emphasis* _not highlighted_ [not a link](/cards)`" />);
+
+    expect(container.querySelector('code')).toHaveTextContent('*not emphasis* _not highlighted_ [not a link](/cards)');
+    expect(container.querySelector('code em, code strong, code a')).toBeNull();
+  });
+
+  it('keeps crossing or unmatched delimiters as text', () => {
+    const { container } = render(<Content text="_cross *nested_ end*" />);
+
+    expect(container.textContent).toBe('_cross *nested_ end*');
+    expect(container.querySelector('em, strong')).toBeNull();
+  });
+
+  it('renders nested formatting in headings and list items', () => {
+    const { container } = render(<Content text="# _Heading `code`_  - *Item _highlight_*" />);
+
+    expect(screen.getByRole('heading', { level: 3 }).querySelector('strong > code')).toHaveTextContent('code');
+    expect(container.querySelector('li em > strong')).toHaveTextContent('highlight');
   });
 
   it('renders links in every list item', () => {

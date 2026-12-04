@@ -53,27 +53,38 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
     return null;
   }
 
-  const closingPosition = value.indexOf(delimiter, position + 1);
-  const firstOtherPosition = delimiter === CONTENT_DELIMS.code
-    ? Number.POSITIVE_INFINITY
-    : Math.min(
-      ...Object.values(CONTENT_DELIMS)
-        .filter((otherDelimiter) => otherDelimiter !== delimiter)
-        .map((otherDelimiter) => value.indexOf(otherDelimiter, position + 1))
-        .filter((otherPosition) => otherPosition !== -1),
-      Number.POSITIVE_INFINITY,
-    );
+  const delimiters = [{ character: delimiter, position }];
+  let closingPosition = position + 1;
+  while (closingPosition < value.length && delimiters.length) {
+    const character = value[closingPosition];
+    const current = delimiters[delimiters.length - 1];
+    if (character === current.character) {
+      if (closingPosition === current.position + 1) {
+        return null;
+      }
+      delimiters.pop();
+    } else if (current.character !== CONTENT_DELIMS.code && Object.values(CONTENT_DELIMS).includes(character)) {
+      delimiters.push({ character, position: closingPosition });
+    } else if (current.character !== CONTENT_DELIMS.code && (character === '!' || character === '[')) {
+      const nested = matchInlineToken(value, closingPosition);
+      if (nested) {
+        closingPosition += nested.length;
+        continue;
+      }
+    }
+    closingPosition++;
+  }
 
-  // Unmatched or crossing delimiters remain plain text instead of swallowing another span.
-  if (closingPosition <= position + 1 || firstOtherPosition < closingPosition) {
+  // Unmatched or crossing delimiters remain plain text.
+  if (delimiters.length) {
     return null;
   }
 
   return {
     token: {
       type: delimiter === CONTENT_DELIMS.code ? 'code' : delimiter === CONTENT_DELIMS.em ? 'em' : 'strong',
-      text: value.slice(position + 1, closingPosition),
+      text: value.slice(position + 1, closingPosition - 1),
     },
-    length: closingPosition - position + 1,
+    length: closingPosition - position,
   };
 };

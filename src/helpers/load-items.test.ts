@@ -218,7 +218,9 @@ describe('loadItems', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(loadItems('/private', ['A'.repeat(43)])).resolves.toEqual([{ title: 'Private' }]);
-    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/private.php', '/data/index.k']);
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/private.php', '/data/index.k', '/data/private.k', '/data/private/index.k', '/data/private/home.k',
+    ]);
   });
 
   it('loads private namespace files for their matching segment', async () => {
@@ -241,7 +243,98 @@ describe('loadItems', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(loadItems('/es:help', ['A'.repeat(43)])).resolves.toEqual([{ heading: 'Private', intro: 'Help' }]);
-    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/private.php', '/data/index.k']);
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/private.php', '/data/index.k', '/data/es/index.k', '/data/es/help.k',
+    ]);
+  });
+
+  it('merges public and private files in order without losing either set of cards', async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) => {
+      switch (String(input)) {
+        case '/private.php':
+          return createResponse(JSON.stringify({
+            segments: ['test'],
+            files: [{
+              segment: 'test',
+              name: 'test.k',
+              content: '{ title: "Purchased", intro: "Private" }\n\nPrivate card',
+            }],
+          }), 200, 'application/json');
+        case '/data/test.k':
+          return createResponse('{ title: "Preview", heading: "Public heading", intro: "Sale link" }\n\nPreview card');
+        case '/data/test/index.k':
+          return createResponse('{ homeMessage: "Namespace public" }');
+        default:
+          return createResponse('', 404);
+      }
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const [config, ...items] = await loadItems('/test', ['A'.repeat(43)]);
+
+    expect(config).toEqual({
+      title: 'Purchased', heading: 'Public heading', intro: 'Private', homeMessage: 'Namespace public',
+    });
+    expect(items.map(({ task }) => task)).toEqual(['Preview card', 'Private card']);
+    expect(fetchMock).toHaveBeenCalledWith('/data/test.k', { cache: 'no-store' });
+    expect(fetchMock).toHaveBeenCalledWith('/data/test/index.k', { cache: 'no-store' });
+  });
+
+  it('still loads private content when its public counterpart fails', async () => {
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockImplementation(async (input) => {
+      if (String(input) === '/private.php') {
+        return createResponse(JSON.stringify({
+          segments: ['test'],
+          files: [{ segment: 'test', name: 'test.k', content: '{ title: "Private" }' }],
+        }), 200, 'application/json');
+      }
+      return createResponse('', String(input) === '/data/test.k' ? 500 : 404);
+    }));
+
+    await expect(loadItems('/test', ['A'.repeat(43)])).resolves.toEqual([{ title: 'Private' }]);
+    expect(showAlert).toHaveBeenCalledWith('Unable to load "test.k": 500.');
+  });
+
+  it('keeps namespace file order when combining public and private versions', async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) => {
+      switch (String(input)) {
+        case '/private.php':
+          return createResponse(JSON.stringify({
+            segments: ['es:deck'],
+            files: [
+              { segment: 'es:deck', name: 'es/index.k', content: '{ title: "Private index", intro: "Private index" }' },
+              { segment: 'es:deck', name: 'es/deck.k', content: '{ intro: "Private deck" }' },
+            ],
+          }), 200, 'application/json');
+        case '/data/es/index.k':
+          return createResponse('{ title: "Public index" }');
+        case '/data/es/deck.k':
+          return createResponse('{ title: "Public deck", intro: "Public deck" }');
+        default:
+          return createResponse('', 404);
+      }
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(loadItems('/es:deck', ['A'.repeat(43)])).resolves.toEqual([
+      { title: 'Public deck', intro: 'Private deck' },
+    ]);
+  });
+
+  it('loads the authorized private global index after the public index', async () => {
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockImplementation(async (input) => {
+      if (String(input) === '/private.php') {
+        return createResponse(JSON.stringify({
+          segments: ['index'],
+          files: [{ segment: 'index', name: 'index.k', content: '{ title: "Private" }' }],
+        }), 200, 'application/json');
+      }
+      return createResponse('{ title: "Public", intro: "Shared" }');
+    }));
+
+    await expect(loadItems('/index', ['A'.repeat(43)])).resolves.toEqual([
+      { title: 'Private', intro: 'Shared' },
+    ]);
   });
 
   it('loads normal files when no token matches the route segment', async () => {
@@ -299,6 +392,9 @@ describe('loadItems', () => {
       '/data/public.k',
       '/data/public/index.k',
       '/data/public/home.k',
+      '/data/private.k',
+      '/data/private/index.k',
+      '/data/private/home.k',
     ]);
   });
 

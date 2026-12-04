@@ -7,6 +7,7 @@ import { ITEM_TYPES } from './helpers/constants';
 import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
 import { loadItems } from './helpers/load-items';
 import { createAppStore, respond, setCustomData, setLightMode, startDeck } from './store';
+import { Content } from './ui/content';
 
 vi.mock('./helpers/load-items', () => ({
   loadItems: vi.fn(),
@@ -339,13 +340,15 @@ describe('App', () => {
 
   it('renders the default help guide when localized config has no help text', () => {
     const store = createAppStore('/es', { language: 'es', helpHeading: 'Ayuda' });
-    const { container } = renderApp('/es/h', store);
+    renderApp('/es/h', store);
 
-    expect(screen.getByRole('heading', { name: 'Ayuda' })).toBeVisible();
-    expect(screen.getByRole('heading', { level: 3, name: 'Create a deck' })).toBeVisible();
-    expect(screen.getByText('Private decks')).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Ko-fi' })).toHaveAttribute('href', 'https://ko-fi.com/cliff');
-    expect(container.querySelector('.content--start .content-gap')).toBeInTheDocument();
+    const heading = screen.getByRole('heading', { name: 'Ayuda' });
+    expect(heading).toBeVisible();
+    const helpContent = heading.closest('.card')?.querySelector('.content');
+    const { container } = render(<Content text={LANG.help} />);
+
+    expect(helpContent).toBeVisible();
+    expect(helpContent?.textContent).toBe(container.firstElementChild?.textContent);
   });
 
   it('hides the mosaic until all help segments are closed', () => {

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Image } from '../../image';
 import { Link } from '../../link';
 import { renderText } from './render-text';
+import { tokenizeInline } from './tokenize-inline';
 import type { InlineToken } from '../types';
 
 // Renders one parsed inline token as its corresponding element.
@@ -19,7 +20,9 @@ export const renderInlineToken = (token: InlineToken, key: number): ReactNode =>
     );
   }
 
-  const children = renderText(token.text);
+  const children = token.type === 'em' || token.type === 'strong'
+    ? tokenizeInline(token.text).map((child, index) => renderInlineToken(child, index))
+    : renderText(token.text);
   return token.type === 'code' ? (
     <code key={key}>{children}</code>
   ) : token.type === 'em' ? (

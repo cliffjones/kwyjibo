@@ -57,9 +57,17 @@ describe('matchInlineToken', () => {
     });
   });
 
+  it('matches nested formatting without treating code markers as delimiters', () => {
+    expect(matchInlineToken('_a *b `c_d*e`* f_', 0)).toEqual({
+      token: { type: 'strong', text: 'a *b `c_d*e`* f' },
+      length: 17,
+    });
+  });
+
   it('returns null for malformed or unsafe markdown spans', () => {
     expect(matchInlineToken('[unsafe](javascript:alert(1))', 0)).toBeNull();
     expect(matchInlineToken('*no close', 0)).toBeNull();
     expect(matchInlineToken('**cross**', 0)).toBeNull();
+    expect(matchInlineToken('_cross *nested_ end*', 0)).toBeNull();
   });
 });

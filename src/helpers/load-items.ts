@@ -1,5 +1,5 @@
 import { DEFAULT_PATH, FILE_EXTENSION, LANG, PLACEHOLDER_PATTERN } from '../constants';
-import type { ConfigData, TaskItem } from '../types';
+import type { ConfigData, TaskData, TaskItem } from '../types';
 import { showAlert } from '../ui/message/helpers/show-alert';
 import { DATA_PATH, K_DELIMS } from './constants';
 import { createTaskItem } from './create-task-item';
@@ -50,46 +50,38 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
     tokens,
   );
 
-  // Load each file, ignoring any that fail to load, and expand any remote references within them.
-  const itemGroups = await Promise.all(
+  // Process each public file before its authorized private counterpart.
+  const fileGroups = await Promise.all(
     candidateFiles.map(async (file) => {
-      const privateContent = file === globalIndex ? undefined : privateFiles.files.get(file);
-      const privateSegmentMatched = segmentFiles.some(
-        ({ segment, files }) => file !== globalIndex && privateFiles.segments.has(segment) && files.includes(file),
-      );
-      let data: string;
-
-      if (privateContent != null) {
-        data = privateContent;
-      } else if (privateSegmentMatched) {
-        return [];
-      } else {
-        // A missing file can return 204. Don't cache that response after a file is added.
-        const response = await fetch(`${DATA_PATH}${file.split('/').map(encodeURIComponent).join('/')}`, {
-          cache: 'no-store',
-        });
-        if (response.status === 204 || response.status === 403 || response.status === 404) {
-          return [];
-        }
-
-        if (!response.ok) {
+      const groups: [ConfigData, ...TaskData[]][] = [];
+      // A missing file can return 204. Don't cache that response after a file is added.
+      const response = await fetch(`${DATA_PATH}${file.split('/').map(encodeURIComponent).join('/')}`, {
+        cache: 'no-store',
+      });
+      if (response.status !== 204 && response.status !== 403 && response.status !== 404) {
+        if (response.ok) {
+          // Some static hosts return the app shell with status 200 when a data file is missing.
+          const data = await response.text();
+          if (
+            !response.headers.get('content-type')?.includes('text/html') &&
+            !/^\s*(?:<!doctype\s+html|<html\b)/i.test(data)
+          ) {
+            groups.push(await expandRemoteItems(parseFileData(data)));
+          }
+        } else {
           showAlert(LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${file}": ${response.status}`));
-          return;
-        }
-
-        // Some static hosts return the app shell with status 200 when a data file is missing.
-        data = await response.text();
-        if (
-          response.headers.get('content-type')?.includes('text/html') ||
-          /^\s*(?:<!doctype\s+html|<html\b)/i.test(data)
-        ) {
-          return [];
         }
       }
 
-      return expandRemoteItems(parseFileData(data));
+      const privateContent = privateFiles.files.get(file);
+      if (privateContent != null) {
+        groups.push(await expandRemoteItems(parseFileData(privateContent)));
+      }
+
+      return groups;
     }),
   );
+  const itemGroups = fileGroups.flat();
 
   // Pull the config data off the front of each data set, and flatten it into a single object.
   let configData: ConfigData = {};
