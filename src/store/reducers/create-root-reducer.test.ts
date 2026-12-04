@@ -6,7 +6,7 @@ import { createRootReducer } from './create-root-reducer';
 describe('createRootReducer', () => {
   const item = {
     id: 0,
-    type: ITEM_TYPES.question,
+    type: ITEM_TYPES.flash,
     topic: 'Science',
     task: 'Question?',
     solution: 'Answer',

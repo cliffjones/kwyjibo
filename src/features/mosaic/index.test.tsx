@@ -54,7 +54,7 @@ describe('Mosaic', () => {
     const store = createAppStore('/mosaic-color', {}, [
       {
         id: 0,
-        type: 'question',
+        type: 'flash',
         topic: 'Science',
         task: 'Question?',
         solution: 'Answer.',
@@ -191,9 +191,7 @@ describe('Mosaic', () => {
       </Provider>,
     );
 
-    const eraseOption = container.querySelector<HTMLButtonElement>(
-      '.mosaic-options button[title="Remove a tile"]',
-    )!;
+    const eraseOption = container.querySelector<HTMLButtonElement>('.mosaic-options button[title="Remove a tile"]')!;
     fireEvent.click(eraseOption);
     fireEvent.click(container.querySelector<HTMLButtonElement>('[data-mosaic-tile="0,0"]')!);
 

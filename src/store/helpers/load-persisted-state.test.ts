@@ -28,7 +28,7 @@ const createState = () => ({
   items: [
     {
       id: 1,
-      type: ITEM_TYPES.question,
+      type: ITEM_TYPES.flash,
       topic: 'Science',
       task: 'What is a cell?',
       solution: 'A basic unit of life.',

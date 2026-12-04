@@ -1,15 +1,23 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { ITEM_TYPES } from '../../helpers/constants';
-import type { TaskItem } from '../../types';
 import { createAppStore, setCustomData } from '../../store';
+import type { TaskItem } from '../../types';
 import { Setup } from './index';
 
 const items: TaskItem[] = [
-  { id: 0, type: ITEM_TYPES.quiz, topic: 'Zulu', task: 'Question Z?', solution: 'Answer Z.', responses: [], rating: 0 },
+  {
+    id: 0,
+    type: ITEM_TYPES.choice,
+    topic: 'Zulu',
+    task: 'Question Z?',
+    solution: 'Answer Z.',
+    responses: [],
+    rating: 0,
+  },
   {
     id: 1,
-    type: ITEM_TYPES.quiz,
+    type: ITEM_TYPES.choice,
     topic: 'Alpha',
     task: 'Question A?',
     solution: 'Answer A.',
@@ -18,7 +26,7 @@ const items: TaskItem[] = [
   },
   {
     id: 2,
-    type: ITEM_TYPES.quiz,
+    type: ITEM_TYPES.choice,
     topic: 'Alpha',
     task: 'Another question A?',
     solution: 'Another answer A.',

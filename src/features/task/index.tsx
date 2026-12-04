@@ -47,7 +47,11 @@ export const Task = ({
         leftToolbar={
           item.topic || validRating ? (
             <>
-              {item.topic ? <div className="task-topic" dir="auto">{item.topic}</div> : null}
+              {item.topic ? (
+                <div className="task-topic" dir="auto">
+                  {item.topic}
+                </div>
+              ) : null}
               {validRating ? (
                 <Box
                   variant={`icon ${faceNumberToName(validRating)}-face`}
@@ -66,7 +70,7 @@ export const Task = ({
             <Content text={item.task} />
           </div>
         ) : null}
-        {item.type === ITEM_TYPES.quiz && sortedResponses.length ? (
+        {item.type === ITEM_TYPES.choice && sortedResponses.length ? (
           <ButtonSet variant="responses">
             {sortedResponses.map((response, index) => (
               <Button key={`${index}: ${response.text}`} onClick={() => rate(response.value, response.text)}>

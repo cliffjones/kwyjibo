@@ -6,7 +6,7 @@ import { createAppReducer } from './create-app-reducer';
 describe('createAppReducer', () => {
   const item = {
     id: 0,
-    type: ITEM_TYPES.question,
+    type: ITEM_TYPES.flash,
     topic: 'Science',
     task: 'Question?',
     solution: 'Answer',
@@ -19,9 +19,7 @@ describe('createAppReducer', () => {
     const reducer = createAppReducer(initial);
     const result = reducer(initial, respond({ rating: 5, response: 'Answer' }));
 
-    expect(result.history).toEqual([
-      expect.objectContaining({ task: 'Question?', rating: 5, response: 'Answer' }),
-    ]);
+    expect(result.history).toEqual([expect.objectContaining({ task: 'Question?', rating: 5, response: 'Answer' })]);
     expect(result.currentId).toBeNull();
     expect(result.remainingIds).toEqual([]);
     expect(initial.currentId).toBe(0);

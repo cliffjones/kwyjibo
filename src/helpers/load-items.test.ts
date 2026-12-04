@@ -73,7 +73,10 @@ describe('loadItems', () => {
 
     await expect(loadItems('/es')).resolves.toEqual([{ heading: 'Spanish', intro: 'Home' }]);
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
-      '/data/index.k', '/data/es.k', '/data/es/index.k', '/data/es/home.k',
+      '/data/index.k',
+      '/data/es.k',
+      '/data/es/index.k',
+      '/data/es/home.k',
     ]);
   });
 
@@ -96,7 +99,10 @@ describe('loadItems', () => {
 
     await loadItems('/es/es:%2e%2e');
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
-      '/data/index.k', '/data/es.k', '/data/es/index.k', '/data/es/home.k',
+      '/data/index.k',
+      '/data/es.k',
+      '/data/es/index.k',
+      '/data/es/home.k',
     ]);
   });
 
@@ -111,10 +117,14 @@ describe('loadItems', () => {
   it('does not let a matched private segment suppress the public global index', async () => {
     const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) => {
       if (String(input) === '/private.php') {
-        return createResponse(JSON.stringify({
-          segments: ['es:help'],
-          files: [{ segment: 'es:help', name: 'es/help.k', content: '{ intro: "Private" }' }],
-        }), 200, 'application/json');
+        return createResponse(
+          JSON.stringify({
+            segments: ['es:help'],
+            files: [{ segment: 'es:help', name: 'es/help.k', content: '{ intro: "Private" }' }],
+          }),
+          200,
+          'application/json',
+        );
       }
       if (String(input) === '/data/index.k') {
         return createResponse('{ heading: "Global" }');
@@ -219,7 +229,11 @@ describe('loadItems', () => {
 
     await expect(loadItems('/private', ['A'.repeat(43)])).resolves.toEqual([{ title: 'Private' }]);
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
-      '/private.php', '/data/index.k', '/data/private.k', '/data/private/index.k', '/data/private/home.k',
+      '/private.php',
+      '/data/index.k',
+      '/data/private.k',
+      '/data/private/index.k',
+      '/data/private/home.k',
     ]);
   });
 
@@ -230,13 +244,17 @@ describe('loadItems', () => {
           segments: [{ segment: 'es:help', files: ['es/index.k', 'es/help.k'] }],
           tokens: ['A'.repeat(43)],
         });
-        return createResponse(JSON.stringify({
-          segments: ['es:help'],
-          files: [
-            { segment: 'es:help', name: 'es/index.k', content: '{ heading: "Private" }' },
-            { segment: 'es:help', name: 'es/help.k', content: '{ intro: "Help" }' },
-          ],
-        }), 200, 'application/json');
+        return createResponse(
+          JSON.stringify({
+            segments: ['es:help'],
+            files: [
+              { segment: 'es:help', name: 'es/index.k', content: '{ heading: "Private" }' },
+              { segment: 'es:help', name: 'es/help.k', content: '{ intro: "Help" }' },
+            ],
+          }),
+          200,
+          'application/json',
+        );
       }
       return createResponse('', 404);
     });
@@ -244,7 +262,10 @@ describe('loadItems', () => {
 
     await expect(loadItems('/es:help', ['A'.repeat(43)])).resolves.toEqual([{ heading: 'Private', intro: 'Help' }]);
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
-      '/private.php', '/data/index.k', '/data/es/index.k', '/data/es/help.k',
+      '/private.php',
+      '/data/index.k',
+      '/data/es/index.k',
+      '/data/es/help.k',
     ]);
   });
 
@@ -252,14 +273,20 @@ describe('loadItems', () => {
     const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) => {
       switch (String(input)) {
         case '/private.php':
-          return createResponse(JSON.stringify({
-            segments: ['test'],
-            files: [{
-              segment: 'test',
-              name: 'test.k',
-              content: '{ title: "Purchased", intro: "Private" }\n\nPrivate card',
-            }],
-          }), 200, 'application/json');
+          return createResponse(
+            JSON.stringify({
+              segments: ['test'],
+              files: [
+                {
+                  segment: 'test',
+                  name: 'test.k',
+                  content: '{ title: "Purchased", intro: "Private" }\n\nPrivate card',
+                },
+              ],
+            }),
+            200,
+            'application/json',
+          );
         case '/data/test.k':
           return createResponse('{ title: "Preview", heading: "Public heading", intro: "Sale link" }\n\nPreview card');
         case '/data/test/index.k':
@@ -273,7 +300,10 @@ describe('loadItems', () => {
     const [config, ...items] = await loadItems('/test', ['A'.repeat(43)]);
 
     expect(config).toEqual({
-      title: 'Purchased', heading: 'Public heading', intro: 'Private', homeMessage: 'Namespace public',
+      title: 'Purchased',
+      heading: 'Public heading',
+      intro: 'Private',
+      homeMessage: 'Namespace public',
     });
     expect(items.map(({ task }) => task)).toEqual(['Preview card', 'Private card']);
     expect(fetchMock).toHaveBeenCalledWith('/data/test.k', { cache: 'no-store' });
@@ -281,15 +311,22 @@ describe('loadItems', () => {
   });
 
   it('still loads private content when its public counterpart fails', async () => {
-    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockImplementation(async (input) => {
-      if (String(input) === '/private.php') {
-        return createResponse(JSON.stringify({
-          segments: ['test'],
-          files: [{ segment: 'test', name: 'test.k', content: '{ title: "Private" }' }],
-        }), 200, 'application/json');
-      }
-      return createResponse('', String(input) === '/data/test.k' ? 500 : 404);
-    }));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<typeof fetch>().mockImplementation(async (input) => {
+        if (String(input) === '/private.php') {
+          return createResponse(
+            JSON.stringify({
+              segments: ['test'],
+              files: [{ segment: 'test', name: 'test.k', content: '{ title: "Private" }' }],
+            }),
+            200,
+            'application/json',
+          );
+        }
+        return createResponse('', String(input) === '/data/test.k' ? 500 : 404);
+      }),
+    );
 
     await expect(loadItems('/test', ['A'.repeat(43)])).resolves.toEqual([{ title: 'Private' }]);
     expect(showAlert).toHaveBeenCalledWith('Unable to load "test.k": 500.');
@@ -299,13 +336,21 @@ describe('loadItems', () => {
     const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) => {
       switch (String(input)) {
         case '/private.php':
-          return createResponse(JSON.stringify({
-            segments: ['es:deck'],
-            files: [
-              { segment: 'es:deck', name: 'es/index.k', content: '{ title: "Private index", intro: "Private index" }' },
-              { segment: 'es:deck', name: 'es/deck.k', content: '{ intro: "Private deck" }' },
-            ],
-          }), 200, 'application/json');
+          return createResponse(
+            JSON.stringify({
+              segments: ['es:deck'],
+              files: [
+                {
+                  segment: 'es:deck',
+                  name: 'es/index.k',
+                  content: '{ title: "Private index", intro: "Private index" }',
+                },
+                { segment: 'es:deck', name: 'es/deck.k', content: '{ intro: "Private deck" }' },
+              ],
+            }),
+            200,
+            'application/json',
+          );
         case '/data/es/index.k':
           return createResponse('{ title: "Public index" }');
         case '/data/es/deck.k':
@@ -322,19 +367,24 @@ describe('loadItems', () => {
   });
 
   it('loads the authorized private global index after the public index', async () => {
-    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockImplementation(async (input) => {
-      if (String(input) === '/private.php') {
-        return createResponse(JSON.stringify({
-          segments: ['index'],
-          files: [{ segment: 'index', name: 'index.k', content: '{ title: "Private" }' }],
-        }), 200, 'application/json');
-      }
-      return createResponse('{ title: "Public", intro: "Shared" }');
-    }));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<typeof fetch>().mockImplementation(async (input) => {
+        if (String(input) === '/private.php') {
+          return createResponse(
+            JSON.stringify({
+              segments: ['index'],
+              files: [{ segment: 'index', name: 'index.k', content: '{ title: "Private" }' }],
+            }),
+            200,
+            'application/json',
+          );
+        }
+        return createResponse('{ title: "Public", intro: "Shared" }');
+      }),
+    );
 
-    await expect(loadItems('/index', ['A'.repeat(43)])).resolves.toEqual([
-      { title: 'Private', intro: 'Shared' },
-    ]);
+    await expect(loadItems('/index', ['A'.repeat(43)])).resolves.toEqual([{ title: 'Private', intro: 'Shared' }]);
   });
 
   it('loads normal files when no token matches the route segment', async () => {
@@ -418,9 +468,9 @@ describe('loadItems', () => {
   });
 
   it('ignores route segments without a matching deck file', async () => {
-    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) =>
-      createResponse('', String(input) === '/data/missing.k' ? 403 : 404),
-    );
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementation(async (input) => createResponse('', String(input) === '/data/missing.k' ? 403 : 404));
     vi.stubGlobal('fetch', fetchMock);
 
     expect(await loadItems('/missing/not-found')).toEqual([{}]);
@@ -470,7 +520,7 @@ describe('loadItems', () => {
         topic: 'Remote',
         task: 'What is the answer?',
         solution: '42',
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         id: 0,
         rating: 0,
         responses: [],
@@ -483,11 +533,13 @@ describe('loadItems', () => {
   });
 
   it('ignores SPA fallback HTML returned for a missing deck file', async () => {
-    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) =>
-      String(input) === '/data/missing.k'
-        ? createResponse('<!doctype html><html><body>App</body></html>', 200, 'text/html')
-        : createResponse('', 404),
-    );
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementation(async (input) =>
+        String(input) === '/data/missing.k'
+          ? createResponse('<!doctype html><html><body>App</body></html>', 200, 'text/html')
+          : createResponse('', 404),
+      );
     vi.stubGlobal('fetch', fetchMock);
 
     expect(await loadItems('/missing')).toEqual([{}]);
@@ -495,26 +547,33 @@ describe('loadItems', () => {
   });
 
   it('ignores HTML deck file responses even when their content type is incorrect', async () => {
-    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) =>
-      String(input) === '/data/missing.k'
-        ? createResponse('<html><body>App</body></html>', 200, 'text/plain')
-        : createResponse('', 404),
-    );
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementation(async (input) =>
+        String(input) === '/data/missing.k'
+          ? createResponse('<html><body>App</body></html>', 200, 'text/plain')
+          : createResponse('', 404),
+      );
     vi.stubGlobal('fetch', fetchMock);
 
     expect(await loadItems('/missing')).toEqual([{}]);
   });
 
   it('does not fetch traversal segments or decoded path separators', async () => {
-    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (input) =>
-      String(input) === '/data/dev.k' ? createResponse('Dev\n\nQuestion?\nAnswer.') : createResponse('', 404),
-    );
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementation(async (input) =>
+        String(input) === '/data/dev.k' ? createResponse('Dev\n\nQuestion?\nAnswer.') : createResponse('', 404),
+      );
     vi.stubGlobal('fetch', fetchMock);
 
     await loadItems('/%2e%2e/%2Fsecret/dev');
 
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
-      '/data/index.k', '/data/dev.k', '/data/dev/index.k', '/data/dev/home.k',
+      '/data/index.k',
+      '/data/dev.k',
+      '/data/dev/index.k',
+      '/data/dev/home.k',
     ]);
   });
 

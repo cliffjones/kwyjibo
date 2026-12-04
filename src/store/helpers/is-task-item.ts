@@ -1,6 +1,6 @@
 import { ITEM_TYPES } from '../../helpers/constants';
-import { isPlainObject } from '../../utils/is-plain-object';
 import type { TaskItem } from '../../types';
+import { isPlainObject } from '../../utils/is-plain-object';
 
 export const isTaskItem = (value: unknown): value is TaskItem => {
   if (!isPlainObject(value)) {
@@ -23,7 +23,7 @@ export const isTaskItem = (value: unknown): value is TaskItem => {
     return false;
   }
 
-  if (value.type === ITEM_TYPES.question && (!value.solution || typeof value.solution !== 'string')) {
+  if (value.type === ITEM_TYPES.flash && (!value.solution || typeof value.solution !== 'string')) {
     return false;
   }
 

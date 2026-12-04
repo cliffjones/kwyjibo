@@ -7,7 +7,7 @@ const createItem = (time: number, rating: number): HistoryItem => ({
   rating,
   topic: 'Science',
   task: `Question at ${time}`,
-  type: ITEM_TYPES.question,
+  type: ITEM_TYPES.flash,
 });
 
 describe('bucketItems', () => {

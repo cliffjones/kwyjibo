@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { ITEM_TYPES } from '../../helpers/constants';
-import type { TaskItem } from '../../types';
 import { createAppStore, respond, setLightMode } from '../../store';
+import type { TaskItem } from '../../types';
 import { formatTime } from './helpers/format-time';
 import { History } from './index';
 import type { GraphData, GraphOptions } from './types';
@@ -64,7 +64,7 @@ describe('History', () => {
   const items: TaskItem[] = [
     {
       id: 0,
-      type: ITEM_TYPES.question,
+      type: ITEM_TYPES.flash,
       topic: 'Science',
       task: 'Question?',
       solution: 'Answer.',

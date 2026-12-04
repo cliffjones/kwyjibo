@@ -1,10 +1,10 @@
+import type { ConfigData, ResponseData, TaskData } from '../types';
 import { K_DELIMS } from './constants';
 import { isConfigData } from './is-config-data';
 import { isTaskData } from './is-task-data';
 import { normalizeDataText } from './normalize-data-text';
 import { parseJson } from './parse-json';
 import { trimDataText } from './trim-data-text';
-import type { ConfigData, ResponseData, TaskData } from '../types';
 
 // Parses a K-format data string into a configuration object and an array of task objects.
 export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
@@ -59,7 +59,7 @@ export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
   let topic = '';
   blocks.forEach((block) => {
     if (block.length === 1) {
-      // Topic or reminder.
+      // Topic or simple item.
       if (block[0].startsWith(K_DELIMS.topic)) {
         topic = block[0].slice(1).trim();
       } else {

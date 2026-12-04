@@ -7,7 +7,7 @@ const createHistoryItem = (topic: string, time: number, rating: number): History
   topic,
   time,
   rating,
-  type: ITEM_TYPES.question,
+  type: ITEM_TYPES.flash,
   task: `Question at ${time}`,
 });
 

@@ -1,5 +1,5 @@
-import { parseFileData } from './parse-file-data';
 import { createTaskItem } from './create-task-item';
+import { parseFileData } from './parse-file-data';
 
 describe('parseFileData', () => {
   it('parses and infers the supported card types', () => {
@@ -8,17 +8,20 @@ describe('parseFileData', () => {
       return createTaskItem(item, 0);
     };
 
-    expect(itemFromExample('Drink water.')).toMatchObject({ type: 'reminder', task: 'Drink water.' });
-    expect(itemFromExample('What is H2O?\nWater.')).toMatchObject({ type: 'question', solution: 'Water.' });
+    expect(itemFromExample('Drink water.')).toMatchObject({ type: 'simple', task: 'Drink water.' });
+    expect(itemFromExample('What is H2O?\nWater.')).toMatchObject({ type: 'flash', solution: 'Water.' });
     expect(itemFromExample('What is 2 + 2?\n4\n3\n5')).toMatchObject({
-      type: 'quiz',
+      type: 'choice',
       responses: [
         { text: '4', value: 5 },
         { text: '3', value: 1 },
         { text: '5', value: 1 },
       ],
     });
-    expect(itemFromExample('Walk today.\nMinutes walked? {}')).toMatchObject({ type: 'input', solution: 'Minutes walked?' });
+    expect(itemFromExample('Walk today.\nMinutes walked? {}')).toMatchObject({
+      type: 'input',
+      solution: 'Minutes walked?',
+    });
   });
 
   it('parses array-based config and task data', () => {

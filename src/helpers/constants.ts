@@ -11,9 +11,9 @@ export const K_DELIMS = {
 };
 
 export const ITEM_TYPES = {
-  reminder: 'reminder',
-  question: 'question',
-  quiz: 'quiz',
+  simple: 'simple',
+  flash: 'flash',
+  choice: 'choice',
   input: 'input',
 };
 

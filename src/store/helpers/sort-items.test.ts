@@ -4,7 +4,7 @@ import { sortItems } from './sort-items';
 describe('sortItems', () => {
   const createItem = (id: number, rating: number, task: string) => ({
     id,
-    type: ITEM_TYPES.question,
+    type: ITEM_TYPES.flash,
     topic: 'Science',
     task,
     solution: 'Answer',

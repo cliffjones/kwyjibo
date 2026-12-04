@@ -29,7 +29,7 @@ let mockedNavigate: ReturnType<typeof vi.fn<(to: To | number, options?: Navigate
 const items: TaskItem[] = [
   {
     id: 0,
-    type: ITEM_TYPES.quiz,
+    type: ITEM_TYPES.choice,
     topic: 'Science',
     task: 'What is a cell?',
     solution: 'A basic unit of life.',
@@ -104,12 +104,15 @@ describe('RouterApp', () => {
   });
 
   it('loads the underlying route and preserves task state when help is opened and closed', async () => {
-    mockedLoadItems.mockResolvedValue([{}, {
-      ...items[0],
-      type: ITEM_TYPES.input,
-      task: 'Enter the answer.',
-      solution: '',
-    }]);
+    mockedLoadItems.mockResolvedValue([
+      {},
+      {
+        ...items[0],
+        type: ITEM_TYPES.input,
+        task: 'Enter the answer.',
+        solution: '',
+      },
+    ]);
     const { rerender } = render(<RouterApp />);
     fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Enter the answer.' }), { target: { value: '42' } });

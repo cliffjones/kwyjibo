@@ -1,7 +1,7 @@
 import { isHistoryItem } from './is-history-item';
 
 describe('isHistoryItem', () => {
-  const item = { time: 100, type: 'quiz', topic: 'Science', task: 'Question', rating: 3 };
+  const item = { time: 100, type: 'choice', topic: 'Science', task: 'Question', rating: 3 };
 
   it('accepts entries with an optional string response', () => {
     expect(isHistoryItem(item)).toBe(true);

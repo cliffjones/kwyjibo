@@ -7,7 +7,7 @@ import { Task } from './index';
 
 const item: TaskItem = {
   id: 0,
-  type: ITEM_TYPES.question,
+  type: ITEM_TYPES.flash,
   topic: 'العلوم',
   task: 'Question?',
   solution: 'Answer.',
@@ -19,7 +19,11 @@ describe('Task', () => {
   it('renders the topic and rating, then reveals and rates the answer', () => {
     const handleRating = vi.fn();
     const store = createAppStore('/task', { lastRatingMessage: 'Previous rating:' });
-    const { container } = render(<Provider store={store}><Task item={item} handleRating={handleRating} /></Provider>);
+    const { container } = render(
+      <Provider store={store}>
+        <Task item={item} handleRating={handleRating} />
+      </Provider>,
+    );
 
     const topic = screen.getByText('العلوم');
     expect(topic).toHaveAttribute('dir', 'auto');

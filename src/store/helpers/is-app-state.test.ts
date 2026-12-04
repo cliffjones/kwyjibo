@@ -1,6 +1,6 @@
 import { ITEM_TYPES } from '../../helpers/constants';
-import { isAppState } from './is-app-state';
 import type { AppState } from '../types';
+import { isAppState } from './is-app-state';
 
 describe('isAppState', () => {
   const createState = (): AppState => ({
@@ -9,7 +9,7 @@ describe('isAppState', () => {
     items: [
       {
         id: 1,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'What is a cell?',
         solution: 'A basic unit of life.',

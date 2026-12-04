@@ -7,7 +7,7 @@ const createItem = (overrides: Partial<HistoryItem> = {}): HistoryItem => ({
   rating: 4,
   topic: 'Science',
   task: 'Question?',
-  type: ITEM_TYPES.question,
+  type: ITEM_TYPES.flash,
   ...overrides,
 });
 
@@ -29,7 +29,7 @@ describe('itemToPoint', () => {
   });
 
   it('does not use a response for other item types', () => {
-    expect(itemToPoint(createItem({ type: ITEM_TYPES.quiz, response: '5' }))).toEqual({
+    expect(itemToPoint(createItem({ type: ITEM_TYPES.choice, response: '5' }))).toEqual({
       x: 123,
       y: 75,
       tooltipLabels: ['75%'],

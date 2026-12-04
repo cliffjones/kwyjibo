@@ -1,7 +1,7 @@
 import { ITEM_TYPES } from '../../helpers/constants';
+import { showAlert } from '../../ui/message/helpers/show-alert';
 import { getStorageKey } from './get-storage-key';
 import { persistState } from './persist-state';
-import { showAlert } from '../../ui/message/helpers/show-alert';
 
 vi.mock('../../ui/message/helpers/show-alert', () => ({
   showAlert: vi.fn(),
@@ -34,7 +34,7 @@ describe('persistState', () => {
     items: [
       {
         id: 1,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'What is a cell?',
         solution: 'A basic unit of life.',

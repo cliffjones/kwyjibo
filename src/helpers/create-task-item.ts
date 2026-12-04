@@ -1,7 +1,7 @@
-import { ITEM_TYPES } from './constants';
-import { isPlainObject } from '../utils/is-plain-object';
-import { parseJson } from './parse-json';
 import type { TaskData, TaskItem } from '../types';
+import { isPlainObject } from '../utils/is-plain-object';
+import { ITEM_TYPES } from './constants';
+import { parseJson } from './parse-json';
 
 export const createTaskItem = (item: TaskData, id: number): TaskItem => {
   const topic = item.topic ?? '';
@@ -26,10 +26,10 @@ export const createTaskItem = (item: TaskData, id: number): TaskItem => {
     type = inputConfig
       ? ITEM_TYPES.input
       : responses.length
-        ? ITEM_TYPES.quiz
+        ? ITEM_TYPES.choice
         : solution
-          ? ITEM_TYPES.question
-          : ITEM_TYPES.reminder;
+          ? ITEM_TYPES.flash
+          : ITEM_TYPES.simple;
   }
 
   /** @todo: Make use of `inputConfig` to allow different types of input. */

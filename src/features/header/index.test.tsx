@@ -3,14 +3,14 @@ import { Provider } from 'react-redux';
 import { MemoryRouter, useLocation } from 'react-router';
 import { LANG } from '../../constants';
 import { ITEM_TYPES } from '../../helpers/constants';
-import { DAY_IN_MS } from '../../utils/constants';
-import type { TaskItem } from '../../types';
 import { createAppStore, startDeck } from '../../store';
 import { STORAGE_KEY } from '../../store/constants';
+import type { TaskItem } from '../../types';
+import { DAY_IN_MS } from '../../utils/constants';
 import { Header } from './index';
 
 const items: TaskItem[] = [
-  { id: 0, type: ITEM_TYPES.quiz, topic: 'Zulu', task: 'Question?', solution: 'Answer.', responses: [], rating: 0 },
+  { id: 0, type: ITEM_TYPES.choice, topic: 'Zulu', task: 'Question?', solution: 'Answer.', responses: [], rating: 0 },
 ];
 
 const CurrentPath = () => {

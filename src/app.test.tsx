@@ -3,8 +3,8 @@ import { Provider } from 'react-redux';
 import { MemoryRouter, useLocation } from 'react-router';
 import { App } from './app';
 import { LANG } from './constants';
-import { ITEM_TYPES } from './helpers/constants';
 import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
+import { ITEM_TYPES } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
 import { createAppStore, respond, setCustomData, setLightMode, startDeck } from './store';
 import { Content } from './ui/content';
@@ -131,7 +131,7 @@ describe('App', () => {
     const store = createAppStore('/reset-error', {}, [
       {
         id: 0,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'Question?',
         solution: 'Answer.',
@@ -212,7 +212,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Incorrect' }));
 
     expect(store.getState().kwyjibo.history[0]).toMatchObject({
-      type: ITEM_TYPES.quiz,
+      type: ITEM_TYPES.choice,
       topic: 'Science',
       task: 'Which answer?',
       response: 'Incorrect',
@@ -224,7 +224,7 @@ describe('App', () => {
     const items = [
       {
         id: 0,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'Question?',
         solution: 'Answer.',
@@ -309,20 +309,26 @@ describe('App', () => {
   });
 
   it('opens help with configured content and restores the current task on close', () => {
-    const store = createAppStore('/help-test', {
-      helpMessage: 'Open help',
-      helpHeading: 'Guide',
-      helpCloseHint: 'Close guide',
-      help: 'Read this.',
-    }, [{
-      id: 0,
-      type: ITEM_TYPES.input,
-      topic: 'Math',
-      task: 'Enter the answer.',
-      solution: '',
-      responses: [],
-      rating: 0,
-    }]);
+    const store = createAppStore(
+      '/help-test',
+      {
+        helpMessage: 'Open help',
+        helpHeading: 'Guide',
+        helpCloseHint: 'Close guide',
+        help: 'Read this.',
+      },
+      [
+        {
+          id: 0,
+          type: ITEM_TYPES.input,
+          topic: 'Math',
+          task: 'Enter the answer.',
+          solution: '',
+          responses: [],
+          rating: 0,
+        },
+      ],
+    );
     store.dispatch(startDeck());
     renderApp('/help-test', store);
 

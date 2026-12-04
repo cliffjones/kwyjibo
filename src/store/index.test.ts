@@ -1,7 +1,7 @@
 import { ITEM_TYPES } from '../helpers/constants';
 import * as dataModule from '../helpers/load-items';
-import { getStorageKey } from './helpers/get-storage-key';
 import { createInitialState } from './helpers/create-initial-state';
+import { getStorageKey } from './helpers/get-storage-key';
 import { createAppStore, respond, setCustomData, setLightMode, setMosaicTile, startDeck } from './index';
 
 describe('app store', () => {
@@ -50,11 +50,14 @@ describe('app store', () => {
 
   it('preserves older saved states without scroll positions', () => {
     const { scrollPositions: _, ...legacy } = createInitialState('/science');
-    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify({
-      ...legacy,
-      customData: 'Saved deck',
-      history: [{ time: 1, type: 'reminder', topic: '', task: 'Done', rating: 5 }],
-    }));
+    window.localStorage.setItem(
+      getStorageKey('/science'),
+      JSON.stringify({
+        ...legacy,
+        customData: 'Saved deck',
+        history: [{ time: 1, type: 'simple', topic: '', task: 'Done', rating: 5 }],
+      }),
+    );
 
     const state = createAppStore('/science', {}, []).getState().kwyjibo;
     expect(state.customData).toBe('Saved deck');
@@ -71,7 +74,9 @@ describe('app store', () => {
     expect(store.getState().kwyjibo.customData).toBe('Saved deck');
     expect(store.getState().kwyjibo).not.toHaveProperty('lightMode');
     expect(JSON.parse(window.localStorage.getItem('kwyjibo') ?? '{}')).toMatchObject({
-      lightMode: true, tokens: ['abc'], pointBalance: 2,
+      lightMode: true,
+      tokens: ['abc'],
+      pointBalance: 2,
     });
     expect(JSON.parse(window.localStorage.getItem(getStorageKey('/science')) ?? '{}')).not.toHaveProperty('lightMode');
     expect(createAppStore('/other').getState().lightMode).toBe(true);
@@ -79,9 +84,14 @@ describe('app store', () => {
 
   it('prefers the global theme over a conflicting legacy route theme', () => {
     window.localStorage.setItem('kwyjibo', JSON.stringify({ lightMode: false }));
-    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify({
-      ...createInitialState('/science'), customData: 'Saved deck', lightMode: true,
-    }));
+    window.localStorage.setItem(
+      getStorageKey('/science'),
+      JSON.stringify({
+        ...createInitialState('/science'),
+        customData: 'Saved deck',
+        lightMode: true,
+      }),
+    );
 
     const store = createAppStore('/science');
     expect(store.getState().lightMode).toBe(false);
@@ -89,9 +99,14 @@ describe('app store', () => {
   });
 
   it('retains the legacy theme if writing the global preference fails', () => {
-    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify({
-      ...createInitialState('/science'), customData: 'Saved deck', lightMode: true,
-    }));
+    window.localStorage.setItem(
+      getStorageKey('/science'),
+      JSON.stringify({
+        ...createInitialState('/science'),
+        customData: 'Saved deck',
+        lightMode: true,
+      }),
+    );
     const originalSetItem = Storage.prototype.setItem;
     const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key, value) {
       if (key === 'kwyjibo') {
@@ -103,16 +118,21 @@ describe('app store', () => {
     const store = createAppStore('/science', {}, []);
     expect(store.getState().lightMode).toBe(true);
     expect(JSON.parse(window.localStorage.getItem(getStorageKey('/science')) ?? '{}')).toMatchObject({
-      customData: 'Saved deck', lightMode: true,
+      customData: 'Saved deck',
+      lightMode: true,
     });
     setItem.mockRestore();
     expect(createAppStore('/science', {}, []).getState().lightMode).toBe(true);
   });
 
   it('defaults to dark when the current route has no legacy preference', () => {
-    window.localStorage.setItem(getStorageKey('/other'), JSON.stringify({
-      ...createInitialState('/other'), lightMode: true,
-    }));
+    window.localStorage.setItem(
+      getStorageKey('/other'),
+      JSON.stringify({
+        ...createInitialState('/other'),
+        lightMode: true,
+      }),
+    );
     expect(createAppStore('/new').getState().lightMode).toBe(false);
     expect(createAppStore('/other').getState().lightMode).toBe(false);
   });
@@ -121,7 +141,7 @@ describe('app store', () => {
     const store = createAppStore('/science', {}, [
       {
         id: 0,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'Question?',
         solution: 'Answer.',
@@ -150,7 +170,7 @@ describe('app store', () => {
     const items = [
       {
         id: 0,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'Question?',
         solution: 'Answer.',
@@ -177,7 +197,7 @@ describe('app store', () => {
       const store = createAppStore('/science', {}, [
         {
           id: 0,
-          type: ITEM_TYPES.question,
+          type: ITEM_TYPES.flash,
           topic: 'Science',
           task: 'Question?',
           solution: 'Answer.',
@@ -219,7 +239,7 @@ describe('app store', () => {
     const store = createAppStore('/test', {}, [
       {
         id: 0,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'Question?',
         solution: 'Answer.',
@@ -244,7 +264,7 @@ describe('app store', () => {
     const store = createAppStore('/test', {}, [
       {
         id: 0,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'First?',
         solution: 'Answer.',
@@ -253,7 +273,7 @@ describe('app store', () => {
       },
       {
         id: 1,
-        type: ITEM_TYPES.question,
+        type: ITEM_TYPES.flash,
         topic: 'Science',
         task: 'Second?',
         solution: 'Answer.',
@@ -283,7 +303,7 @@ describe('app store', () => {
       const store = createAppStore('/active', {}, [
         {
           id: 0,
-          type: ITEM_TYPES.question,
+          type: ITEM_TYPES.flash,
           topic: 'Science',
           task: 'Question?',
           solution: 'Answer.',
@@ -312,7 +332,7 @@ describe('app store', () => {
       const store = createAppStore('/ongoing-streak', {}, [
         {
           id: 0,
-          type: ITEM_TYPES.question,
+          type: ITEM_TYPES.flash,
           topic: 'Science',
           task: 'Question?',
           solution: 'Answer.',
@@ -408,7 +428,7 @@ describe('app store', () => {
       expect(history).toEqual([
         {
           time: Date.now(),
-          type: ITEM_TYPES.quiz,
+          type: ITEM_TYPES.choice,
           topic: 'Science',
           task: 'Which answer?',
           response: 'Incorrect',
