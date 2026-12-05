@@ -9,11 +9,11 @@ import { Mosaic } from './features/mosaic';
 import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
 import { decodeMosaic } from './features/mosaic/helpers/decode-mosaic';
 import { hideMosaic } from './features/mosaic/helpers/hide-mosaic';
+import { Results } from './features/results';
 import { Setup } from './features/setup';
 import { Task } from './features/task';
 import { DECK_MODES, K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
-import { getResults } from './helpers/get-results';
 import { useScrollPosition } from './hooks/use-scroll-position';
 import { reset, respond, setCustomData, type AppDispatch, type RootState } from './store';
 import './style/index.scss';
@@ -35,12 +35,8 @@ export const App = ({ path }: { path: string }) => {
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
   const items = useSelector((state: RootState) => state.kwyjibo.items);
   const remainingIds = useSelector((state: RootState) => state.kwyjibo.remainingIds);
-  const itemCount = items.length;
   const currentId = useSelector((state: RootState) => state.kwyjibo.currentId);
   const currentItem = useSelector((state: RootState) => state.kwyjibo.items.find(({ id }) => id === currentId));
-  const startTime = useSelector((state: RootState) => state.kwyjibo.startTime);
-  const ratingTotal = useSelector((state: RootState) => state.kwyjibo.ratingTotal);
-  const ratingCount = useSelector((state: RootState) => state.kwyjibo.ratingCount);
   const history = useSelector((state: RootState) => state.kwyjibo.history);
   const pointBalance = useSelector((state: RootState) => state.pointBalance);
   const mosaicTiles = useSelector((state: RootState) => state.mosaic.tiles);
@@ -207,14 +203,7 @@ export const App = ({ path }: { path: string }) => {
                     />
                   )
                 ) : !confirmingReset ? (
-                  <Card heading={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, configData)}>
-                    <ButtonSet>
-                      <Button onClick={handleReset}>
-                        <Icon name="reset" />
-                        {getField(configData, 'resetButton')}
-                      </Button>
-                    </ButtonSet>
-                  </Card>
+                  <Results endTime={endTime} handleReset={handleReset} />
                 ) : null}
               </>
             )}

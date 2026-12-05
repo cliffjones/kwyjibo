@@ -7,8 +7,26 @@ import { Icon } from '../../ui/icon';
 import { RATING_ICONS } from './constants';
 import './style.scss';
 
-export const Rating = ({ handleRating }: { handleRating: (rating: number) => void }) => {
+export const Rating = ({
+  handleRating,
+  binary = false,
+}: {
+  handleRating: (rating: number) => void;
+  binary?: boolean;
+}) => {
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
+
+  if (binary) {
+    return (
+      <div className="rating">
+        <Button onClick={() => handleRating(5)}>
+          <Icon name="check" />
+          {getField(configData, 'binaryRatingLabel')}
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="rating">
       <span>{getField(configData, 'ratingPrompt')}</span>

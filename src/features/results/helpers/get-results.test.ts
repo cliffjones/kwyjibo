@@ -6,7 +6,7 @@ describe('getResults', () => {
   });
 
   it('formats a mastery summary from the deck stats', () => {
-    expect(getResults(3, 4, 2, 0, 0)).toBe('You mastered 3 cards with 50% accuracy over 0 seconds.');
+    expect(getResults(3, 4, 2, 0, 0)).toBe('You completed 3 cards with 50% accuracy over 0 seconds.');
   });
 
   it('uses configured no-cards and results messages', () => {
@@ -14,5 +14,9 @@ describe('getResults', () => {
     expect(
       getResults(2, 4, 1, 0, 0, { resultsMessage: 'Solved {} {card|cards} at {}% in {}.' }),
     ).toBe('Solved 2 cards at 100% in 0 seconds.');
+  });
+
+  it('formats a binary summary without accuracy', () => {
+    expect(getResults(3, 12, 3, 0, 0, { binary: true })).toBe('You completed 3 cards over 0 seconds.');
   });
 });

@@ -88,7 +88,7 @@ export const Task = ({
               value={inputValue}
               onChange={({ target: { value } }: ChangeEvent<HTMLInputElement>) => setInputValue(value)}
             />
-            <Rating handleRating={(rating) => rate(rating, inputValue)} />
+            <Rating handleRating={(rating) => rate(rating, inputValue)} binary={configData.binary} />
           </>
         ) : item.solution ? (
           revealed ? null : (
@@ -100,7 +100,7 @@ export const Task = ({
             </ButtonSet>
           )
         ) : (
-          <Rating handleRating={rate} />
+          <Rating handleRating={rate} binary={configData.binary} />
         )}
       </Card>
       {item.solution && revealed ? (
@@ -108,7 +108,7 @@ export const Task = ({
           <div style={{ fontSize: getTextSize(item.solution) }}>
             <Content text={item.solution} />
           </div>
-          <Rating handleRating={rate} />
+          <Rating handleRating={rate} binary={configData.binary} />
         </Card>
       ) : null}
     </div>

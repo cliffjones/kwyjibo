@@ -37,6 +37,7 @@ export type ConfigData = {
   ratingLabel3?: string;
   ratingLabel4?: string;
   ratingLabel5?: string;
+  binaryRatingLabel?: string;
   ratingMessage?: string;
   lastRatingMessage?: string;
   seconds?: string;
@@ -45,12 +46,14 @@ export type ConfigData = {
   days?: string;
   noCardsMessage?: string;
   resultsMessage?: string;
+  binaryResultsMessage?: string;
   byline?: string;
   donationMessage?: string;
   unableToSaveAppStateMessage?: string;
   clipboardUnavailableMessage?: string;
   mosaicUrlCopiedMessage?: string;
   mode?: string;
+  binary?: boolean;
 };
 
 export type ResponseData = {

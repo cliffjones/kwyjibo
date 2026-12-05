@@ -46,4 +46,20 @@ describe('Rating', () => {
     fireEvent.click(screen.getByTitle(label));
     expect(handleRating).toHaveBeenCalledWith(rating);
   });
+
+  it('shows only the configured binary completion button', () => {
+    const handleRating = vi.fn();
+    const store = createAppStore('/binary-rating', { binaryRatingLabel: 'Finished' });
+    render(
+      <Provider store={store}>
+        <Rating binary handleRating={handleRating} />
+      </Provider>,
+    );
+
+    expect(screen.queryByText('Got it?')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Finished' }));
+    expect(handleRating).toHaveBeenCalledWith(5);
+    expect(screen.getByRole('button', { name: 'Finished' }).querySelector('.icon')).toBeInTheDocument();
+  });
 });

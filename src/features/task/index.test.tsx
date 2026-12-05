@@ -64,4 +64,18 @@ describe('Task', () => {
 
     expect(container.querySelector('.card')).not.toHaveClass('card--has-toolbar');
   });
+
+  it('uses binary completion rating when configured', () => {
+    const handleRating = vi.fn();
+    const store = createAppStore('/binary-task', { binary: true, binaryRatingLabel: 'Complete' });
+    render(
+      <Provider store={store}>
+        <Task item={{ ...item, type: ITEM_TYPES.simple, solution: '' }} handleRating={handleRating} />
+      </Provider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Complete' }));
+    expect(handleRating).toHaveBeenCalledWith(5, expect.any(Number), undefined);
+    expect(screen.queryByText('Got it?')).not.toBeInTheDocument();
+  });
 });

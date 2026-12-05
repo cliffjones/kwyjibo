@@ -1,9 +1,8 @@
-import { ALTERNATION_PATTERN, PLACEHOLDER_PATTERN } from '../constants';
-import { formatDuration } from './format-duration';
-import { getField } from './get-field';
-import type { ConfigData } from '../types';
+import { ALTERNATION_PATTERN, PLACEHOLDER_PATTERN } from '../../../constants';
+import { formatDuration } from '../../../helpers/format-duration';
+import { getField } from '../../../helpers/get-field';
+import type { ConfigData } from '../../../types';
 
-// Calculates the accuracy percentage based on the total rating and the number of rated items.
 const getAccuracy = (total: number, count: number): number => {
   if (count <= 0) {
     return 0;
@@ -11,7 +10,6 @@ const getAccuracy = (total: number, count: number): number => {
   return Math.round((total / count / 4) * 100);
 };
 
-// Generates a summary message for once the deck has been completed.
 export const getResults = (
   itemCount: number,
   ratingTotal: number,
@@ -24,12 +22,18 @@ export const getResults = (
     return getField(configData, 'noCardsMessage');
   }
 
-  const accuracy = getAccuracy(ratingTotal, ratingCount);
   const duration = formatDuration(endTime - startTime, configData);
-  let message = getField(configData, 'resultsMessage')
+  if (configData.binary) {
+    return getField(configData, 'binaryResultsMessage')
+      .replace(PLACEHOLDER_PATTERN, itemCount.toString())
+      .replace(ALTERNATION_PATTERN, itemCount === 1 ? '$1' : '$2')
+      .replace(PLACEHOLDER_PATTERN, duration);
+  }
+
+  const accuracy = getAccuracy(ratingTotal, ratingCount);
+  return getField(configData, 'resultsMessage')
     .replace(PLACEHOLDER_PATTERN, itemCount.toString())
     .replace(ALTERNATION_PATTERN, itemCount === 1 ? '$1' : '$2')
     .replace(PLACEHOLDER_PATTERN, accuracy.toString())
     .replace(PLACEHOLDER_PATTERN, duration);
-  return message;
 };
