@@ -28,9 +28,9 @@ const History = lazy(() => import('./features/history').then(({ History }) => ({
 export const App = ({ path }: { path: string }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
-  useScrollPosition(path);
 
   const initializing = useSelector((state: RootState) => state.kwyjibo.initializing);
+  useScrollPosition(path, initializing);
   const customData = useSelector((state: RootState) => state.kwyjibo.customData);
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
   const items = useSelector((state: RootState) => state.kwyjibo.items);

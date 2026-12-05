@@ -48,9 +48,13 @@ describe('useScrollPosition', () => {
     }
   });
 
-  const renderScroll = (store: ReturnType<typeof createAppStore>, initialPath = '/science') =>
-    renderHook(({ path }) => useScrollPosition(path), {
-      initialProps: { path: initialPath },
+  const renderScroll = (
+    store: ReturnType<typeof createAppStore>,
+    initialPath = '/science',
+    initialInitializing = true,
+  ) =>
+    renderHook(({ path, initializing }) => useScrollPosition(path, initializing), {
+      initialProps: { path: initialPath, initializing: initialInitializing },
       wrapper: ({ children }: { children: ReactNode }) => <Provider store={store}>{children}</Provider>,
     });
 
@@ -106,13 +110,13 @@ describe('useScrollPosition', () => {
     scrollY = 1200;
     fireEvent.scroll(window);
 
-    hook.rerender({ path: '/science/h' });
+    hook.rerender({ path: '/science/h', initializing: true });
     expect(scrollY).toBe(0);
     fireEvent.wheel(window);
     scrollY = 1800;
     fireEvent.scroll(window);
 
-    hook.rerender({ path: '/science' });
+    hook.rerender({ path: '/science', initializing: true });
     expect(scrollY).toBe(1200);
     expect(store.getState().kwyjibo.scrollPositions).toEqual({
       '/science': (1200 / 4500) * 100,
@@ -135,5 +139,30 @@ describe('useScrollPosition', () => {
     documentHeight = 5800;
     notifyResize?.();
     expect(scrollY).toBe(1500);
+  });
+
+  it('returns to the top when the setup screen starts a session', () => {
+    const store = createAppStore('/science', {}, []);
+    store.dispatch(setScrollPosition({ path: '/science', percentage: 40 }));
+    scrollY = 1800;
+    const hook = renderScroll(store);
+
+    hook.rerender({ path: '/science', initializing: false });
+
+    expect(scrollY).toBe(0);
+    expect(store.getState().kwyjibo.scrollPositions?.['/science']).toBe(0);
+
+    notifyResize?.();
+    expect(scrollY).toBe(0);
+  });
+
+  it('does not reset a restored active session on initial render', () => {
+    const store = createAppStore('/science', {}, []);
+    store.dispatch(setScrollPosition({ path: '/science', percentage: (1200 / 4500) * 100 }));
+    scrollY = 0;
+
+    renderScroll(store, '/science', false);
+
+    expect(scrollY).toBe(1200);
   });
 });

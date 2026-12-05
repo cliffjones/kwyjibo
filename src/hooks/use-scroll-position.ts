@@ -1,12 +1,14 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useStore } from 'react-redux';
 import { SCROLL_RESTORE_THRESHOLD } from '../constants';
 import { setScrollPosition, type AppStore } from '../store';
 
 const useAppStore = useStore.withTypes<AppStore>();
 
-export const useScrollPosition = (path: string) => {
+export const useScrollPosition = (path: string, initializing: boolean) => {
   const store = useAppStore();
+  const previousView = useRef({ path, initializing });
+  const resetScroll = useRef(false);
 
   useLayoutEffect(() => {
     const savedPercentage = store.getState().kwyjibo.scrollPositions?.[path] ?? 0;
@@ -23,7 +25,7 @@ export const useScrollPosition = (path: string) => {
         return;
       }
       const position = scrollableHeight() * savedPercentage / 100;
-      const target = position < SCROLL_RESTORE_THRESHOLD ? 0 : position;
+      const target = resetScroll.current || position < SCROLL_RESTORE_THRESHOLD ? 0 : position;
       if (Math.abs(window.scrollY - target) >= 1) {
         expectedScroll = target;
         window.scrollTo(0, target);
@@ -84,7 +86,18 @@ export const useScrollPosition = (path: string) => {
       window.removeEventListener('keydown', stopRestoring);
       window.removeEventListener('pagehide', flush);
       flush();
+      resetScroll.current = false;
       window.history.scrollRestoration = previousRestoration;
     };
   }, [path, store]);
+
+  useLayoutEffect(() => {
+    const previous = previousView.current;
+    if (previous.path === path && previous.initializing && !initializing) {
+      resetScroll.current = true;
+      window.scrollTo(0, 0);
+      store.dispatch(setScrollPosition({ path, percentage: 0 }));
+    }
+    previousView.current = { path, initializing };
+  }, [initializing, path, store]);
 };
