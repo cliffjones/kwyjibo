@@ -13,11 +13,12 @@ export const createAppReducer = (initialState: AppState) => {
   return createReducer(initialState, (builder) => {
     builder
       .addCase(respond, (state, action) => {
-        if (state.currentId == null || !isValidRating(action.payload.rating)) {
+        const itemId = action.payload.itemId ?? state.currentId;
+        if (itemId == null || !isValidRating(action.payload.rating)) {
           return;
         }
 
-        const currentId = state.currentId;
+        const currentId = itemId;
         const currentIndex = state.remainingIds.indexOf(currentId);
         const { rating, response } = action.payload;
         const currentItem = state.items.find(({ id }) => id === currentId);
@@ -56,6 +57,17 @@ export const createAppReducer = (initialState: AppState) => {
 
         if (state.remainingIds.length === 0) {
           state.currentId = null;
+          return;
+        }
+
+        if (state.configData.mode === 'list') {
+          if (itemIsMastered && itemId === state.currentId) {
+            state.currentId = state.remainingIds[currentIndex] ?? state.remainingIds[0];
+          }
+          return;
+        }
+
+        if (itemId !== state.currentId) {
           return;
         }
 

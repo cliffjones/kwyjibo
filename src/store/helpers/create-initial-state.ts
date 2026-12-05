@@ -1,9 +1,10 @@
+import { DECK_MODES } from '../../helpers/constants';
 import { createTaskItem } from '../../helpers/create-task-item';
 import { normalizeConfigData } from '../../helpers/normalize-config-data';
 import { parseFileData } from '../../helpers/parse-file-data';
-import { sortItems } from './sort-items';
 import type { ConfigData, HistoryItem, TaskData, TaskItem } from '../../types';
 import type { AppState } from '../types';
+import { sortItems } from './sort-items';
 
 // Creates the initial app state, optionally using a set of loaded items and custom data.
 export const createInitialState = (
@@ -19,7 +20,7 @@ export const createInitialState = (
   parsedCustomData?: [ConfigData, ...TaskData[]],
   history: HistoryItem[] = [],
 ): AppState => {
-  const items: TaskItem[] = sortItems(loadedItems).map((item, index) => ({ ...item, id: index }));
+  const items: TaskItem[] = loadedItems.map((item) => ({ ...item }));
   let customConfigData: ConfigData = {};
 
   if (!initializing) {
@@ -29,18 +30,22 @@ export const createInitialState = (
 
     // Assign custom card IDs after the loaded cards so both sets can share a single state.
     items.push(...customItems.map((item, index) => createTaskItem(item, items.length + index)));
+  }
+
+  const normalizedConfig = normalizeConfigData({ ...configData, ...customConfigData });
+  if (normalizedConfig.mode === DECK_MODES.mix || normalizedConfig.mode === DECK_MODES.test) {
     const sortedItems = sortItems(items);
-    sortedItems.forEach((item, index) => {
-      item.id = index;
-    });
     items.length = 0;
     items.push(...sortedItems);
   }
+  items.forEach((item, index) => {
+    item.id = index;
+  });
 
   const ids = items.map(({ id }) => id);
 
   return {
-    configData: normalizeConfigData({ ...configData, ...customConfigData }),
+    configData: normalizedConfig,
     items,
     customData,
     resolvedCustomData,

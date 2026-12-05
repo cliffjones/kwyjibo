@@ -181,6 +181,76 @@ describe('App', () => {
     expect(screen.getByRole('textbox', { name: 'Enter the answer.' })).toHaveValue('');
   });
 
+  it('lists all remaining tasks and removes individually mastered tasks', () => {
+    const store = createAppStore('/list', { mode: 'list' }, [
+      {
+        id: 0,
+        type: ITEM_TYPES.simple,
+        topic: '',
+        task: 'First task.',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: ITEM_TYPES.simple,
+        topic: '',
+        task: 'Second task.',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+    renderApp('/list', store);
+
+    expect(screen.getByText('First task.')).toBeVisible();
+    expect(screen.getByText('Second task.')).toBeVisible();
+
+    const firstTask = screen.getByText('First task.').closest('.task');
+    fireEvent.click(within(firstTask as HTMLElement).getByRole('button', { name: 'Yes!' }));
+
+    expect(screen.queryByText('First task.')).not.toBeInTheDocument();
+    expect(screen.getByText('Second task.')).toBeVisible();
+    expect(store.getState().kwyjibo.remainingIds).toEqual([1]);
+    expect(store.getState().kwyjibo.history).toHaveLength(1);
+    expect(store.getState().kwyjibo.history[0]).toMatchObject({ task: 'First task.', rating: 5 });
+  });
+
+  it('keeps non-mastered tasks in list mode while updating their ratings', () => {
+    const store = createAppStore('/list-rating', { mode: 'list' }, [
+      {
+        id: 0,
+        type: ITEM_TYPES.simple,
+        topic: '',
+        task: 'First task.',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: ITEM_TYPES.simple,
+        topic: '',
+        task: 'Second task.',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+    renderApp('/list-rating', store);
+
+    const firstTask = screen.getByText('First task.').closest('.task');
+    fireEvent.click(within(firstTask as HTMLElement).getByRole('button', { name: 'Pretty much.' }));
+
+    expect(screen.getByText('First task.')).toBeVisible();
+    expect(screen.getByText('Second task.')).toBeVisible();
+    expect(store.getState().kwyjibo.items.find(({ task }) => task === 'First task.')?.rating).toBe(4);
+    expect(store.getState().kwyjibo.remainingIds).toEqual([0, 1]);
+  });
+
   it('preserves an entered answer when reset confirmation is cancelled', () => {
     const store = createAppStore('/input-reset', {}, [
       {

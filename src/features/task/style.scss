@@ -5,7 +5,7 @@
 .task:not([hidden]) {
   display: flex;
   flex-direction: column;
-  gap: space.$huge;
+  gap: space.$mid;
 }
 
 .task-topic {

@@ -11,7 +11,7 @@ import { decodeMosaic } from './features/mosaic/helpers/decode-mosaic';
 import { hideMosaic } from './features/mosaic/helpers/hide-mosaic';
 import { Setup } from './features/setup';
 import { Task } from './features/task';
-import { K_DELIMS } from './helpers/constants';
+import { DECK_MODES, K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
 import { getResults } from './helpers/get-results';
 import { useScrollPosition } from './hooks/use-scroll-position';
@@ -33,8 +33,9 @@ export const App = ({ path }: { path: string }) => {
   const initializing = useSelector((state: RootState) => state.kwyjibo.initializing);
   const customData = useSelector((state: RootState) => state.kwyjibo.customData);
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
+  const items = useSelector((state: RootState) => state.kwyjibo.items);
   const remainingIds = useSelector((state: RootState) => state.kwyjibo.remainingIds);
-  const itemCount = useSelector((state: RootState) => state.kwyjibo.items.length);
+  const itemCount = items.length;
   const currentId = useSelector((state: RootState) => state.kwyjibo.currentId);
   const currentItem = useSelector((state: RootState) => state.kwyjibo.items.find(({ id }) => id === currentId));
   const startTime = useSelector((state: RootState) => state.kwyjibo.startTime);
@@ -61,11 +62,11 @@ export const App = ({ path }: { path: string }) => {
     ?.slice(`m${K_DELIMS.namespace}`.length);
   const sharedMosaicCode = mosaicCode && decodeMosaic(mosaicCode) ? mosaicCode : undefined;
 
-  const handleRating = (rating: number, time: number, response?: string) => {
+  const handleRating = (rating: number, time: number, response?: string, itemId?: number) => {
     setLastRating(rating);
     setRatingAnimationKey((value) => value + 1);
     setEndTime(time);
-    dispatch(respond({ rating, response }));
+    dispatch(respond({ rating, response, itemId }));
   };
 
   const confirmReset = () => {
@@ -185,8 +186,18 @@ export const App = ({ path }: { path: string }) => {
                   </Card>
                 ) : null}
                 {remainingIds.length && currentItem ? (
-                  configData.mode === 'list' ? (
-                    'LIST'
+                  configData.mode === DECK_MODES.list ? (
+                    remainingIds.map((id) => {
+                      const item = items.find((task) => task.id === id);
+                      return item ? (
+                        <Task
+                          key={item.id}
+                          item={item}
+                          handleRating={(rating, time, response) => handleRating(rating, time, response, item.id)}
+                          hidden={confirmingReset}
+                        />
+                      ) : null;
+                    })
                   ) : (
                     <Task
                       key={currentItem.id}
