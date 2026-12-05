@@ -1,0 +1,3 @@
+{
+  intro: '{start} Ang Kwyjibo ay isang naiaangkop na sistema para sa mga pagsusulit, flashcard, listahan ng gawain, at pagsubaybay ng aktibidad.   Narito ang ilang halimbawang deck na maaari mong subukan:   - [Bokabularyo sa Esperanto](/k/fil:esperanto)  - [Pang-araw-araw na Listahan ng Pangangalaga sa Sarili](/k/fil:self-care)  - [Pagsubaybay ng Fitness](/k/fil:fitness)   Ilagay sa kahon sa ibaba ang sarili mong mga bagay na pag-aaralan, na pinaghihiwalay ng mga blangkong linya. O [tulungan ang proyekto](https://ko-fi.com/cliff "Mag-donate sa Ko-fi") sa pamamagitan ng maliit na donasyon, at idaragdag ko ang iyong data sa sistema para mas madali itong gamitin.',
+}
