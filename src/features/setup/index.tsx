@@ -1,10 +1,7 @@
 import { type ChangeEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getField } from '../../helpers/get-field';
-import { hasRemoteBlock } from './helpers/has-remote-block';
-import { parseCustomData } from './helpers/parse-custom-data';
 import { parseFileData } from '../../helpers/parse-file-data';
-import { resolveRemoteText } from './helpers/resolve-remote-text';
 import { AppDispatch, RootState, selectTopics, startDeck } from '../../store';
 import { selectAvailableTopics } from '../../store/selectors/select-available-topics';
 import { selectItemCounts } from '../../store/selectors/select-item-counts';
@@ -16,6 +13,9 @@ import { Icon } from '../../ui/icon';
 import { Input } from '../../ui/input';
 import { Option } from '../../ui/option';
 import { OptionList } from '../../ui/option/option-list';
+import { hasRemoteBlock } from './helpers/has-remote-block';
+import { parseCustomData } from './helpers/parse-custom-data';
+import { resolveRemoteText } from './helpers/resolve-remote-text';
 
 export const Setup = ({
   customData,
@@ -40,7 +40,11 @@ export const Setup = ({
   };
 
   const handleStartDeck = async () => {
-    const startCustomData = configData.locked ? '' : customData === persistedCustomData ? customData : persistedCustomData;
+    const startCustomData = configData.locked
+      ? ''
+      : customData === persistedCustomData
+        ? customData
+        : persistedCustomData;
 
     if (!hasRemoteBlock(startCustomData) && !/https?:\/\//i.test(startCustomData)) {
       const parsedCustomData = parseFileData(startCustomData);
@@ -56,34 +60,37 @@ export const Setup = ({
   return (
     <Card heading={getField(configData, 'heading')}>
       {configData.intro ? <Content text={configData.intro} /> : null}
-      {availableTopics.length ? (
-        <OptionList label={getField(configData, 'preloadedDataHeading')}>
-          {availableTopics.map((topic) => {
-            let itemCountText = '';
-            if (itemCounts[topic] > 1) {
-              itemCountText = ` (${itemCounts[topic]})`;
-            }
-            return (
-              <Option
-                key={topic}
-                value={topic}
-                label={`${topic}${itemCountText}`}
-                checked={selectedTopics.includes(topic)}
-                onChange={() => toggleTopic(topic)}
-              />
-            );
-          })}
-        </OptionList>
-      ) : null}
 
       {!configData.locked ? (
-        <Input
-          variant="long"
-          label={getField(configData, 'customDataHeading')}
-          placeholder={getField(configData, 'customDataPlaceholder')}
-          value={customData}
-          onChange={handleTextChange}
-        />
+        <>
+          {availableTopics.length ? (
+            <OptionList label={getField(configData, 'preloadedDataHeading')}>
+              {availableTopics.map((topic) => {
+                let itemCountText = '';
+                if (itemCounts[topic] > 1) {
+                  itemCountText = ` (${itemCounts[topic]})`;
+                }
+                return (
+                  <Option
+                    key={topic}
+                    value={topic}
+                    label={`${topic}${itemCountText}`}
+                    checked={selectedTopics.includes(topic)}
+                    onChange={() => toggleTopic(topic)}
+                  />
+                );
+              })}
+            </OptionList>
+          ) : null}
+
+          <Input
+            variant="long"
+            label={getField(configData, 'customDataHeading')}
+            placeholder={getField(configData, 'customDataPlaceholder')}
+            value={customData}
+            onChange={handleTextChange}
+          />
+        </>
       ) : null}
 
       <ButtonSet>
