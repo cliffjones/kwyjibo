@@ -1,6 +1,7 @@
 import { isValidUrl } from '../../../utils/is-valid-url';
 import { loadRemoteData } from '../../../helpers/load-remote-data';
 import { parseFileData } from '../../../helpers/parse-file-data';
+import { normalizeConfigData } from '../../../helpers/normalize-config-data';
 import { trimDataText } from '../../../helpers/trim-data-text';
 import type { ConfigData, TaskData } from '../../../types';
 
@@ -49,5 +50,5 @@ export const parseCustomData = async (text: string): Promise<[ConfigData, ...Tas
 
   flushPendingBlocks();
 
-  return [configData, ...items];
+  return [normalizeConfigData(configData), ...items];
 };

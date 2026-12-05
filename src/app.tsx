@@ -185,7 +185,16 @@ export const App = ({ path }: { path: string }) => {
                   </Card>
                 ) : null}
                 {remainingIds.length && currentItem ? (
-                  <Task key={currentItem.id} item={currentItem} handleRating={handleRating} hidden={confirmingReset} />
+                  configData.mode === 'list' ? (
+                    'LIST'
+                  ) : (
+                    <Task
+                      key={currentItem.id}
+                      item={currentItem}
+                      handleRating={handleRating}
+                      hidden={confirmingReset}
+                    />
+                  )
                 ) : !confirmingReset ? (
                   <Card heading={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, configData)}>
                     <ButtonSet>
