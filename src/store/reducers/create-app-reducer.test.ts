@@ -67,6 +67,32 @@ describe('createAppReducer', () => {
     expect(rated.currentId).toBeNull();
   });
 
+  it('preserves book-mode item order and removes individually mastered items', () => {
+    const second = { ...item, id: 1, task: 'Second?' };
+    const initial = createInitialState('/book', { mode: 'book' }, [item, second], '', false, 1);
+    const reducer = createAppReducer(initial);
+
+    expect(initial.configData.binary).toBe(true);
+    expect(initial.items.map(({ task }) => task)).toEqual(['Question?', 'Second?']);
+
+    const rated = reducer(initial, respond({ itemId: 1, rating: 5 }));
+    expect(rated.remainingIds).toEqual([0]);
+  });
+
+  it('advances through game-mode items one at a time with binary completion', () => {
+    const second = { ...item, id: 1, task: 'Second?' };
+    const third = { ...item, id: 2, task: 'Third?' };
+    const initial = createInitialState('/game', { mode: 'game' }, [item, second, third], '', false, 1);
+    const reducer = createAppReducer(initial);
+
+    expect(initial.configData.binary).toBe(true);
+    const rated = reducer(initial, respond({ rating: 5 }));
+
+    expect(rated.remainingIds).toEqual([1, 2]);
+    expect(rated.currentId).toBe(1);
+    expect(rated.items.map(({ task }) => task)).toEqual(['Question?', 'Second?', 'Third?']);
+  });
+
   it('starts a new deck and preserves selected topics and history when reset completes', () => {
     const initial = createInitialState('/science', {}, [item], '', false, 1);
     const reducer = createAppReducer(initial);

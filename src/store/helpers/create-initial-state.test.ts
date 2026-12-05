@@ -54,4 +54,30 @@ describe('createInitialState', () => {
     expect(state.items[0]).toMatchObject({ task: 'Custom question?', solution: 'Custom answer.' });
     expect(state.currentId).toBe(0);
   });
+
+  it('enables binary mode automatically for book decks', () => {
+    expect(createInitialState('/book', { mode: 'book' }).configData).toMatchObject({
+      mode: 'book',
+      binary: true,
+    });
+  });
+
+  it.each(['list', 'table', 'search', 'book', 'game'])('deterministically sorts %s mode items', (mode) => {
+    const state = createInitialState('/ordered', { mode }, [
+      {
+        id: 0, type: 'task', topic: 'Zulu', task: 'Last', solution: '', responses: [], rating: 0,
+      },
+      {
+        id: 1, type: 'task', topic: 'Beta', task: 'Third', solution: '', responses: [], rating: 0, order: 2,
+      },
+      {
+        id: 2, type: 'task', topic: 'Alpha', task: 'Second', solution: '', responses: [], rating: 0, order: 1,
+      },
+      {
+        id: 3, type: 'task', topic: 'Alpha', task: 'First', solution: '', responses: [], rating: 0,
+      },
+    ]);
+
+    expect(state.items.map(({ task }) => task)).toEqual(['Second', 'Third', 'First', 'Last']);
+  });
 });

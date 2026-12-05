@@ -7,6 +7,7 @@ import { createInitialState } from '../helpers/create-initial-state';
 import { createResetState } from '../helpers/create-reset-state';
 import { isValidRating } from '../helpers/is-valid-rating';
 import { sortItems } from '../helpers/sort-items';
+import { sortItemsByOrder } from '../helpers/sort-items-by-order';
 import type { AppState } from '../types';
 
 // Creates a reducer for the app state, handling various actions triggered by the user.
@@ -62,7 +63,7 @@ export const createAppReducer = (initialState: AppState) => {
           return;
         }
 
-        if (state.configData.mode === DECK_MODES.list) {
+        if (state.configData.mode === DECK_MODES.list || state.configData.mode === DECK_MODES.book) {
           if (itemIsMastered && itemId === state.currentId) {
             state.currentId = state.remainingIds[currentIndex] ?? state.remainingIds[0];
           }
@@ -84,7 +85,9 @@ export const createAppReducer = (initialState: AppState) => {
 
         // If we hit the end of the list, re-sort and start with first or second item.
         if (itemIsLast || nextId == null) {
-          state.items = sortItems(state.items);
+          state.items = state.configData.mode === DECK_MODES.mix || state.configData.mode === DECK_MODES.test
+            ? sortItems(state.items)
+            : sortItemsByOrder(state.items);
           state.remainingIds = state.items.filter(({ id }) => state.remainingIds.includes(id)).map(({ id }) => id);
           nextId = state.remainingIds[0];
           if (nextId === currentId && state.remainingIds.length > 1) {

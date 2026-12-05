@@ -182,7 +182,7 @@ export const App = ({ path }: { path: string }) => {
                   </Card>
                 ) : null}
                 {remainingIds.length && currentItem ? (
-                  configData.mode === DECK_MODES.list ? (
+                  configData.mode === DECK_MODES.list || configData.mode === DECK_MODES.book ? (
                     remainingIds.map((id) => {
                       const item = items.find((task) => task.id === id);
                       return item ? (

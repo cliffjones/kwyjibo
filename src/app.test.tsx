@@ -251,6 +251,27 @@ describe('App', () => {
     expect(store.getState().kwyjibo.remainingIds).toEqual([0, 1]);
   });
 
+  it('shows only one task at a time in game mode and advances after completion', () => {
+    const store = createAppStore('/game', { mode: 'game' }, [
+      {
+        id: 0, type: ITEM_TYPES.simple, topic: 'Alpha', task: 'First task.',
+        solution: '', responses: [], rating: 0,
+      },
+      {
+        id: 1, type: ITEM_TYPES.simple, topic: 'Beta', task: 'Second task.',
+        solution: '', responses: [], rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+    renderApp('/game', store);
+
+    expect(screen.getByText('First task.')).toBeVisible();
+    expect(screen.queryByText('Second task.')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.queryByText('First task.')).not.toBeInTheDocument();
+    expect(screen.getByText('Second task.')).toBeVisible();
+  });
+
   it('preserves an entered answer when reset confirmation is cancelled', () => {
     const store = createAppStore('/input-reset', {}, [
       {

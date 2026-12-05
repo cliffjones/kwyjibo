@@ -5,6 +5,7 @@ import { parseFileData } from '../../helpers/parse-file-data';
 import type { ConfigData, HistoryItem, TaskData, TaskItem } from '../../types';
 import type { AppState } from '../types';
 import { sortItems } from './sort-items';
+import { sortItemsByOrder } from './sort-items-by-order';
 
 // Creates the initial app state, optionally using a set of loaded items and custom data.
 export const createInitialState = (
@@ -35,6 +36,10 @@ export const createInitialState = (
   const normalizedConfig = normalizeConfigData({ ...configData, ...customConfigData });
   if (normalizedConfig.mode === DECK_MODES.mix || normalizedConfig.mode === DECK_MODES.test) {
     const sortedItems = sortItems(items);
+    items.length = 0;
+    items.push(...sortedItems);
+  } else {
+    const sortedItems = sortItemsByOrder(items);
     items.length = 0;
     items.push(...sortedItems);
   }
