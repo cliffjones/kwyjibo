@@ -32,14 +32,14 @@ export const Task = ({
 }) => {
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
   const [revealed, setRevealed] = useState(false);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState(item.default ?? '');
   const taskLabelId = useId();
   const validRating = item.rating >= 1 && item.rating < 5 ? item.rating : 0;
   const sortedResponses = sortResponses(item.responses);
 
   const rate = (rating: number, response?: string) => {
     setRevealed(false);
-    setInputValue('');
+    setInputValue(item.default ?? '');
     handleRating(rating, getEventTime(), response);
   };
 

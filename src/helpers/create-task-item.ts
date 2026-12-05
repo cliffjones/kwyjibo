@@ -6,18 +6,23 @@ import { parseJson } from './parse-json';
 export const createTaskItem = (item: TaskData, id: number, shuffled = true): TaskItem => {
   const topic = item.topic ?? '';
   let solution = item.solution ?? '';
-  let inputConfig: unknown = null;
+  let inputConfig: Record<string, unknown> | null = null;
   if (solution.endsWith('}')) {
     const inputPos = solution.lastIndexOf('{');
     if (inputPos != -1) {
-      inputConfig = parseJson(solution.slice(inputPos));
-      if (isPlainObject(inputConfig)) {
+      const parsedConfig = parseJson(solution.slice(inputPos));
+      if (isPlainObject(parsedConfig)) {
+        inputConfig = parsedConfig;
         solution = solution.slice(0, inputPos).trim();
       } else {
         inputConfig = null;
       }
     }
   }
+  const defaultValue =
+    inputConfig && (typeof inputConfig.default === 'string' || typeof inputConfig.default === 'number')
+      ? String(inputConfig.default)
+      : undefined;
   const responses = item.responses ?? [];
 
   // If a type was specified, trust it. Otherwise, infer it from the data.
@@ -32,7 +37,6 @@ export const createTaskItem = (item: TaskData, id: number, shuffled = true): Tas
           : DEFAULT_ITEM_TYPE;
   }
 
-  /** @todo: Make use of `inputConfig` to allow different types of input. */
   return {
     ...item,
     id,
@@ -41,5 +45,6 @@ export const createTaskItem = (item: TaskData, id: number, shuffled = true): Tas
     solution,
     responses,
     rating: shuffled && item.order != null ? item.order / Number.MAX_SAFE_INTEGER : 0,
+    ...(defaultValue === undefined ? {} : { default: defaultValue }),
   };
 };

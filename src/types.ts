@@ -81,6 +81,7 @@ export type TaskItem = {
   responses: ResponseData[];
   order?: number;
   rating: number;
+  default?: string;
 };
 
 export type HistoryItem = {

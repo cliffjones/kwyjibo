@@ -31,4 +31,19 @@ describe('createTaskItem', () => {
     expect(createTaskItem(item, 1).rating).toBe(8 / Number.MAX_SAFE_INTEGER);
     expect(createTaskItem(item, 1, false).rating).toBe(0);
   });
+
+  it('parses and normalizes input defaults from JSON5 config', () => {
+    expect(createTaskItem(
+      { task: 'Do pushups.', solution: 'How many? {default: 20}' },
+      1,
+    )).toMatchObject({
+      type: ITEM_TYPES.input,
+      solution: 'How many?',
+      default: '20',
+    });
+    expect(createTaskItem(
+      { task: 'Write.', solution: 'Answer? {default: "hello"}' },
+      1,
+    )).toMatchObject({ default: 'hello' });
+  });
 });

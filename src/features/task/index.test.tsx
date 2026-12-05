@@ -99,4 +99,29 @@ describe('Task', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Almost' }));
     expect(handleRating).toHaveBeenCalledWith(4, expect.any(Number), 'Almost');
   });
+
+  it('shows an input default and restores it after a rating', () => {
+    const handleRating = vi.fn();
+    const store = createAppStore('/input-default');
+    render(
+      <Provider store={store}>
+        <Task
+          item={{
+            ...item,
+            type: ITEM_TYPES.input,
+            solution: 'How many?',
+            default: '20',
+          }}
+          handleRating={handleRating}
+        />
+      </Provider>,
+    );
+
+    const input = screen.getByRole('textbox', { name: 'How many?' });
+    expect(input).toHaveValue('20');
+    fireEvent.change(input, { target: { value: '12' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Yes!' }));
+    expect(handleRating).toHaveBeenCalledWith(5, expect.any(Number), '12');
+    expect(input).toHaveValue('20');
+  });
 });

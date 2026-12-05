@@ -27,6 +27,10 @@ export const isTaskItem = (value: unknown): value is TaskItem => {
     return false;
   }
 
+  if (value.default != null && typeof value.default !== 'string') {
+    return false;
+  }
+
   if (typeof value.rating !== 'number' || value.rating < 0 || value.rating > 5) {
     return false;
   }
