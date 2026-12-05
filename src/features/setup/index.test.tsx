@@ -113,6 +113,23 @@ describe('Setup', () => {
     expect(screen.getByRole('button', { name: 'Start' })).toBeEnabled();
   });
 
+  it('hides custom data input and ignores saved custom data when the deck is locked', async () => {
+    const store = createAppStore('/locked', { locked: true }, items);
+    store.dispatch(setCustomData('Custom question?\nCustom answer.'));
+    render(
+      <Provider store={store}>
+        <Setup customData="Custom question?\nCustom answer." handleTextChange={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.queryByLabelText('Custom card data:')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Start' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+
+    await waitFor(() => expect(store.getState().kwyjibo.initializing).toBe(false));
+    expect(store.getState().kwyjibo.items.map(({ task }) => task)).not.toContain('Custom question?');
+  });
+
   it('loads remote custom data before starting without replacing the user-entered URL', async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue({
       ok: true,

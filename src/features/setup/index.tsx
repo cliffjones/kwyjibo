@@ -40,7 +40,7 @@ export const Setup = ({
   };
 
   const handleStartDeck = async () => {
-    const startCustomData = customData === persistedCustomData ? customData : persistedCustomData;
+    const startCustomData = configData.locked ? '' : customData === persistedCustomData ? customData : persistedCustomData;
 
     if (!hasRemoteBlock(startCustomData) && !/https?:\/\//i.test(startCustomData)) {
       const parsedCustomData = parseFileData(startCustomData);
@@ -76,16 +76,18 @@ export const Setup = ({
         </OptionList>
       ) : null}
 
-      <Input
-        variant="long"
-        label={getField(configData, 'customDataHeading')}
-        placeholder={getField(configData, 'customDataPlaceholder')}
-        value={customData}
-        onChange={handleTextChange}
-      />
+      {!configData.locked ? (
+        <Input
+          variant="long"
+          label={getField(configData, 'customDataHeading')}
+          placeholder={getField(configData, 'customDataPlaceholder')}
+          value={customData}
+          onChange={handleTextChange}
+        />
+      ) : null}
 
       <ButtonSet>
-        <Button disabled={!selectedTopics.length && !customData} onClick={handleStartDeck}>
+        <Button disabled={!selectedTopics.length && (configData.locked || !customData)} onClick={handleStartDeck}>
           <Icon name="point-right" />
           {getField(configData, 'startButton')}
         </Button>

@@ -54,6 +54,7 @@ export type ConfigData = {
   mosaicUrlCopiedMessage?: string;
   mode?: string;
   binary?: boolean;
+  locked?: boolean;
 };
 
 export type ResponseData = {
