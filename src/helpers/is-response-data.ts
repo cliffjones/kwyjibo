@@ -10,11 +10,11 @@ export const isResponseData = (value: unknown): value is ResponseData => {
     return false;
   }
 
-  if (typeof value.value !== 'number') {
+  if (typeof value.value !== 'number' || !Number.isFinite(value.value)) {
     return false;
   }
 
-  if (typeof value.order !== 'number') {
+  if (typeof value.order !== 'number' || !Number.isFinite(value.order)) {
     return false;
   }
 

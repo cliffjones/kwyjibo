@@ -3,7 +3,7 @@ import { isPlainObject } from '../utils/is-plain-object';
 import { DEFAULT_ITEM_TYPE, ITEM_TYPES } from './constants';
 import { parseJson } from './parse-json';
 
-export const createTaskItem = (item: TaskData, id: number): TaskItem => {
+export const createTaskItem = (item: TaskData, id: number, shuffled = true): TaskItem => {
   const topic = item.topic ?? '';
   let solution = item.solution ?? '';
   let inputConfig: unknown = null;
@@ -40,6 +40,6 @@ export const createTaskItem = (item: TaskData, id: number): TaskItem => {
     type,
     solution,
     responses,
-    rating: 0,
+    rating: shuffled && item.order != null ? item.order / Number.MAX_SAFE_INTEGER : 0,
   };
 };

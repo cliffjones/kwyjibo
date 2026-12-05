@@ -21,7 +21,12 @@ export const createInitialState = (
   parsedCustomData?: [ConfigData, ...TaskData[]],
   history: HistoryItem[] = [],
 ): AppState => {
-  const items: TaskItem[] = loadedItems.map((item) => ({ ...item }));
+  const normalizedConfig = normalizeConfigData({ ...configData });
+  const shuffled = normalizedConfig.mode === DECK_MODES.mix || normalizedConfig.mode === DECK_MODES.test;
+  const items: TaskItem[] = loadedItems.map((item) => ({
+    ...item,
+    rating: shuffled && item.order != null ? item.order / Number.MAX_SAFE_INTEGER : item.rating,
+  }));
   let customConfigData: ConfigData = {};
 
   if (!initializing) {
@@ -30,11 +35,17 @@ export const createInitialState = (
     customConfigData = customConfig;
 
     // Assign custom card IDs after the loaded cards so both sets can share a single state.
-    items.push(...customItems.map((item, index) => createTaskItem(item, items.length + index)));
+    items.push(...customItems.map((item, index) => createTaskItem(item, items.length + index, shuffled)));
   }
 
-  const normalizedConfig = normalizeConfigData({ ...configData, ...customConfigData });
-  if (normalizedConfig.mode === DECK_MODES.mix || normalizedConfig.mode === DECK_MODES.test) {
+  const finalConfig = normalizeConfigData({ ...configData, ...customConfigData });
+  const finalShuffled = finalConfig.mode === DECK_MODES.mix || finalConfig.mode === DECK_MODES.test;
+  if (finalShuffled) {
+    items.forEach((item) => {
+      if (item.order != null) {
+        item.rating = item.order / Number.MAX_SAFE_INTEGER;
+      }
+    });
     const sortedItems = sortItems(items);
     items.length = 0;
     items.push(...sortedItems);
@@ -50,7 +61,7 @@ export const createInitialState = (
   const ids = items.map(({ id }) => id);
 
   return {
-    configData: normalizedConfig,
+    configData: finalConfig,
     items,
     customData,
     resolvedCustomData,

@@ -4,7 +4,6 @@ export type LineConfigData = {
   start?: boolean;
   end?: boolean;
   order?: number;
-  value?: number;
 };
 
 type TextToken = {

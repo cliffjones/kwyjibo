@@ -80,4 +80,14 @@ describe('createInitialState', () => {
 
     expect(state.items.map(({ task }) => task)).toEqual(['Second', 'Third', 'First', 'Last']);
   });
+
+  it.each(['mix', 'test'])('uses ordered ratings to prioritize %s mode items', (mode) => {
+    const state = createInitialState('/ordered', { mode }, [
+      { id: 0, type: 'task', topic: '', task: 'Unordered', solution: '', responses: [], rating: 0 },
+      { id: 1, type: 'task', topic: '', task: 'Later', solution: '', responses: [], rating: 0, order: 7 },
+      { id: 2, type: 'task', topic: '', task: 'First', solution: '', responses: [], rating: 0, order: -7 },
+    ]);
+
+    expect(state.items.map(({ task }) => task)).toEqual(['First', 'Unordered', 'Later']);
+  });
 });

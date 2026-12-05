@@ -6,7 +6,6 @@ export const LINE_CONFIG_KEYS = [
   'start',
   'end',
   'order',
-  'value',
 ] satisfies (keyof LineConfigData)[] as string[];
 
 export const CONTENT_DELIMS = {

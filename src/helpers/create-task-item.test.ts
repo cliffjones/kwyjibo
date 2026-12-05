@@ -25,4 +25,10 @@ describe('createTaskItem', () => {
       rating: 0,
     });
   });
+
+  it('seeds shuffled ratings from task order only when requested', () => {
+    const item = { task: 'Ordered', order: 8 };
+    expect(createTaskItem(item, 1).rating).toBe(8 / Number.MAX_SAFE_INTEGER);
+    expect(createTaskItem(item, 1, false).rating).toBe(0);
+  });
 });

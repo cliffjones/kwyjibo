@@ -69,6 +69,44 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('parses task order from inline line configuration', () => {
+    expect(parseFileData('{order: 7} Ordered reminder.')).toEqual([
+      {},
+      { topic: '', task: 'Ordered reminder.', solution: '', order: 7 },
+    ]);
+    expect(parseFileData('# Topic\n\n{order: -2} Question?\nAnswer.')).toEqual([
+      {},
+      { topic: 'Topic', task: 'Question?', solution: 'Answer.', order: -2 },
+    ]);
+  });
+
+  it('parses response value and order configuration', () => {
+    const [, item] = parseFileData(
+      '# Topic\n\nWhich answer?\n{value: 4} Almost\n{order: 2} Fixed second\n{ order: 3, value: 2 } Partially correct',
+    );
+
+    expect(item).toMatchObject({
+      task: 'Which answer?',
+      responses: [
+        { text: 'Almost', value: 4, order: 0 },
+        { text: 'Fixed second', value: 1, order: 2 },
+        { text: 'Partially correct', value: 2, order: 3 },
+      ],
+    });
+  });
+
+  it('clamps response values to the rating range without losing text', () => {
+    const [, item] = parseFileData(
+      '# Topic\n\nQuestion?\n{value: 9} Too high\n{value: -2} Too low\n{value: "high"} Unchanged',
+    );
+
+    expect(item.responses).toEqual([
+      { text: 'Too high', value: 5, order: 0 },
+      { text: 'Too low', value: 1, order: 0 },
+      { text: '{value: "high"} Unchanged', value: 1, order: 0 },
+    ]);
+  });
+
   it('preserves all supported interface message properties in K-format config', () => {
     const config = {
       unableToSaveAppStateMessage: 'Could not save state.',

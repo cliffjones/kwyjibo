@@ -92,7 +92,7 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
     configData = { ...configData, ...group.shift() };
   });
 
-  const items: TaskItem[] = itemGroups.flat().filter(isTaskData).map(createTaskItem);
+  const items: TaskItem[] = itemGroups.flat().filter(isTaskData).map((item, index) => createTaskItem(item, index));
 
   return [configData, ...items];
 };

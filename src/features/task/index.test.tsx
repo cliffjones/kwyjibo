@@ -78,4 +78,25 @@ describe('Task', () => {
     expect(handleRating).toHaveBeenCalledWith(5, expect.any(Number), undefined);
     expect(screen.queryByText('Got it?')).not.toBeInTheDocument();
   });
+
+  it('rates a multiple-choice response using a configured partial value', () => {
+    const handleRating = vi.fn();
+    const store = createAppStore('/partial-choice');
+    render(
+      <Provider store={store}>
+        <Task
+          item={{
+            ...item,
+            type: ITEM_TYPES.choice,
+            solution: '',
+            responses: [{ text: 'Almost', value: 4, order: 1 }],
+          }}
+          handleRating={handleRating}
+        />
+      </Provider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Almost' }));
+    expect(handleRating).toHaveBeenCalledWith(4, expect.any(Number), 'Almost');
+  });
 });

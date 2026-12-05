@@ -21,4 +21,10 @@ describe('sortResponses', () => {
     expect(sorted).toHaveLength(responses.length);
     expect(sorted.map(({ text }) => text).sort()).toEqual(['A', 'B', 'C']);
   });
+
+  it('keeps explicitly ordered responses ahead of unordered responses', () => {
+    const responses = [createResponse('Unordered A', 1, 0), createResponse('Second', 3, 2), createResponse('First', 5, 1)];
+
+    expect(sortResponses(responses).map(({ text }) => text)).toEqual(['Unordered A', 'First', 'Second']);
+  });
 });

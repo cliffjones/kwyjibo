@@ -1,5 +1,7 @@
 import type { ConfigData, ResponseData, TaskData } from '../types';
+import { extractLineConfig } from '../ui/content/helpers/extract-line-config';
 import { K_DELIMS } from './constants';
+import { extractResponseConfig } from './extract-response-config';
 import { isConfigData } from './is-config-data';
 import { isTaskData } from './is-task-data';
 import { normalizeDataText } from './normalize-data-text';
@@ -58,20 +60,33 @@ export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
   const items: TaskData[] = [];
   let topic = '';
   blocks.forEach((block) => {
+    const firstLine = extractLineConfig(block[0]);
+    const task = firstLine.content;
+    const orderNum = firstLine.config?.order;
+    const orderObject = orderNum == null ? {} : { order: orderNum };
+
     if (block.length === 1) {
       // Topic or simple item.
       if (block[0].startsWith(K_DELIMS.topic)) {
         topic = block[0].slice(1).trim();
       } else {
-        items.push({ topic, task: block[0], solution: '' });
+        items.push({ topic, task, solution: '', ...orderObject });
       }
     } else if (block.length === 2) {
       // Simple flashcard.
-      items.push({ topic, task: block[0], solution: block[1] });
+      items.push({ topic, task, solution: block[1], ...orderObject });
     } else if (block.length >= 3) {
       // Multiple-choice question.
-      const responses: ResponseData[] = block.slice(1).map((text, index) => ({ text, value: index ? 1 : 5, order: 0 }));
-      items.push({ topic, task: block[0], responses });
+      const responses: ResponseData[] = block.slice(1).map((line, index) => {
+        const responseLine = extractResponseConfig(line);
+        const configuredValue = responseLine.config?.value;
+        return {
+          text: responseLine.content,
+          value: configuredValue == null ? (index ? 1 : 5) : Math.min(5, Math.max(1, configuredValue)),
+          order: responseLine.config?.order ?? 0,
+        };
+      });
+      items.push({ topic, task, responses, ...orderObject });
     }
   });
 

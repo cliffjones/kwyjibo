@@ -15,4 +15,10 @@ describe('isResponseData', () => {
     expect(isResponseData({ text: 'Hello' })).toBe(false);
     expect(isResponseData({ [Symbol('demo')]: 'value', text: 'Hello', value: 1, order: 2 })).toBe(false);
   });
+
+  it('accepts finite numeric values before response parsing constrains them', () => {
+    expect(isResponseData({ text: 'Hello', value: 0, order: 0 })).toBe(true);
+    expect(isResponseData({ text: 'Hello', value: 6, order: 0 })).toBe(true);
+    expect(isResponseData({ text: 'Hello', value: 2.5, order: 0 })).toBe(true);
+  });
 });
