@@ -59,6 +59,38 @@ describe('Content', () => {
     expect(screen.getByRole('img', { name: 'A card' })).toHaveAttribute('src', 'images/card.png');
   });
 
+  it('renders YouTube embeds from image syntax as videos', () => {
+    render(
+      <Content text={'![Example video](https://www.youtube.com/embed/example) ![](https://youtube.com/embed/other)'} />,
+    );
+
+    expect(screen.getByTitle('Example video')).toHaveAttribute('src', 'https://www.youtube.com/embed/example');
+    expect(screen.getByTitle('Video player')).toHaveAttribute('src', 'https://youtube.com/embed/other');
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
+  it('renders YouTube watch URLs as videos', () => {
+    render(<Content text="![Watch video](https://www.youtube.com/watch?v=0WsWJTnVg-M)" />);
+
+    expect(screen.getByTitle('Watch video')).toHaveAttribute(
+      'src',
+      'https://www.youtube.com/embed/0WsWJTnVg-M',
+    );
+  });
+
+  it('renders linked YouTube embeds as a video inside a link', () => {
+    render(<Content text="[![Example](https://www.youtube.com/embed/example)](/videos)" />);
+
+    const link = screen.getByRole('link', { name: 'Example' });
+    expect(link).toContainElement(screen.getByTitle('Example'));
+  });
+
+  it('continues rendering non-YouTube image URLs as images', () => {
+    render(<Content text="![Logo](https://example.com/youtube.com/embed/logo.png)" />);
+
+    expect(screen.getByRole('img', { name: 'Logo' })).toBeInTheDocument();
+  });
+
   it('leaves unsafe or malformed Markdown-style links as text', () => {
     render(<Content text="[unsafe](javascript:alert(1)) [unfinished](https://example.com" />);
 
