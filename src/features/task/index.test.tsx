@@ -17,6 +17,7 @@ const item: TaskItem = {
 
 describe('Task', () => {
   it('renders the topic and rating, then reveals and rates the answer', () => {
+    vi.spyOn(Date, 'now').mockReturnValue(1234);
     const handleRating = vi.fn();
     const store = createAppStore('/task', { lastRatingMessage: 'Previous rating:' });
     const { container } = render(
@@ -34,8 +35,9 @@ describe('Task', () => {
     expect(screen.getByText('Answer.')).toBeInTheDocument();
     expect(container.querySelectorAll('.card')).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: 'Yes!' }));
-    expect(handleRating).toHaveBeenCalledWith(5, undefined);
+    expect(handleRating).toHaveBeenCalledWith(5, 1234, undefined);
     expect(screen.queryByText('Answer.')).not.toBeInTheDocument();
+    vi.restoreAllMocks();
   });
 
   it('keeps reveal state independent across tasks', () => {

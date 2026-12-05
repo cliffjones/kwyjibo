@@ -50,6 +50,7 @@ export type ConfigData = {
   unableToSaveAppStateMessage?: string;
   clipboardUnavailableMessage?: string;
   mosaicUrlCopiedMessage?: string;
+  mode?: string;
 };
 
 export type ResponseData = {

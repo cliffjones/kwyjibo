@@ -1,4 +1,5 @@
 import { createTaskItem } from '../../helpers/create-task-item';
+import { normalizeConfigData } from '../../helpers/normalize-config-data';
 import { parseFileData } from '../../helpers/parse-file-data';
 import { sortItems } from './sort-items';
 import type { ConfigData, HistoryItem, TaskData, TaskItem } from '../../types';
@@ -39,7 +40,7 @@ export const createInitialState = (
   const ids = items.map(({ id }) => id);
 
   return {
-    configData: { ...configData, ...customConfigData },
+    configData: normalizeConfigData({ ...configData, ...customConfigData }),
     items,
     customData,
     resolvedCustomData,

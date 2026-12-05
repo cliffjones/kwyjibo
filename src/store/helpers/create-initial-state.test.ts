@@ -9,7 +9,7 @@ describe('createInitialState', () => {
       resultsMessage: 'Results',
     };
 
-    expect(createInitialState('/test', configData).configData).toEqual(configData);
+    expect(createInitialState('/test', configData).configData).toEqual({ ...configData, mode: 'mix' });
   });
 
   it('sorts loaded items and assigns stable ids', () => {
@@ -48,7 +48,7 @@ describe('createInitialState', () => {
 
     const state = createInitialState('/test', {}, [], '', false, 123, 3, 2, undefined, parsedCustomData);
 
-    expect(state.configData).toEqual({ title: 'Custom deck' });
+    expect(state.configData).toEqual({ title: 'Custom deck', mode: 'mix' });
     expect(state.startTime).toBe(123);
     expect(state.items).toHaveLength(1);
     expect(state.items[0]).toMatchObject({ task: 'Custom question?', solution: 'Custom answer.' });

@@ -16,5 +16,17 @@ export const ITEM_TYPES = {
   choice: 'choice',
   input: 'input',
 };
+export const DEFAULT_ITEM_TYPE = ITEM_TYPES.simple;
+
+export const DECK_MODES = {
+  mix: 'mix',
+  test: 'test',
+  list: 'list',
+  table: 'table',
+  search: 'search',
+  book: 'book',
+  game: 'game',
+};
+export const DEFAULT_DECK_MODE = DECK_MODES.mix;
 
 export const EMPTY_PRIVATE_FILES: PrivateFiles = { segments: new Set(), files: new Map() };

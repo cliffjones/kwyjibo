@@ -19,13 +19,15 @@ import { ratingToPercent } from '../rating/helpers/rating-to-percent';
 import { getTextSize } from './helpers/get-text-size';
 import './style.scss';
 
+const getEventTime = () => Date.now();
+
 export const Task = ({
   item,
   handleRating,
   hidden = false,
 }: {
   item: TaskItem;
-  handleRating: (rating: number, response?: string) => void;
+  handleRating: (rating: number, time: number, response?: string) => void;
   hidden?: boolean;
 }) => {
   const configData = useSelector((state: RootState) => state.kwyjibo.configData);
@@ -38,7 +40,7 @@ export const Task = ({
   const rate = (rating: number, response?: string) => {
     setRevealed(false);
     setInputValue('');
-    handleRating(rating, response);
+    handleRating(rating, getEventTime(), response);
   };
 
   return (

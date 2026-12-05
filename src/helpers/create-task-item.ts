@@ -1,6 +1,6 @@
 import type { TaskData, TaskItem } from '../types';
 import { isPlainObject } from '../utils/is-plain-object';
-import { ITEM_TYPES } from './constants';
+import { DEFAULT_ITEM_TYPE, ITEM_TYPES } from './constants';
 import { parseJson } from './parse-json';
 
 export const createTaskItem = (item: TaskData, id: number): TaskItem => {
@@ -29,7 +29,7 @@ export const createTaskItem = (item: TaskData, id: number): TaskItem => {
         ? ITEM_TYPES.choice
         : solution
           ? ITEM_TYPES.flash
-          : ITEM_TYPES.simple;
+          : DEFAULT_ITEM_TYPE;
   }
 
   /** @todo: Make use of `inputConfig` to allow different types of input. */

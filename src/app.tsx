@@ -11,9 +11,9 @@ import { decodeMosaic } from './features/mosaic/helpers/decode-mosaic';
 import { hideMosaic } from './features/mosaic/helpers/hide-mosaic';
 import { Setup } from './features/setup';
 import { Task } from './features/task';
-import { getResults } from './helpers/get-results';
 import { K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
+import { getResults } from './helpers/get-results';
 import { useScrollPosition } from './hooks/use-scroll-position';
 import { reset, respond, setCustomData, type AppDispatch, type RootState } from './store';
 import './style/index.scss';
@@ -61,12 +61,10 @@ export const App = ({ path }: { path: string }) => {
     ?.slice(`m${K_DELIMS.namespace}`.length);
   const sharedMosaicCode = mosaicCode && decodeMosaic(mosaicCode) ? mosaicCode : undefined;
 
-  const handleRating = (rating: number, response?: string) => {
+  const handleRating = (rating: number, time: number, response?: string) => {
     setLastRating(rating);
     setRatingAnimationKey((value) => value + 1);
-    // The clock is read in response to a rating event, not during render.
-    // oxlint-disable-next-line react/purity
-    setEndTime(Date.now());
+    setEndTime(time);
     dispatch(respond({ rating, response }));
   };
 
@@ -101,7 +99,11 @@ export const App = ({ path }: { path: string }) => {
         <Card
           heading={getField(configData, 'helpHeading')}
           rightToolbar={
-            <Button variant="text" title={getField(configData, 'helpCloseHint')} onClick={() => hideHelp(path, navigate)}>
+            <Button
+              variant="text"
+              title={getField(configData, 'helpCloseHint')}
+              onClick={() => hideHelp(path, navigate)}
+            >
               <Icon name="x" />
             </Button>
           }

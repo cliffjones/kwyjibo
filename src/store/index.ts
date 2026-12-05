@@ -10,6 +10,7 @@ import { loadLightMode } from './helpers/load-light-mode';
 import { loadPersistedState } from './helpers/load-persisted-state';
 import { loadProgress } from './helpers/load-progress';
 import { loadTokens } from './helpers/load-tokens';
+import { normalizeConfigData } from '../helpers/normalize-config-data';
 import { persistState } from './helpers/persist-state';
 import { saveMosaic } from './helpers/save-mosaic';
 import { saveLightMode } from './helpers/save-light-mode';
@@ -43,7 +44,11 @@ export const createAppStore = (
   if (savedState && getStorageKey(savedState.sourcePath) === getStorageKey(sourcePath)) {
     const { lightMode, ...savedAppState } = savedState;
     legacyLightMode = lightMode;
-    restoredState = { ...savedAppState, sourcePath };
+    restoredState = {
+      ...savedAppState,
+      sourcePath,
+      configData: normalizeConfigData(savedAppState.configData),
+    };
   }
   const globalLightMode = loadLightMode();
   const initialLightMode = globalLightMode ?? (typeof legacyLightMode === 'boolean' ? legacyLightMode : false);
