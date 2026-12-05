@@ -43,6 +43,30 @@ describe('createAppReducer', () => {
     expect(mastered.currentId).toBe(1);
   });
 
+  it('removes test-mode items after any rating while advancing like mix mode', () => {
+    const second = { ...item, id: 1, task: 'Second?' };
+    const initial = createInitialState('/science', { mode: 'test' }, [item, second], '', false, 1);
+    const reducer = createAppReducer(initial);
+    const firstId = initial.currentId ?? 0;
+    const nextId = firstId === 0 ? 1 : 0;
+
+    const rated = reducer(initial, respond({ rating: 1 }));
+
+    expect(rated.remainingIds).toEqual([nextId]);
+    expect(rated.currentId).toBe(nextId);
+    expect(rated.history).toHaveLength(1);
+  });
+
+  it('removes the final test-mode item on a successful rating', () => {
+    const initial = createInitialState('/science', { mode: 'test' }, [item], '', false, 1);
+    const reducer = createAppReducer(initial);
+
+    const rated = reducer(initial, respond({ rating: 5 }));
+
+    expect(rated.remainingIds).toEqual([]);
+    expect(rated.currentId).toBeNull();
+  });
+
   it('starts a new deck and preserves selected topics and history when reset completes', () => {
     const initial = createInitialState('/science', {}, [item], '', false, 1);
     const reducer = createAppReducer(initial);

@@ -1,5 +1,6 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { parseFileData } from '../../helpers/parse-file-data';
+import { DECK_MODES } from '../../helpers/constants';
 import { getNextId } from '../../utils/get-next-id';
 import { reset, respond, selectTopics, setCustomData, setScrollPosition, startDeck } from '../actions';
 import { createInitialState } from '../helpers/create-initial-state';
@@ -48,7 +49,8 @@ export const createAppReducer = (initialState: AppState) => {
         state.ratingTotal += rating - 1;
         state.ratingCount++;
 
-        const itemIsMastered = rating > 4 && currentIndex !== -1;
+        const itemIsMastered = currentIndex !== -1 &&
+          (rating > 4 || state.configData.mode === DECK_MODES.test);
         const itemIsLast = currentIndex === state.remainingIds.length - 1;
 
         if (itemIsMastered) {
@@ -60,7 +62,7 @@ export const createAppReducer = (initialState: AppState) => {
           return;
         }
 
-        if (state.configData.mode === 'list') {
+        if (state.configData.mode === DECK_MODES.list) {
           if (itemIsMastered && itemId === state.currentId) {
             state.currentId = state.remainingIds[currentIndex] ?? state.remainingIds[0];
           }
