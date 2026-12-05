@@ -515,7 +515,7 @@ describe('loadItems', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     expect(await loadItems('/remote')).toEqual([
-      { title: 'Remote' },
+      { title: 'Remote', mode: 'mix' },
       expect.objectContaining({
         topic: 'Remote',
         task: 'What is the answer?',
