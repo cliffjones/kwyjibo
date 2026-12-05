@@ -28,7 +28,7 @@
   historyHeading: 'आपकी गतिविधि',
   revealButton: 'उत्तर दिखाएँ',
   resetButton: 'रीसेट करें',
-  resetConfirmation: 'क्या आप सचमुच कार्ड रीसेट करना चाहते हैं?',
+  resetConfirmation: 'क्या आप सचमुच यह सत्र समाप्त करके डेक रीसेट करना चाहते हैं?',
   yesButton: 'हाँ',
   noButton: 'नहीं',
   ratingPrompt: 'समझ आया?',

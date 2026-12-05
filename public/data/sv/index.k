@@ -28,7 +28,7 @@
   historyHeading: 'Din aktivitet',
   revealButton: 'Visa svar',
   resetButton: 'Återställ',
-  resetConfirmation: 'Vill du verkligen återställa korten?',
+  resetConfirmation: 'Vill du verkligen avsluta den här sessionen och återställa kortleken?',
   yesButton: 'Ja',
   noButton: 'Nej',
   ratingPrompt: 'Förstod du?',

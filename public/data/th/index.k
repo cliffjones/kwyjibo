@@ -28,7 +28,7 @@
   historyHeading: 'กิจกรรมของคุณ',
   revealButton: 'แสดงคำตอบ',
   resetButton: 'รีเซ็ต',
-  resetConfirmation: 'ต้องการรีเซ็ตการ์ดจริงหรือไม่?',
+  resetConfirmation: 'ต้องการสิ้นสุดเซสชันนี้และรีเซ็ตสำรับจริงหรือไม่?',
   yesButton: 'ใช่',
   noButton: 'ไม่',
   ratingPrompt: 'เข้าใจแล้วหรือยัง?',

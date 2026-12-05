@@ -28,7 +28,7 @@
   historyHeading: 'Toimintasi',
   revealButton: 'Näytä vastaus',
   resetButton: 'Nollaa',
-  resetConfirmation: 'Haluatko varmasti nollata kortit?',
+  resetConfirmation: 'Haluatko varmasti lopettaa tämän istunnon ja nollata pakan?',
   yesButton: 'Kyllä',
   noButton: 'Ei',
   ratingPrompt: 'Selvä?',

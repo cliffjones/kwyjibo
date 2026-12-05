@@ -28,7 +28,7 @@
   historyHeading: '你的活动',
   revealButton: '显示答案',
   resetButton: '重置',
-  resetConfirmation: '确定要重置卡片吗？',
+  resetConfirmation: '确定要结束本次会话并重置卡组吗？',
   yesButton: '是',
   noButton: '否',
   ratingPrompt: '掌握了吗？',

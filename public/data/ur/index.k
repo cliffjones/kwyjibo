@@ -28,7 +28,7 @@
   historyHeading: 'آپ کی سرگرمی',
   revealButton: 'جواب دکھائیں',
   resetButton: 'دوبارہ ترتیب دیں',
-  resetConfirmation: 'کیا آپ واقعی کارڈز دوبارہ ترتیب دینا چاہتے ہیں؟',
+  resetConfirmation: 'کیا آپ واقعی یہ سیشن ختم کر کے ڈیک دوبارہ ترتیب دینا چاہتے ہیں؟',
   yesButton: 'ہاں',
   noButton: 'نہیں',
   ratingPrompt: 'سمجھ آگیا؟',

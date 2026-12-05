@@ -28,7 +28,7 @@
   historyHeading: 'Aktivitas Anda',
   revealButton: 'Tampilkan jawaban',
   resetButton: 'Atur ulang',
-  resetConfirmation: 'Yakin ingin mengatur ulang kartu?',
+  resetConfirmation: 'Yakin ingin mengakhiri sesi ini dan mengatur ulang dek?',
   yesButton: 'Ya',
   noButton: 'Tidak',
   ratingPrompt: 'Sudah paham?',

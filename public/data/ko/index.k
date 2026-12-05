@@ -29,7 +29,7 @@
   historyHeading: '내 활동',
   revealButton: '정답 보기',
   resetButton: '초기화',
-  resetConfirmation: '정말 카드를 초기화하시겠어요?',
+  resetConfirmation: '정말 이 세션을 종료하고 덱을 초기화하시겠어요?',
   yesButton: '예',
   noButton: '아니요',
   ratingPrompt: '알겠나요?',

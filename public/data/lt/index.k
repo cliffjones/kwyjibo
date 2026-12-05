@@ -29,7 +29,7 @@
   historyHeading: 'Jūsų veikla',
   revealButton: 'Rodyti atsakymą',
   resetButton: 'Atkurti',
-  resetConfirmation: 'Ar tikrai norite iš naujo nustatyti korteles?',
+  resetConfirmation: 'Ar tikrai norite baigti šią sesiją ir iš naujo nustatyti kaladę?',
   yesButton: 'Taip',
   noButton: 'Ne',
   ratingPrompt: 'Supratote?',

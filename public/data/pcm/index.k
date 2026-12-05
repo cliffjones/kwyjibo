@@ -29,7 +29,7 @@
   historyHeading: 'Wetin You Don Do',
   revealButton: 'Show answer',
   resetButton: 'Reset',
-  resetConfirmation: 'You sure say you wan reset the cards?',
+  resetConfirmation: 'You sure say you wan end this session and reset the deck?',
   yesButton: 'Yes',
   noButton: 'No',
   ratingPrompt: 'You sabi am?',

@@ -28,7 +28,7 @@
   historyHeading: 'فعالیت شما',
   revealButton: 'نمایش پاسخ',
   resetButton: 'بازنشانی',
-  resetConfirmation: 'واقعاً می‌خواهید کارت‌ها را بازنشانی کنید؟',
+  resetConfirmation: 'واقعاً می‌خواهید این نشست را پایان دهید و دسته را بازنشانی کنید؟',
   yesButton: 'بله',
   noButton: 'خیر',
   ratingPrompt: 'یاد گرفتید؟',

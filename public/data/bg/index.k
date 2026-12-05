@@ -28,7 +28,7 @@
   historyHeading: 'Вашата активност',
   revealButton: 'Покажи отговора',
   resetButton: 'Нулирай',
-  resetConfirmation: 'Наистина ли искате да нулирате картите?',
+  resetConfirmation: 'Наистина ли искате да приключите тази сесия и да нулирате тестето?',
   yesButton: 'Да',
   noButton: 'Не',
   ratingPrompt: 'Разбрахте ли?',

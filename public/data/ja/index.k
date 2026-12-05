@@ -28,7 +28,7 @@
   historyHeading: 'あなたのアクティビティ',
   revealButton: '答えを見る',
   resetButton: 'リセット',
-  resetConfirmation: '本当にカードをリセットしますか？',
+  resetConfirmation: '本当にこのセッションを終了してデッキをリセットしますか？',
   yesButton: 'はい',
   noButton: 'いいえ',
   ratingPrompt: '分かりましたか？',

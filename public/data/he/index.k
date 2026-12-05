@@ -28,7 +28,7 @@
   historyHeading: 'הפעילות שלך',
   revealButton: 'הצגת התשובה',
   resetButton: 'איפוס',
-  resetConfirmation: 'לאפס את הכרטיסיות?',
+  resetConfirmation: 'האם לסיים את ההפעלה הזו ולאפס את החפיסה?',
   yesButton: 'כן',
   noButton: 'לא',
   ratingPrompt: 'הבנתם?',

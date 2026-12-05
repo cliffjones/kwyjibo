@@ -28,7 +28,7 @@
   historyHeading: 'Vaše aktivita',
   revealButton: 'Zobrazit odpověď',
   resetButton: 'Resetovat',
-  resetConfirmation: 'Opravdu chcete kartičky resetovat?',
+  resetConfirmation: 'Opravdu chcete ukončit tuto relaci a obnovit balíček?',
   yesButton: 'Ano',
   noButton: 'Ne',
   ratingPrompt: 'Rozumíte?',

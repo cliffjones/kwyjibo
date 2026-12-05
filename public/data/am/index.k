@@ -28,7 +28,7 @@
   historyHeading: 'የእርስዎ እንቅስቃሴ',
   revealButton: 'መልሱን አሳይ',
   resetButton: 'ዳግም አስጀምር',
-  resetConfirmation: 'ካርዶቹን በእርግጥ ዳግም ማስጀመር ይፈልጋሉ፧',
+  resetConfirmation: 'ክፍለ ጊዜውን በእውነት ጨርሰው ዴኩን ዳግም ማስጀመር ይፈልጋሉ?',
   yesButton: 'አዎ',
   noButton: 'አይ',
   ratingPrompt: 'ገብቶዎታል፧',

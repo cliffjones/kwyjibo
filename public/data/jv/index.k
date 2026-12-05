@@ -29,7 +29,7 @@
   historyHeading: 'Kegiatan sampeyan',
   revealButton: 'Tampilake wangsulan',
   resetButton: 'Baleni maneh',
-  resetConfirmation: 'Apa pancen arep ngreset kertu?',
+  resetConfirmation: 'Apa pancen arep mungkasi sesi iki lan ngreset dek?',
   yesButton: 'Ya',
   noButton: 'Ora',
   ratingPrompt: 'Wis paham?',

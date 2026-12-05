@@ -28,7 +28,7 @@
   historyHeading: 'La tua attività',
   revealButton: 'Mostra',
   resetButton: 'Reimposta',
-  resetConfirmation: 'Vuoi davvero reimpostare le schede?',
+  resetConfirmation: 'Vuoi davvero terminare questa sessione e reimpostare il mazzo?',
   yesButton: 'Sì',
   noButton: 'No',
   ratingPrompt: 'Hai capito?',

@@ -29,7 +29,7 @@
   historyHeading: 'Ваша активность',
   revealButton: 'Показать ответ',
   resetButton: 'Сбросить',
-  resetConfirmation: 'Вы действительно хотите сбросить карточки?',
+  resetConfirmation: 'Вы действительно хотите завершить эту сессию и сбросить колоду?',
   yesButton: 'Да',
   noButton: 'Нет',
   ratingPrompt: 'Понятно?',

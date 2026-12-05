@@ -28,7 +28,7 @@
   historyHeading: 'Tevékenységed',
   revealButton: 'Válasz megjelenítése',
   resetButton: 'Visszaállítás',
-  resetConfirmation: 'Biztosan visszaállítja a kártyákat?',
+  resetConfirmation: 'Biztosan befejezi ezt a munkamenetet, és visszaállítja a paklit?',
   yesButton: 'Igen',
   noButton: 'Nem',
   ratingPrompt: 'Sikerült?',

@@ -28,7 +28,7 @@
   historyHeading: 'Votre activité',
   revealButton: 'Afficher la réponse',
   resetButton: 'Réinitialiser',
-  resetConfirmation: 'Voulez-vous vraiment réinitialiser les cartes ?',
+  resetConfirmation: 'Voulez-vous vraiment terminer cette session et réinitialiser le paquet ?',
   yesButton: 'Oui',
   noButton: 'Non',
   ratingPrompt: 'Vous avez compris ?',

@@ -28,7 +28,7 @@
   historyHeading: 'Ваша активност',
   revealButton: 'Прикажи одговор',
   resetButton: 'Поништи',
-  resetConfirmation: 'Заиста желите да поништите картице?',
+  resetConfirmation: 'Да ли заиста желите да завршите ову сесију и поништите шпил?',
   yesButton: 'Да',
   noButton: 'Не',
   ratingPrompt: 'Јасно?',

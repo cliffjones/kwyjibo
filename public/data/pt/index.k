@@ -29,7 +29,7 @@
   historyHeading: 'Sua atividade',
   revealButton: 'Revelar',
   resetButton: 'Reiniciar',
-  resetConfirmation: 'Tem certeza de que deseja reiniciar os cartões?',
+  resetConfirmation: 'Tem certeza de que deseja encerrar esta sessão e reiniciar o baralho?',
   yesButton: 'Sim',
   noButton: 'Não',
   ratingPrompt: 'Entendeu?',

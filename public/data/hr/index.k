@@ -28,7 +28,7 @@
   historyHeading: 'Vaša aktivnost',
   revealButton: 'Otkrij odgovor',
   resetButton: 'Ponovno postavi',
-  resetConfirmation: 'Želite li zaista ponovno postaviti kartice?',
+  resetConfirmation: 'Želite li zaista završiti ovu sesiju i ponovno postaviti špil?',
   yesButton: 'Da',
   noButton: 'Ne',
   ratingPrompt: 'Jasno?',

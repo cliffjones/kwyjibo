@@ -29,7 +29,7 @@
   historyHeading: 'Je activiteit',
   revealButton: 'Tonen',
   resetButton: 'Opnieuw instellen',
-  resetConfirmation: 'Wil je de kaarten echt opnieuw instellen?',
+  resetConfirmation: 'Wil je deze sessie echt beëindigen en het kaartspel opnieuw instellen?',
   yesButton: 'Ja',
   noButton: 'Nee',
   ratingPrompt: 'Begrepen?',

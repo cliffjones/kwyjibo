@@ -29,7 +29,7 @@
   historyHeading: 'Twoja aktywność',
   revealButton: 'Pokaż',
   resetButton: 'Resetuj',
-  resetConfirmation: 'Czy na pewno chcesz zresetować fiszki?',
+  resetConfirmation: 'Czy na pewno chcesz zakończyć tę sesję i zresetować talię?',
   yesButton: 'Tak',
   noButton: 'Nie',
   ratingPrompt: 'Wiesz już?',

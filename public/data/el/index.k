@@ -28,7 +28,7 @@
   historyHeading: 'Η δραστηριότητά σας',
   revealButton: 'Εμφάνιση απάντησης',
   resetButton: 'Επαναφορά',
-  resetConfirmation: 'Θέλετε πράγματι να επαναφέρετε τις κάρτες;',
+  resetConfirmation: 'Θέλετε πράγματι να τερματίσετε αυτή τη συνεδρία και να επαναφέρετε την τράπουλα;',
   yesButton: 'Ναι',
   noButton: 'Όχι',
   ratingPrompt: 'Το καταλάβατε;',

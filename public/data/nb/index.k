@@ -29,7 +29,7 @@
   historyHeading: 'Din aktivitet',
   revealButton: 'Vis svar',
   resetButton: 'Tilbakestill',
-  resetConfirmation: 'Vil du virkelig tilbakestille kortene?',
+  resetConfirmation: 'Vil du virkelig avslutte denne økten og tilbakestille kortstokken?',
   yesButton: 'Ja',
   noButton: 'Nei',
   ratingPrompt: 'Skjønte du det?',

@@ -28,7 +28,7 @@
   historyHeading: 'আপনার কার্যকলাপ',
   revealButton: 'উত্তর দেখুন',
   resetButton: 'রিসেট করুন',
-  resetConfirmation: 'আপনি কি সত্যিই কার্ডগুলো রিসেট করতে চান?',
+  resetConfirmation: 'আপনি কি সত্যিই এই সেশন শেষ করে ডেকটি রিসেট করতে চান?',
   yesButton: 'হ্যাঁ',
   noButton: 'না',
   ratingPrompt: 'বুঝতে পেরেছেন?',

@@ -28,7 +28,7 @@
   historyHeading: 'Via agado',
   revealButton: 'Montri',
   resetButton: 'Rekomenci',
-  resetConfirmation: 'Ĉu vere restarigi la kartojn?',
+  resetConfirmation: 'Ĉu vere fini ĉi tiun seancon kaj restarigi la kartaron?',
   yesButton: 'Jes',
   noButton: 'Ne',
   ratingPrompt: 'Ĉu vi scias?',

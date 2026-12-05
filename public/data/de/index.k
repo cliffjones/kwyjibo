@@ -28,7 +28,7 @@
   historyHeading: 'Deine Aktivitäten',
   revealButton: 'Antwort anzeigen',
   resetButton: 'Zurücksetzen',
-  resetConfirmation: 'Möchtest du die Karten wirklich zurücksetzen?',
+  resetConfirmation: 'Möchtest du diese Sitzung wirklich beenden und das Deck zurücksetzen?',
   yesButton: 'Ja',
   noButton: 'Nein',
   ratingPrompt: 'Gewusst?',

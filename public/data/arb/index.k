@@ -28,7 +28,7 @@
   historyHeading: 'نشاطك',
   revealButton: 'أظهر الإجابة',
   resetButton: 'إعادة الضبط',
-  resetConfirmation: 'هل تريد حقًا إعادة ضبط البطاقات؟',
+  resetConfirmation: 'هل تريد حقًا إنهاء هذه الجلسة وإعادة ضبط الرزمة؟',
   yesButton: 'نعم',
   noButton: 'لا',
   ratingPrompt: 'هل أتقنتها؟',

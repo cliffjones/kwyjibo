@@ -29,7 +29,7 @@
   historyHeading: 'Activitatea ta',
   revealButton: 'Arată răspunsul',
   resetButton: 'Resetează',
-  resetConfirmation: 'Sigur doriți să resetați cartonașele?',
+  resetConfirmation: 'Sigur doriți să încheiați această sesiune și să resetați pachetul?',
   yesButton: 'Da',
   noButton: 'Nu',
   ratingPrompt: 'Ați înțeles?',

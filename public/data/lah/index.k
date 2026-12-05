@@ -29,7 +29,7 @@
   historyHeading: 'تہاڈی سرگرمی',
   revealButton: 'جواب وکھاؤ',
   resetButton: 'دوبارہ سیٹ کرو',
-  resetConfirmation: 'کی تسی واقعی کارڈ دوبارہ سیٹ کرنا چاہندے او؟',
+  resetConfirmation: 'کی تسی واقعی ایہ سیشن ختم کر کے ڈیک دوبارہ سیٹ کرنا چاہندے او؟',
   yesButton: 'ہاں',
   noButton: 'نئیں',
   ratingPrompt: 'سمجھ آ گئی؟',

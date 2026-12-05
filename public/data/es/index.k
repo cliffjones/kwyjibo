@@ -28,7 +28,7 @@
   historyHeading: 'Tu actividad',
   revealButton: 'Revelar',
   resetButton: 'Reiniciar',
-  resetConfirmation: '¿De verdad quieres restablecer las tarjetas?',
+  resetConfirmation: '¿De verdad quieres terminar esta sesión y restablecer el mazo?',
   yesButton: 'Sí',
   noButton: 'No',
   ratingPrompt: '¿Resuelto?',

@@ -28,7 +28,7 @@
   historyHeading: 'Ваша активність',
   revealButton: 'Показати відповідь',
   resetButton: 'Скинути',
-  resetConfirmation: 'Справді скинути картки?',
+  resetConfirmation: 'Справді завершити цей сеанс і скинути колоду?',
   yesButton: 'Так',
   noButton: 'Ні',
   ratingPrompt: 'Зрозуміло?',

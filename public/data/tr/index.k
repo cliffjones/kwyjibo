@@ -28,7 +28,7 @@
   historyHeading: 'Etkinliğiniz',
   revealButton: 'Göster',
   resetButton: 'Sıfırla',
-  resetConfirmation: 'Kartları gerçekten sıfırlamak istiyor musunuz?',
+  resetConfirmation: 'Bu oturumu sonlandırıp desteyi sıfırlamak istediğinizden emin misiniz?',
   yesButton: 'Evet',
   noButton: 'Hayır',
   ratingPrompt: 'Anladınız mı?',

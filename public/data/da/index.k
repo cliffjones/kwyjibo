@@ -28,7 +28,7 @@
   historyHeading: 'Din aktivitet',
   revealButton: 'Vis svar',
   resetButton: 'Nulstil',
-  resetConfirmation: 'Vil du virkelig nulstille kortene?',
+  resetConfirmation: 'Vil du virkelig afslutte denne session og nulstille sættet?',
   yesButton: 'Ja',
   noButton: 'Nej',
   ratingPrompt: 'Forstået?',

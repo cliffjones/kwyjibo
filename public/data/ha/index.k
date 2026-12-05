@@ -28,7 +28,7 @@
   historyHeading: 'Ayyukanku',
   revealButton: 'Nuna amsa',
   resetButton: 'Sake saitawa',
-  resetConfirmation: 'Kana son sake saita katunan da gaske?',
+  resetConfirmation: 'Kana son kawo ƙarshen wannan zaman da sake saita dandalin da gaske?',
   yesButton: 'Eh',
   noButton: 'A’a',
   ratingPrompt: 'Ka gane?',

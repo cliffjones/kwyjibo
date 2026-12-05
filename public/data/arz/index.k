@@ -28,7 +28,7 @@
   historyHeading: 'نشاطك',
   revealButton: 'ورّيني الإجابة',
   resetButton: 'إعادة ضبط',
-  resetConfirmation: 'متأكد إنك عايز تعيد ضبط الكروت؟',
+  resetConfirmation: 'متأكد إنك عايز تخلص الجلسة دي وتعيد ضبط الرزمة؟',
   yesButton: 'أيوه',
   noButton: 'لأ',
   ratingPrompt: 'عرفتها؟',

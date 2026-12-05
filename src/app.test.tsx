@@ -117,7 +117,7 @@ describe('App', () => {
     renderApp('/test', store);
 
     fireEvent.click(screen.getByTitle('Reset'));
-    expect(screen.getByText('Really reset the cards?')).toBeInTheDocument();
+    expect(screen.getByText('Really end this session and reset the deck?')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Yes' }));
     expect(await screen.findByText('What Do You Want to Work On Today?')).toBeInTheDocument();
@@ -146,7 +146,7 @@ describe('App', () => {
     fireEvent.click(screen.getByTitle('Reset'));
     fireEvent.click(screen.getByRole('button', { name: 'Yes' }));
 
-    await waitFor(() => expect(screen.getByText('Really reset the cards?')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Really end this session and reset the deck?')).toBeInTheDocument());
     expect(store.getState().kwyjibo.initializing).toBe(false);
   });
 
@@ -348,10 +348,10 @@ describe('App', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Reveal' }));
     fireEvent.click(screen.getByTitle('Reset'));
-    expect(screen.getByText('Really reset the cards?')).toBeInTheDocument();
+    expect(screen.getByText('Really end this session and reset the deck?')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'No' }));
-    expect(screen.queryByText('Really reset the cards?')).not.toBeInTheDocument();
+    expect(screen.queryByText('Really end this session and reset the deck?')).not.toBeInTheDocument();
     expect(screen.getByText('Question one?')).toBeInTheDocument();
     expect(screen.getByText('Answer one.')).toBeInTheDocument();
   });

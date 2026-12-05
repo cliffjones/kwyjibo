@@ -54,7 +54,7 @@ export const LANG = {
   historyHeading: 'Your Activity',
   revealButton: 'Reveal',
   resetButton: 'Reset',
-  resetConfirmation: 'Really reset the cards?',
+  resetConfirmation: 'Really end this session and reset the deck?',
   yesButton: 'Yes',
   noButton: 'No',
   ratingPrompt: 'Got it?',

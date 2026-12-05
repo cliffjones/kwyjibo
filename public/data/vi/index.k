@@ -28,7 +28,7 @@
   historyHeading: 'Hoạt động của bạn',
   revealButton: 'Hiện đáp án',
   resetButton: 'Đặt lại',
-  resetConfirmation: 'Bạn có chắc muốn đặt lại các thẻ không?',
+  resetConfirmation: 'Bạn có chắc muốn kết thúc phiên này và đặt lại bộ thẻ không?',
   yesButton: 'Có',
   noButton: 'Không',
   ratingPrompt: 'Đã hiểu chưa?',

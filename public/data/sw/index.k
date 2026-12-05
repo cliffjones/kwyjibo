@@ -28,7 +28,7 @@
   historyHeading: 'Shughuli zako',
   revealButton: 'Onyesha jibu',
   resetButton: 'Weka upya',
-  resetConfirmation: 'Una uhakika unataka kuweka upya kadi?',
+  resetConfirmation: 'Una uhakika unataka kumaliza kipindi hiki na kuweka upya deki?',
   yesButton: 'Ndiyo',
   noButton: 'Hapana',
   ratingPrompt: 'Umeelewa?',
