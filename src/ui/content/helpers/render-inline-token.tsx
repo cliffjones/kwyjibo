@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Audio } from '../../audio';
 import { Image } from '../../image';
 import { Link } from '../../link';
 import { Video } from '../../video';
@@ -16,19 +17,34 @@ const isYouTubeUrl = (url: string): boolean => {
   }
 };
 
+const isSoundCloudUrl = (url: string): boolean => {
+  try {
+    const host = new URL(url, window.location.href).hostname.toLowerCase();
+    return host === 'soundcloud.com' || host === 'w.soundcloud.com';
+  } catch {
+    return false;
+  }
+};
+
 // Renders one parsed inline token as its corresponding element.
 export const renderInlineToken = (token: InlineToken, key: number): ReactNode => {
   if (token.type === 'image') {
-    return isYouTubeUrl(token.url)
-      ? <Video key={key} src={token.url} alt={token.text || undefined} />
-      : <Image key={key} src={token.url} alt={token.text} />;
+    if (isYouTubeUrl(token.url)) {
+      return <Video key={key} src={token.url} alt={token.text || undefined} />;
+    }
+    if (isSoundCloudUrl(token.url)) {
+      return <Audio key={key} src={token.url} alt={token.text || undefined} />;
+    }
+    return <Image key={key} src={token.url} alt={token.text} />;
   }
 
   if (token.type === 'link') {
     const children = token.image
       ? isYouTubeUrl(token.image.url)
         ? <Video src={token.image.url} alt={token.image.text || undefined} />
-        : <Image src={token.image.url} alt={token.image.text} />
+        : isSoundCloudUrl(token.image.url)
+          ? <Audio src={token.image.url} alt={token.image.text || undefined} />
+          : <Image src={token.image.url} alt={token.image.text} />
       : renderText(token.text);
     return (
       <Link key={key} href={token.url} title={token.title} aria-label={token.image?.text || undefined}>

@@ -91,6 +91,27 @@ describe('Content', () => {
     expect(screen.getByRole('img', { name: 'Logo' })).toBeInTheDocument();
   });
 
+  it('renders SoundCloud player and share links as audio', () => {
+    render(
+      <Content
+        text={
+          '![Embed](https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/example) ' +
+          '![Share](https://soundcloud.com/artist/track?si=tracking)'
+        }
+      />,
+    );
+
+    expect(screen.getAllByTitle(/Embed|Share/)).toHaveLength(2);
+    expect(screen.getByTitle('Share')).toHaveAttribute('src', expect.stringContaining('w.soundcloud.com/player/'));
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
+  it('does not route SoundCloud short links as audio', () => {
+    render(<Content text="![Short](https://on.soundcloud.com/example)" />);
+
+    expect(screen.getByRole('img', { name: 'Short' })).toBeInTheDocument();
+  });
+
   it('leaves unsafe or malformed Markdown-style links as text', () => {
     render(<Content text="[unsafe](javascript:alert(1)) [unfinished](https://example.com" />);
 
