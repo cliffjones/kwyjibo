@@ -15,7 +15,7 @@ import type { GraphOptions } from './types';
 Chart.register(LineController, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
 export const History = () => {
-  const configData = useSelector((state: RootState) => state.kwyjibo.configData);
+  const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const history = useSelector((state: RootState) => state.kwyjibo.history);
   const lightMode = useSelector((state: RootState) => state.lightMode);
 
@@ -72,12 +72,12 @@ export const History = () => {
   const legendSize = new Set(data.datasets.map((dataset) => dataset.label)).size;
 
   return (
-    <Card heading={getField(configData, 'historyHeading')}>
+    <Card heading={getField(deckConfig, 'historyHeading')}>
       <div
         className="history-chart"
         style={{ height: CHART_HEIGHT + CHART_HEIGHT_INCREMENT * legendSize }}
         role="img"
-        aria-label={getField(configData, 'historyHeading')}
+        aria-label={getField(deckConfig, 'historyHeading')}
       >
         <Line data={data} options={options} />
       </div>

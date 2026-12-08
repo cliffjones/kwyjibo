@@ -2,14 +2,14 @@ import { createInitialState } from './create-initial-state';
 
 describe('createInitialState', () => {
   it('preserves loaded config data in app state', () => {
-    const configData = {
+    const deckConfig = {
       homeMessage: 'Home',
       startButton: 'Begin',
       ratingLabel5: 'Excellent',
       resultsMessage: 'Results',
     };
 
-    expect(createInitialState('/test', configData).configData).toEqual({ ...configData, mode: 'mix' });
+    expect(createInitialState('/test', deckConfig).deckConfig).toEqual({ ...deckConfig, mode: 'mix' });
   });
 
   it('sorts loaded items and assigns stable ids', () => {
@@ -48,7 +48,7 @@ describe('createInitialState', () => {
 
     const state = createInitialState('/test', {}, [], '', false, 123, 3, 2, undefined, parsedCustomData);
 
-    expect(state.configData).toEqual({ title: 'Custom deck', mode: 'mix' });
+    expect(state.deckConfig).toEqual({ title: 'Custom deck', mode: 'mix' });
     expect(state.startTime).toBe(123);
     expect(state.items).toHaveLength(1);
     expect(state.items[0]).toMatchObject({ task: 'Custom question?', solution: 'Custom answer.' });
@@ -56,7 +56,7 @@ describe('createInitialState', () => {
   });
 
   it('enables binary mode automatically for book decks', () => {
-    expect(createInitialState('/book', { mode: 'book' }).configData).toMatchObject({
+    expect(createInitialState('/book', { mode: 'book' }).deckConfig).toMatchObject({
       mode: 'book',
       binary: true,
     });
@@ -65,16 +65,42 @@ describe('createInitialState', () => {
   it.each(['list', 'table', 'search', 'book', 'game'])('deterministically sorts %s mode items', (mode) => {
     const state = createInitialState('/ordered', { mode }, [
       {
-        id: 0, type: 'task', topic: 'Zulu', task: 'Last', solution: '', responses: [], rating: 0,
+        id: 0,
+        type: 'task',
+        topic: 'Zulu',
+        task: 'Last',
+        solution: '',
+        responses: [],
+        rating: 0,
       },
       {
-        id: 1, type: 'task', topic: 'Beta', task: 'Third', solution: '', responses: [], rating: 0, order: 2,
+        id: 1,
+        type: 'task',
+        topic: 'Beta',
+        task: 'Third',
+        solution: '',
+        responses: [],
+        rating: 0,
+        order: 2,
       },
       {
-        id: 2, type: 'task', topic: 'Alpha', task: 'Second', solution: '', responses: [], rating: 0, order: 1,
+        id: 2,
+        type: 'task',
+        topic: 'Alpha',
+        task: 'Second',
+        solution: '',
+        responses: [],
+        rating: 0,
+        order: 1,
       },
       {
-        id: 3, type: 'task', topic: 'Alpha', task: 'First', solution: '', responses: [], rating: 0,
+        id: 3,
+        type: 'task',
+        topic: 'Alpha',
+        task: 'First',
+        solution: '',
+        responses: [],
+        rating: 0,
       },
     ]);
 

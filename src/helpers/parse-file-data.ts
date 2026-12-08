@@ -1,25 +1,25 @@
-import type { ConfigData, ResponseData, TaskData } from '../types';
+import type { DeckConfig, ResponseData, TaskData } from '../types';
 import { extractLineConfig } from '../ui/content/helpers/extract-line-config';
+import { isPlainObject } from '../utils/is-plain-object';
 import { K_DELIMS } from './constants';
 import { extractResponseConfig } from './extract-response-config';
-import { isConfigData } from './is-config-data';
+import { isDeckConfig } from './is-deck-config';
 import { isTaskData } from './is-task-data';
 import { normalizeDataText } from './normalize-data-text';
 import { parseJson } from './parse-json';
 import { trimDataText } from './trim-data-text';
-import { isPlainObject } from '../utils/is-plain-object';
 
 // Parses a K-format data string into a configuration object and an array of task objects.
-export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
+export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
   let newData = trimDataText(data);
-  let configData: ConfigData = {};
+  let deckConfig: DeckConfig = {};
 
   // If the data looks like a JSON array, treat it as such.
   if (newData.startsWith('[')) {
     const parsedData = parseJson(newData);
     if (Array.isArray(parsedData) && parsedData.length) {
-      if (isConfigData(parsedData[0])) {
-        configData = parsedData.shift();
+      if (isDeckConfig(parsedData[0])) {
+        deckConfig = parsedData.shift();
       }
       const taskData = parsedData.map((item) => {
         if (!isPlainObject(item) || !Array.isArray(item.responses)) {
@@ -39,7 +39,7 @@ export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
         };
       });
       if (taskData.every(isTaskData)) {
-        return [configData, ...taskData];
+        return [deckConfig, ...taskData];
       }
     }
   }
@@ -49,8 +49,8 @@ export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
     const closingPos = /\}(?:[ \t]*)(?=\r?$)/m.exec(newData)?.index ?? -1;
     if (closingPos > 0) {
       const parsedObject = parseJson(newData.slice(0, closingPos + 1));
-      if (isConfigData(parsedObject)) {
-        configData = parsedObject;
+      if (isDeckConfig(parsedObject)) {
+        deckConfig = parsedObject;
         newData = trimDataText(newData.slice(closingPos + 1));
       }
     }
@@ -108,5 +108,5 @@ export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
     }
   });
 
-  return [configData, ...items];
+  return [deckConfig, ...items];
 };

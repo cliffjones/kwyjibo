@@ -1,8 +1,8 @@
-import { isConfigData } from '../../helpers/is-config-data';
-import { isHistoryItem } from './is-history-item';
+import { isDeckConfig } from '../../helpers/is-deck-config';
 import { isPlainObject } from '../../utils/is-plain-object';
-import { isTaskItem } from './is-task-item';
 import type { AppState } from '../types';
+import { isHistoryItem } from './is-history-item';
+import { isTaskItem } from './is-task-item';
 
 export const isAppState = (value: unknown): value is AppState => {
   if (!isPlainObject(value)) {
@@ -14,7 +14,7 @@ export const isAppState = (value: unknown): value is AppState => {
     return false;
   }
 
-  if (!isConfigData(state.configData)) {
+  if (!isDeckConfig(state.deckConfig)) {
     return false;
   }
 

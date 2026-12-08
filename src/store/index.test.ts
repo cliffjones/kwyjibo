@@ -1,9 +1,9 @@
 import { ITEM_TYPES } from '../helpers/constants';
 import * as dataModule from '../helpers/load-items';
+import { respond, setCustomData, setLightMode, setMosaicTile, startDeck } from './actions';
 import { createInitialState } from './helpers/create-initial-state';
 import { getStorageKey } from './helpers/get-storage-key';
 import { createAppStore } from './index';
-import { respond, setCustomData, setLightMode, setMosaicTile, startDeck } from './actions';
 
 describe('app store', () => {
   beforeEach(() => {
@@ -15,7 +15,7 @@ describe('app store', () => {
       'kwyjibo',
       JSON.stringify({
         sourcePath: '/science',
-        configData: {},
+        deckConfig: {},
         items: [],
         customData: 'legacy shared deck',
         lightMode: false,
@@ -477,7 +477,7 @@ describe('app store', () => {
       'kwyjibo:test',
       JSON.stringify({
         sourcePath: '/test',
-        configData: { title: 'Saved state' },
+        deckConfig: { title: 'Saved state' },
         items: [],
         customData: '',
         lightMode: false,
@@ -511,7 +511,7 @@ describe('app store', () => {
 
     expect(loadItemsSpy).not.toHaveBeenCalled();
     expect(store.getState().kwyjibo).toMatchObject({
-      configData: { title: 'Fresh' },
+      deckConfig: { title: 'Fresh' },
       items: [expect.objectContaining({ task: 'New?' })],
       customData: 'Saved custom data',
       initializing: true,

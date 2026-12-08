@@ -1,8 +1,8 @@
 import { DECK_MODES } from '../../helpers/constants';
 import { createTaskItem } from '../../helpers/create-task-item';
-import { normalizeConfigData } from '../../helpers/normalize-config-data';
+import { normalizeDeckConfig } from '../../helpers/normalize-deck-config';
 import { parseFileData } from '../../helpers/parse-file-data';
-import type { ConfigData, HistoryItem, TaskData, TaskItem } from '../../types';
+import type { DeckConfig, HistoryItem, TaskData, TaskItem } from '../../types';
 import type { AppState } from '../types';
 import { sortItems } from './sort-items';
 import { sortItemsByOrder } from './sort-items-by-order';
@@ -10,7 +10,7 @@ import { sortItemsByOrder } from './sort-items-by-order';
 // Creates the initial app state, optionally using a set of loaded items and custom data.
 export const createInitialState = (
   sourcePath = '/',
-  configData: ConfigData = {},
+  deckConfig: DeckConfig = {},
   loadedItems: TaskItem[] = [],
   customData = '',
   initializing = true,
@@ -18,27 +18,27 @@ export const createInitialState = (
   ratingTotal = 0,
   ratingCount = 0,
   resolvedCustomData?: string,
-  parsedCustomData?: [ConfigData, ...TaskData[]],
+  parsedCustomData?: [DeckConfig, ...TaskData[]],
   history: HistoryItem[] = [],
 ): AppState => {
-  const normalizedConfig = normalizeConfigData({ ...configData });
+  const normalizedConfig = normalizeDeckConfig({ ...deckConfig });
   const shuffled = normalizedConfig.mode === DECK_MODES.mix || normalizedConfig.mode === DECK_MODES.test;
   const items: TaskItem[] = loadedItems.map((item) => ({
     ...item,
     rating: shuffled && item.order != null ? item.order / Number.MAX_SAFE_INTEGER : item.rating,
   }));
-  let customConfigData: ConfigData = {};
+  let customDeckConfig: DeckConfig = {};
 
   if (!initializing) {
     const customDataText = resolvedCustomData || customData;
     const [customConfig, ...customItems] = parsedCustomData ?? parseFileData(customDataText);
-    customConfigData = customConfig;
+    customDeckConfig = customConfig;
 
     // Assign custom card IDs after the loaded cards so both sets can share a single state.
     items.push(...customItems.map((item, index) => createTaskItem(item, items.length + index, shuffled)));
   }
 
-  const finalConfig = normalizeConfigData({ ...configData, ...customConfigData });
+  const finalConfig = normalizeDeckConfig({ ...deckConfig, ...customDeckConfig });
   const finalShuffled = finalConfig.mode === DECK_MODES.mix || finalConfig.mode === DECK_MODES.test;
   if (finalShuffled) {
     items.forEach((item) => {
@@ -61,7 +61,7 @@ export const createInitialState = (
   const ids = items.map(({ id }) => id);
 
   return {
-    configData: finalConfig,
+    deckConfig: finalConfig,
     items,
     customData,
     resolvedCustomData,

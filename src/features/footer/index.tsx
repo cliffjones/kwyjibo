@@ -8,14 +8,14 @@ import { Link } from '../../ui/link';
 import './style.scss';
 
 export const Footer = () => {
-  const configData = useSelector((state: RootState) => state.kwyjibo.configData);
+  const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
 
-  const footerContent = getField(configData, 'byline').replace(PLACEHOLDER_PATTERN, '[Cliff Jones Jr.‎](/)');
+  const footerContent = getField(deckConfig, 'byline').replace(PLACEHOLDER_PATTERN, '[Cliff Jones Jr.‎](/)');
 
   return (
     <footer className="footer">
       <Content text={footerContent} />
-      <Link href="https://ko-fi.com/cliff" title={getField(configData, 'donationMessage')}>
+      <Link href="https://ko-fi.com/cliff" title={getField(deckConfig, 'donationMessage')}>
         <Icon name="heart" />
       </Link>
     </footer>

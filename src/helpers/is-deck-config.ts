@@ -1,7 +1,7 @@
+import type { DeckConfig } from '../types';
 import { isPlainObject } from '../utils/is-plain-object';
-import type { ConfigData } from '../types';
 
-export const isConfigData = (value: unknown): value is ConfigData => {
+export const isDeckConfig = (value: unknown): value is DeckConfig => {
   if (!isPlainObject(value)) {
     return false;
   }

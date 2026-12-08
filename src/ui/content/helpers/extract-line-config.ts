@@ -1,9 +1,9 @@
-import { isLineConfigData } from './is-line-config-data';
 import { parseJson } from '../../../helpers/parse-json';
-import { LineConfigData } from '../types';
 import { toOrder } from '../../../utils/to-order';
+import { LineConfig } from '../types';
+import { isLineConfig } from './is-line-config';
 
-export const extractLineConfig = (text: string): { config: LineConfigData | null; content: string } => {
+export const extractLineConfig = (text: string): { config: LineConfig | null; content: string } => {
   const basicOutput = { config: null, content: text };
   if (!text.startsWith('{')) {
     return basicOutput;
@@ -15,7 +15,7 @@ export const extractLineConfig = (text: string): { config: LineConfigData | null
   }
 
   const config = parseJson(text.slice(0, suffixPosition + 1));
-  if (!isLineConfigData(config)) {
+  if (!isLineConfig(config)) {
     return basicOutput;
   }
 

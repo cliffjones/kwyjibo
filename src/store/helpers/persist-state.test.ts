@@ -10,7 +10,7 @@ vi.mock('../../ui/message/helpers/show-alert', () => ({
 describe('persistState', () => {
   const createState = () => ({
     sourcePath: '/science',
-    configData: {
+    deckConfig: {
       title: 'Science',
       homeMessage: 'Home',
       lightModeMessage: 'Change theme',
@@ -82,7 +82,7 @@ describe('persistState', () => {
 
     persistState({
       ...createState(),
-      configData: { unableToSaveAppStateMessage: 'State save failed.' },
+      deckConfig: { unableToSaveAppStateMessage: 'State save failed.' },
     });
 
     expect(showAlert).toHaveBeenCalledWith('State save failed.   Error: disk full');

@@ -72,7 +72,7 @@ describe('createAppReducer', () => {
     const initial = createInitialState('/book', { mode: 'book' }, [item, second], '', false, 1);
     const reducer = createAppReducer(initial);
 
-    expect(initial.configData.binary).toBe(true);
+    expect(initial.deckConfig.binary).toBe(true);
     expect(initial.items.map(({ task }) => task)).toEqual(['Question?', 'Second?']);
 
     const rated = reducer(initial, respond({ itemId: 1, rating: 5 }));
@@ -85,7 +85,7 @@ describe('createAppReducer', () => {
     const initial = createInitialState('/game', { mode: 'game' }, [item, second, third], '', false, 1);
     const reducer = createAppReducer(initial);
 
-    expect(initial.configData.binary).toBe(true);
+    expect(initial.deckConfig.binary).toBe(true);
     const rated = reducer(initial, respond({ rating: 5 }));
 
     expect(rated.remainingIds).toEqual([1, 2]);

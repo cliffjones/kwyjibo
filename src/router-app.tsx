@@ -10,7 +10,7 @@ import { normalizeSectionPath } from './helpers/normalize-section-path';
 import { createAppStore, type AppStore } from './store';
 import { loadTokens } from './store/helpers/load-tokens';
 import { saveTokens } from './store/helpers/save-tokens';
-import type { ConfigData, TaskItem } from './types';
+import type { DeckConfig, TaskItem } from './types';
 import { showAlert } from './ui/message/helpers/show-alert';
 
 type RouteLoad = { path: string; store: AppStore } | { path: string; error: Error };
@@ -19,9 +19,13 @@ export const RouterApp = () => {
   const { pathname: path } = useLocation();
   const navigate = useNavigate();
   const sectionPath = normalizeSectionPath(lowercaseDeckPath(path));
-  const dataPath = sectionPath.split('/').filter((segment) => segment !== HELP_PATH).join('/') || '/';
+  const dataPath =
+    sectionPath
+      .split('/')
+      .filter((segment) => segment !== HELP_PATH)
+      .join('/') || '/';
   const [routeLoad, setRouteLoad] = useState<RouteLoad | null>(null);
-  const pendingLoad = useRef<{ key: string; promise: Promise<[ConfigData, ...TaskItem[]]> } | null>(null);
+  const pendingLoad = useRef<{ key: string; promise: Promise<[DeckConfig, ...TaskItem[]]> } | null>(null);
 
   useEffect(() => {
     const routeTokens: string[] = [];
@@ -69,11 +73,11 @@ export const RouterApp = () => {
       .then((data) => {
         // A route change makes this request stale, so don't replace the active route with this result.
         if (!canceled) {
-          const [configData, ...items] = data;
-          const language = configData.language ?? DEFAULT_LANG;
+          const [deckConfig, ...items] = data;
+          const language = deckConfig.language ?? DEFAULT_LANG;
           document.documentElement.lang = language;
           document.documentElement.dir = RTL_LANGS.includes(language) ? 'rtl' : 'ltr';
-          setRouteLoad({ path: dataPath, store: createAppStore(dataPath, configData, items, tokens) });
+          setRouteLoad({ path: dataPath, store: createAppStore(dataPath, deckConfig, items, tokens) });
         }
       })
       .catch((error: unknown) => {

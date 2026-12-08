@@ -1,12 +1,12 @@
+import type { DeckConfig, TaskData } from '../types';
 import { isValidUrl } from '../utils/is-valid-url';
 import { loadRemoteData } from './load-remote-data';
-import type { ConfigData, TaskData } from '../types';
 
 // Expands any remote data references within a group of task items, merging their config data into a single object.
-export const expandRemoteItems = async (group: [ConfigData, ...TaskData[]]): Promise<[ConfigData, ...TaskData[]]> => {
+export const expandRemoteItems = async (group: [DeckConfig, ...TaskData[]]): Promise<[DeckConfig, ...TaskData[]]> => {
   const [groupConfig, ...items] = group;
   const expandedItems: TaskData[] = [];
-  let configData = groupConfig;
+  let deckConfig = groupConfig;
 
   for (const item of items) {
     if (item.task && item.solution === '' && isValidUrl(item.task)) {
@@ -16,7 +16,7 @@ export const expandRemoteItems = async (group: [ConfigData, ...TaskData[]]): Pro
       }
 
       const [remoteConfig, ...remoteItems] = remoteData;
-      configData = { ...configData, ...remoteConfig };
+      deckConfig = { ...deckConfig, ...remoteConfig };
       expandedItems.push(...remoteItems);
       continue;
     }
@@ -24,5 +24,5 @@ export const expandRemoteItems = async (group: [ConfigData, ...TaskData[]]): Pro
     expandedItems.push(item);
   }
 
-  return [configData, ...expandedItems];
+  return [deckConfig, ...expandedItems];
 };

@@ -1,6 +1,6 @@
 import { createAction, createAsyncThunk } from '@reduxjs/toolkit';
 import { loadItems } from '../helpers/load-items';
-import type { ConfigData, TaskData } from '../types';
+import type { DeckConfig, TaskData } from '../types';
 import { loadTokens } from './helpers/load-tokens';
 
 export const selectTopics = createAction<string[]>('kwyjibo/selectTopics');
@@ -13,7 +13,7 @@ export const startDeck = createAction<
   | {
       customData: string;
       resolvedCustomData?: string;
-      parsedCustomData?: [ConfigData, ...TaskData[]];
+      parsedCustomData?: [DeckConfig, ...TaskData[]];
     }
   | undefined
 >('kwyjibo/startDeck');

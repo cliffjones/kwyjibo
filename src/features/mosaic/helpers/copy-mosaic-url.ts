@@ -1,23 +1,23 @@
-import { showAlert } from '../../../ui/message/helpers/show-alert';
 import { getField } from '../../../helpers/get-field';
-import type { ConfigData } from '../../../types';
+import type { DeckConfig } from '../../../types';
+import { showAlert } from '../../../ui/message/helpers/show-alert';
 import { showMessage } from '../../../ui/message/helpers/show-message';
 import { createMosaicUrl } from './create-mosaic-url';
 
 export const copyMosaicUrl = async (
   tiles: Record<string, string>,
   href = window.location.href,
-  configData: ConfigData = {},
+  deckConfig: DeckConfig = {},
 ) => {
   if (!navigator.clipboard?.writeText) {
-    showAlert(getField(configData, 'clipboardUnavailableMessage'));
+    showAlert(getField(deckConfig, 'clipboardUnavailableMessage'));
     return;
   }
 
   try {
     await navigator.clipboard.writeText(createMosaicUrl(tiles, href));
-    showMessage(getField(configData, 'mosaicUrlCopiedMessage'));
+    showMessage(getField(deckConfig, 'mosaicUrlCopiedMessage'));
   } catch {
-    showAlert(getField(configData, 'clipboardUnavailableMessage'));
+    showAlert(getField(deckConfig, 'clipboardUnavailableMessage'));
   }
 };

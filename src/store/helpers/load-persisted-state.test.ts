@@ -4,7 +4,7 @@ import { loadPersistedState } from './load-persisted-state';
 
 const createState = () => ({
   sourcePath: '/science',
-  configData: {
+  deckConfig: {
     title: 'Science',
     homeMessage: 'Home',
     lightModeMessage: 'Change theme',

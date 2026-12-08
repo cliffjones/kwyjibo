@@ -1,10 +1,10 @@
 import { DEFAULT_PATH, FILE_EXTENSION, LANG, PLACEHOLDER_PATTERN } from '../constants';
-import type { ConfigData, TaskData, TaskItem } from '../types';
+import type { DeckConfig, TaskData, TaskItem } from '../types';
 import { showAlert } from '../ui/message/helpers/show-alert';
 import { DATA_PATH, K_DELIMS } from './constants';
 import { createTaskItem } from './create-task-item';
 import { expandRemoteItems } from './expand-remote-items';
-import { isConfigData } from './is-config-data';
+import { isDeckConfig } from './is-deck-config';
 import { isTaskData } from './is-task-data';
 import { loadCachedDeckText } from './load-cached-deck-text';
 import { parseFileData } from './parse-file-data';
@@ -13,7 +13,7 @@ import { resolvePrivateFiles } from './resolve-private-files';
 import { validatePathSegment } from './validate-path-segment';
 
 // Loads files corresponding to path segments, returning the combined config data and task items.
-export const loadItems = async (path = '/', tokens: string[] = []): Promise<[ConfigData, ...TaskItem[]]> => {
+export const loadItems = async (path = '/', tokens: string[] = []): Promise<[DeckConfig, ...TaskItem[]]> => {
   // Each route segment should name a data file.
   const pathSegments = path.split('/').filter(Boolean);
   const explicitNamespaces = new Set(
@@ -54,7 +54,7 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
   // Process each public file before its authorized private counterpart.
   const fileGroups = await Promise.all(
     candidateFiles.map(async (file) => {
-      const groups: [ConfigData, ...TaskData[]][] = [];
+      const groups: [DeckConfig, ...TaskData[]][] = [];
       const response = await loadCachedDeckText(`${DATA_PATH}${file.split('/').map(encodeURIComponent).join('/')}`, {
         cache: 'no-store',
       });
@@ -77,15 +77,18 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
   const itemGroups = fileGroups.flat();
 
   // Pull the config data off the front of each data set, and flatten it into a single object.
-  let configData: ConfigData = {};
+  let deckConfig: DeckConfig = {};
   itemGroups.forEach((group) => {
-    if (!isConfigData(group?.[0])) {
+    if (!isDeckConfig(group?.[0])) {
       return;
     }
-    configData = { ...configData, ...group.shift() };
+    deckConfig = { ...deckConfig, ...group.shift() };
   });
 
-  const items: TaskItem[] = itemGroups.flat().filter(isTaskData).map((item, index) => createTaskItem(item, index));
+  const items: TaskItem[] = itemGroups
+    .flat()
+    .filter(isTaskData)
+    .map((item, index) => createTaskItem(item, index));
 
-  return [configData, ...items];
+  return [deckConfig, ...items];
 };

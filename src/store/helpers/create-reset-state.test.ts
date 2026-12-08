@@ -14,7 +14,7 @@ describe('createResetState', () => {
 
     expect(reset).toMatchObject({
       sourcePath: '/new',
-      configData: { title: 'New' },
+      deckConfig: { title: 'New' },
       items: [expect.objectContaining({ task: 'New' })],
       customData: 'Custom',
       resolvedCustomData: 'Resolved',

@@ -5,7 +5,7 @@ import { isAppState } from './is-app-state';
 describe('isAppState', () => {
   const createState = (): AppState => ({
     sourcePath: '/science',
-    configData: { title: 'Science' },
+    deckConfig: { title: 'Science' },
     items: [
       {
         id: 1,

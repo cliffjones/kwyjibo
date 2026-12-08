@@ -1,4 +1,4 @@
-export type LineConfigData = {
+export type LineConfig = {
   left?: boolean;
   right?: boolean;
   start?: boolean;

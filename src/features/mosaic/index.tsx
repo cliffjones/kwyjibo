@@ -129,7 +129,7 @@ const handleTilePointerLeave = (
 
 export const Mosaic = ({ code = '', editable = false }: { code?: string; editable?: boolean }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const mosaicHeading = useSelector((state: RootState) => getField(state.kwyjibo.configData, 'mosaicHeading'));
+  const mosaicHeading = useSelector((state: RootState) => getField(state.kwyjibo.deckConfig, 'mosaicHeading'));
   const storedTiles = useSelector((state: RootState) => state.mosaic.tiles);
   const currentColor = useSelector((state: RootState) => state.mosaic.currentColor);
   const colorOptionCount = useSelector((state: RootState) =>

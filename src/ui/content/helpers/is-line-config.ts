@@ -1,8 +1,8 @@
 import { isPlainObject } from '../../../utils/is-plain-object';
 import { LINE_CONFIG_KEYS } from '../constants';
-import type { LineConfigData } from '../types';
+import type { LineConfig } from '../types';
 
-export const isLineConfigData = (value: unknown): value is LineConfigData => {
+export const isLineConfig = (value: unknown): value is LineConfig => {
   if (!isPlainObject(value)) {
     return false;
   }
@@ -15,10 +15,8 @@ export const isLineConfigData = (value: unknown): value is LineConfigData => {
 
   if (
     value.order != null &&
-    (
-      (typeof value.order !== 'number' && typeof value.order !== 'string') ||
-      (typeof value.order === 'number' && !Number.isFinite(value.order))
-    )
+    ((typeof value.order !== 'number' && typeof value.order !== 'string') ||
+      (typeof value.order === 'number' && !Number.isFinite(value.order)))
   ) {
     return false;
   }

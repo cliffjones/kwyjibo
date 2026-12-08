@@ -33,7 +33,7 @@ export const App = ({ path }: { path: string }) => {
   const initializing = useSelector((state: RootState) => state.kwyjibo.initializing);
   useScrollPosition(path, initializing);
   const customData = useSelector((state: RootState) => state.kwyjibo.customData);
-  const configData = useSelector((state: RootState) => state.kwyjibo.configData);
+  const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const items = useSelector((state: RootState) => state.kwyjibo.items);
   const remainingIds = useSelector((state: RootState) => state.kwyjibo.remainingIds);
   const currentId = useSelector((state: RootState) => state.kwyjibo.currentId);
@@ -82,7 +82,7 @@ export const App = ({ path }: { path: string }) => {
     }
   };
 
-  const shareMosaic = async () => await copyMosaicUrl(mosaicTiles, window.location.href, configData);
+  const shareMosaic = async () => await copyMosaicUrl(mosaicTiles, window.location.href, deckConfig);
 
   return (
     <main className="app" data-path={path}>
@@ -95,18 +95,18 @@ export const App = ({ path }: { path: string }) => {
 
       {helpMode ? (
         <Card
-          heading={getField(configData, 'helpHeading')}
+          heading={getField(deckConfig, 'helpHeading')}
           rightToolbar={
             <Button
               variant="text"
-              title={getField(configData, 'helpCloseHint')}
+              title={getField(deckConfig, 'helpCloseHint')}
               onClick={() => hideHelp(path, navigate)}
             >
               <Icon name="x" />
             </Button>
           }
         >
-          <Content text={getField(configData, 'help')} />
+          <Content text={getField(deckConfig, 'help')} />
         </Card>
       ) : null}
 
@@ -115,11 +115,11 @@ export const App = ({ path }: { path: string }) => {
           <>
             {sharedMosaicCode && (
               <Card
-                heading={getField(configData, 'sharedMosaicHeading')}
+                heading={getField(deckConfig, 'sharedMosaicHeading')}
                 rightToolbar={
                   <Button
                     variant="text"
-                    title={getField(configData, 'mosaicCloseHint')}
+                    title={getField(deckConfig, 'mosaicCloseHint')}
                     onClick={() => hideMosaic(path, navigate)}
                   >
                     <Icon name="x" />
@@ -131,15 +131,15 @@ export const App = ({ path }: { path: string }) => {
             )}
 
             <Card
-              heading={getField(configData, 'mosaicHeading')}
+              heading={getField(deckConfig, 'mosaicHeading')}
               rightToolbar={
                 <>
-                  <Button variant="text" title={getField(configData, 'mosaicShareHint')} onClick={shareMosaic}>
+                  <Button variant="text" title={getField(deckConfig, 'mosaicShareHint')} onClick={shareMosaic}>
                     <Icon name="share" />
                   </Button>
                   <Button
                     variant="text"
-                    title={getField(configData, 'mosaicCloseHint')}
+                    title={getField(deckConfig, 'mosaicCloseHint')}
                     onClick={() => hideMosaic(path, navigate)}
                   >
                     <Icon name="x" />
@@ -147,7 +147,7 @@ export const App = ({ path }: { path: string }) => {
                 </>
               }
             >
-              {!mosaicEditable ? <Content text={getField(configData, 'mosaicIntro')} /> : null}
+              {!mosaicEditable ? <Content text={getField(deckConfig, 'mosaicIntro')} /> : null}
               <Mosaic editable={mosaicEditable} />
             </Card>
           </>
@@ -170,21 +170,21 @@ export const App = ({ path }: { path: string }) => {
               <>
                 {confirmingReset ? (
                   <Card>
-                    <Content text={getField(configData, 'resetConfirmation')} variant="fill" />
+                    <Content text={getField(deckConfig, 'resetConfirmation')} variant="fill" />
                     <ButtonSet>
                       <Button variant="yes" onClick={handleReset}>
                         <Icon name="check" />
-                        {getField(configData, 'yesButton')}
+                        {getField(deckConfig, 'yesButton')}
                       </Button>
                       <Button variant="no" onClick={cancelReset}>
                         <Icon name="x" />
-                        {getField(configData, 'noButton')}
+                        {getField(deckConfig, 'noButton')}
                       </Button>
                     </ButtonSet>
                   </Card>
                 ) : null}
                 {remainingIds.length && currentItem ? (
-                  configData.mode === DECK_MODES.list || configData.mode === DECK_MODES.book ? (
+                  deckConfig.mode === DECK_MODES.list || deckConfig.mode === DECK_MODES.book ? (
                     remainingIds.map((id) => {
                       const item = items.find((task) => task.id === id);
                       return item ? (

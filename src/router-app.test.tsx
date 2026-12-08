@@ -5,7 +5,7 @@ import { ITEM_TYPES } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
 import { RouterApp } from './router-app';
 import { createAppStore } from './store';
-import type { ConfigData, TaskItem } from './types';
+import type { DeckConfig, TaskItem } from './types';
 import { showAlert } from './ui/message/helpers/show-alert';
 
 vi.mock('./ui/message/helpers/show-alert', () => ({
@@ -55,7 +55,7 @@ describe('RouterApp', () => {
   });
 
   it('shows loading state before rendering the loaded application', async () => {
-    let resolveItems!: (items: [ConfigData, ...TaskItem[]]) => void;
+    let resolveItems!: (items: [DeckConfig, ...TaskItem[]]) => void;
     mockedLoadItems.mockReturnValue(
       new Promise((resolve) => {
         resolveItems = resolve;
@@ -65,7 +65,7 @@ describe('RouterApp', () => {
     render(<RouterApp />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading…');
 
-    resolveItems([{} as ConfigData, ...items]);
+    resolveItems([{} as DeckConfig, ...items]);
     expect(await screen.findByRole('heading', { name: 'Kwyjibo' })).toBeInTheDocument();
     expect(screen.getByText('What Do You Want to Work On Today?')).toBeInTheDocument();
     expect(mockedLoadItems).toHaveBeenCalledWith('/science', []);

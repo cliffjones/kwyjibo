@@ -1,6 +1,6 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { parseFileData } from '../../helpers/parse-file-data';
 import { DECK_MODES } from '../../helpers/constants';
+import { parseFileData } from '../../helpers/parse-file-data';
 import { getNextId } from '../../utils/get-next-id';
 import { reset, respond, selectTopics, setCustomData, setScrollPosition, startDeck } from '../actions';
 import { createInitialState } from '../helpers/create-initial-state';
@@ -50,8 +50,7 @@ export const createAppReducer = (initialState: AppState) => {
         state.ratingTotal += rating - 1;
         state.ratingCount++;
 
-        const itemIsMastered = currentIndex !== -1 &&
-          (rating > 4 || state.configData.mode === DECK_MODES.test);
+        const itemIsMastered = currentIndex !== -1 && (rating > 4 || state.deckConfig.mode === DECK_MODES.test);
         const itemIsLast = currentIndex === state.remainingIds.length - 1;
 
         if (itemIsMastered) {
@@ -63,7 +62,7 @@ export const createAppReducer = (initialState: AppState) => {
           return;
         }
 
-        if (state.configData.mode === DECK_MODES.list || state.configData.mode === DECK_MODES.book) {
+        if (state.deckConfig.mode === DECK_MODES.list || state.deckConfig.mode === DECK_MODES.book) {
           if (itemIsMastered && itemId === state.currentId) {
             state.currentId = state.remainingIds[currentIndex] ?? state.remainingIds[0];
           }
@@ -85,9 +84,10 @@ export const createAppReducer = (initialState: AppState) => {
 
         // If we hit the end of the list, re-sort and start with first or second item.
         if (itemIsLast || nextId == null) {
-          state.items = state.configData.mode === DECK_MODES.mix || state.configData.mode === DECK_MODES.test
-            ? sortItems(state.items)
-            : sortItemsByOrder(state.items);
+          state.items =
+            state.deckConfig.mode === DECK_MODES.mix || state.deckConfig.mode === DECK_MODES.test
+              ? sortItems(state.items)
+              : sortItemsByOrder(state.items);
           state.remainingIds = state.items.filter(({ id }) => state.remainingIds.includes(id)).map(({ id }) => id);
           nextId = state.remainingIds[0];
           if (nextId === currentId && state.remainingIds.length > 1) {
@@ -124,7 +124,7 @@ export const createAppReducer = (initialState: AppState) => {
           action.payload?.parsedCustomData ?? parseFileData(resolvedCustomDataForStart || customDataForStart);
         const nextState = createInitialState(
           state.sourcePath,
-          state.configData,
+          state.deckConfig,
           selectedItems,
           customDataForStart,
           false,

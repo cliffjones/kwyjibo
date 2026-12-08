@@ -27,7 +27,7 @@ export const Setup = ({
 }) => {
   const dispatch = useDispatch<AppDispatch>();
 
-  const configData = useSelector((state: RootState) => state.kwyjibo.configData);
+  const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const persistedCustomData = useSelector((state: RootState) => state.kwyjibo.customData);
   const availableTopics = useSelector(selectAvailableTopics);
   const itemCounts = useSelector(selectItemCounts);
@@ -41,7 +41,7 @@ export const Setup = ({
   };
 
   const handleStartDeck = async () => {
-    const startCustomData = configData.locked
+    const startCustomData = deckConfig.locked
       ? ''
       : customData === persistedCustomData
         ? customData
@@ -59,13 +59,13 @@ export const Setup = ({
   };
 
   return (
-    <Card heading={getField(configData, 'heading')}>
-      {configData.intro ? <Content text={configData.intro} /> : null}
+    <Card heading={getField(deckConfig, 'heading')}>
+      {deckConfig.intro ? <Content text={deckConfig.intro} /> : null}
 
-      {!configData.locked ? (
+      {!deckConfig.locked ? (
         <>
           {availableTopics.length ? (
-            <OptionList label={getField(configData, 'preloadedDataHeading')}>
+            <OptionList label={getField(deckConfig, 'preloadedDataHeading')}>
               {availableTopics.map((topic) => {
                 let itemCountText = '';
                 if (itemCounts[topic] > 1) {
@@ -86,8 +86,8 @@ export const Setup = ({
 
           <Input
             variant="long"
-            label={getField(configData, 'customDataHeading')}
-            placeholder={getField(configData, 'customDataPlaceholder')}
+            label={getField(deckConfig, 'customDataHeading')}
+            placeholder={getField(deckConfig, 'customDataPlaceholder')}
             value={customData}
             onChange={handleTextChange}
           />
@@ -95,9 +95,9 @@ export const Setup = ({
       ) : null}
 
       <ButtonSet>
-        <Button disabled={!selectedTopics.length && (configData.locked || !customData)} onClick={handleStartDeck}>
+        <Button disabled={!selectedTopics.length && (deckConfig.locked || !customData)} onClick={handleStartDeck}>
           <Icon name="point-right" />
-          {getField(configData, 'startButton')}
+          {getField(deckConfig, 'startButton')}
         </Button>
       </ButtonSet>
     </Card>

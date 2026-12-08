@@ -1,7 +1,7 @@
 import { LANG } from '../constants';
-import type { ConfigData } from '../types';
+import type { DeckConfig } from '../types';
 
-type ConfigLangField = keyof ConfigData & keyof typeof LANG;
+type ConfigLangField = keyof DeckConfig & keyof typeof LANG;
 
-export const getField = (configData: ConfigData, field: ConfigLangField): string =>
-  typeof configData[field] === 'string' ? configData[field] : LANG[field];
+export const getField = (deckConfig: DeckConfig, field: ConfigLangField): string =>
+  typeof deckConfig[field] === 'string' ? deckConfig[field] : LANG[field];

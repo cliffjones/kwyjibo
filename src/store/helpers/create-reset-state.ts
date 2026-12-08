@@ -1,15 +1,15 @@
-import { createInitialState } from './create-initial-state';
-import type { ConfigData, TaskItem } from '../../types';
+import type { DeckConfig, TaskItem } from '../../types';
 import type { AppState } from '../types';
+import { createInitialState } from './create-initial-state';
 
 export const createResetState = (
   state: AppState,
   path: string,
-  [configData, ...items]: [ConfigData, ...TaskItem[]],
+  [deckConfig, ...items]: [DeckConfig, ...TaskItem[]],
 ): AppState => {
   const nextState = createInitialState(
     path,
-    configData,
+    deckConfig,
     items,
     state.customData,
     true,

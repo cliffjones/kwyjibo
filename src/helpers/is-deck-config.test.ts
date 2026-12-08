@@ -1,14 +1,14 @@
-import { isConfigData } from './is-config-data';
+import { isDeckConfig } from './is-deck-config';
 
-describe('isConfigData', () => {
+describe('isDeckConfig', () => {
   it('accepts valid config objects and ignores extra keys', () => {
-    expect(isConfigData({ title: 'Kwyjibo' })).toBe(true);
-    expect(isConfigData({})).toBe(true);
+    expect(isDeckConfig({ title: 'Kwyjibo' })).toBe(true);
+    expect(isDeckConfig({})).toBe(true);
   });
 
   it('accepts all supported interface message properties', () => {
     expect(
-      isConfigData({
+      isDeckConfig({
         unableToSaveAppStateMessage: 'Could not save state.',
         clipboardUnavailableMessage: 'Clipboard unavailable.',
         mosaicUrlCopiedMessage: 'Link copied.',
@@ -43,6 +43,6 @@ describe('isConfigData', () => {
   });
 
   it('rejects null data', () => {
-    expect(isConfigData(null)).toBe(false);
+    expect(isDeckConfig(null)).toBe(false);
   });
 });

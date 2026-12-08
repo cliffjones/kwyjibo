@@ -1,4 +1,4 @@
-export type ConfigData = {
+export type DeckConfig = {
   language?: string;
   languageMessage?: string;
   lightModeMessage?: string;

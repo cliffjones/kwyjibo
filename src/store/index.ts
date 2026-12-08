@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { normalizeConfigData } from '../helpers/normalize-config-data';
-import type { ConfigData, TaskItem } from '../types';
+import { normalizeDeckConfig } from '../helpers/normalize-deck-config';
+import type { DeckConfig, TaskItem } from '../types';
 import { reset } from './actions';
 import { ACTIVE_WINDOW_MS } from './constants';
 import { createInitialState } from './helpers/create-initial-state';
@@ -21,7 +21,7 @@ import type { AppState } from './types';
 // Creates a Redux store for the app, optionally using a set of loaded items and custom data.
 export const createAppStore = (
   sourcePath = '/',
-  configData?: ConfigData,
+  deckConfig?: DeckConfig,
   items?: TaskItem[],
   tokens = loadTokens(),
 ) => {
@@ -35,17 +35,17 @@ export const createAppStore = (
     restoredState = {
       ...savedAppState,
       sourcePath,
-      configData: normalizeConfigData(savedAppState.configData),
+      deckConfig: normalizeDeckConfig(savedAppState.deckConfig),
     };
   }
   const globalLightMode = loadLightMode();
   const initialLightMode = globalLightMode ?? (typeof legacyLightMode === 'boolean' ? legacyLightMode : false);
-  const loadedData: [ConfigData, ...TaskItem[]] | null =
-    configData !== undefined && items !== undefined ? [configData, ...items] : null;
+  const loadedData: [DeckConfig, ...TaskItem[]] | null =
+    deckConfig !== undefined && items !== undefined ? [deckConfig, ...items] : null;
   const initialState =
     restoredState && restoredState.currentId == null && loadedData
       ? createResetState(restoredState, sourcePath, loadedData)
-      : (restoredState ?? createInitialState(sourcePath, configData, items));
+      : (restoredState ?? createInitialState(sourcePath, deckConfig, items));
   const initialMosaic = loadMosaic();
   const storedProgress = loadProgress();
   const initialProgress =
@@ -64,7 +64,7 @@ export const createAppStore = (
 
   // @todo: Remove this fallback once route-scoped lightMode migration is no longer needed.
   let pendingLegacyMigration = globalLightMode === undefined && typeof legacyLightMode === 'boolean';
-  if (saveLightMode(initialLightMode, initialState.configData)) {
+  if (saveLightMode(initialLightMode, initialState.deckConfig)) {
     pendingLegacyMigration = false;
   }
   const persistAppState = () => {
@@ -73,14 +73,14 @@ export const createAppStore = (
     persistState(persistedState);
   };
   persistAppState();
-  saveMosaic(store.getState().mosaic, store.getState().kwyjibo.configData);
+  saveMosaic(store.getState().mosaic, store.getState().kwyjibo.deckConfig);
   saveProgress(
     {
       pointBalance: store.getState().pointBalance,
       streakStart: store.getState().streakStart,
       streakEnd: store.getState().streakEnd,
     },
-    store.getState().kwyjibo.configData,
+    store.getState().kwyjibo.deckConfig,
   );
   let previousMosaic = store.getState().mosaic;
   let previousLightMode = store.getState().lightMode;
@@ -91,7 +91,7 @@ export const createAppStore = (
     const lightMode = store.getState().lightMode;
     if (lightMode !== previousLightMode || pendingLegacyMigration) {
       previousLightMode = lightMode;
-      if (saveLightMode(lightMode, store.getState().kwyjibo.configData)) {
+      if (saveLightMode(lightMode, store.getState().kwyjibo.deckConfig)) {
         pendingLegacyMigration = false;
       }
     }
@@ -105,12 +105,12 @@ export const createAppStore = (
       previousTilesEarned = pointBalance;
       previousStreakStart = streakStart;
       previousStreakEnd = streakEnd;
-      saveProgress({ pointBalance, streakStart, streakEnd }, store.getState().kwyjibo.configData);
+      saveProgress({ pointBalance, streakStart, streakEnd }, store.getState().kwyjibo.deckConfig);
     }
     const mosaic = store.getState().mosaic;
     if (mosaic !== previousMosaic) {
       previousMosaic = mosaic;
-      saveMosaic(mosaic, store.getState().kwyjibo.configData);
+      saveMosaic(mosaic, store.getState().kwyjibo.deckConfig);
     }
   });
   return store;

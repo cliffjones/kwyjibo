@@ -1,8 +1,8 @@
-import type { ConfigData, HistoryItem, TaskItem } from '../types';
+import type { DeckConfig, HistoryItem, TaskItem } from '../types';
 
 export type AppState = {
   sourcePath: string;
-  configData: ConfigData;
+  deckConfig: DeckConfig;
   items: TaskItem[];
   customData: string;
   resolvedCustomData?: string;

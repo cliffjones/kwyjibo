@@ -1,18 +1,18 @@
-import { isValidUrl } from '../../../utils/is-valid-url';
 import { loadRemoteData } from '../../../helpers/load-remote-data';
+import { normalizeDeckConfig } from '../../../helpers/normalize-deck-config';
 import { parseFileData } from '../../../helpers/parse-file-data';
-import { normalizeConfigData } from '../../../helpers/normalize-config-data';
 import { trimDataText } from '../../../helpers/trim-data-text';
-import type { ConfigData, TaskData } from '../../../types';
+import type { DeckConfig, TaskData } from '../../../types';
+import { isValidUrl } from '../../../utils/is-valid-url';
 
 // Parses a user-supplied data string into a configuration object and an array of task objects.
-export const parseCustomData = async (text: string): Promise<[ConfigData, ...TaskData[]]> => {
+export const parseCustomData = async (text: string): Promise<[DeckConfig, ...TaskData[]]> => {
   const blocks = text
     .split(/\r?\n\r?\n/)
     .map(trimDataText)
     .filter(Boolean);
 
-  const configData: ConfigData = {};
+  const deckConfig: DeckConfig = {};
   const items: TaskData[] = [];
   const pendingBlocks: string[] = [];
 
@@ -22,7 +22,7 @@ export const parseCustomData = async (text: string): Promise<[ConfigData, ...Tas
     }
 
     const [pendingConfig, ...pendingItems] = parseFileData(pendingBlocks.join('\n\n'));
-    Object.assign(configData, pendingConfig);
+    Object.assign(deckConfig, pendingConfig);
     items.push(...pendingItems);
     pendingBlocks.length = 0;
   };
@@ -40,7 +40,7 @@ export const parseCustomData = async (text: string): Promise<[ConfigData, ...Tas
       }
 
       const [remoteConfig, ...remoteItems] = remoteData;
-      Object.assign(configData, remoteConfig);
+      Object.assign(deckConfig, remoteConfig);
       items.push(...remoteItems);
       continue;
     }
@@ -50,5 +50,5 @@ export const parseCustomData = async (text: string): Promise<[ConfigData, ...Tas
 
   flushPendingBlocks();
 
-  return [normalizeConfigData(configData), ...items];
+  return [normalizeDeckConfig(deckConfig), ...items];
 };

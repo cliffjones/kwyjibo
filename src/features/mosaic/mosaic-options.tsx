@@ -9,11 +9,11 @@ import { MAX_MOSAIC_COLOR_OPTIONS, MIN_MOSAIC_COLOR_OPTIONS, MOSAIC_ERASER_COLOR
 
 export const MosaicOptions = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const configData = useSelector((state: RootState) => state.kwyjibo.configData);
+  const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const streakLength = useSelector(selectStreakLength);
   const colorOptions = useSelector((state: RootState) => state.mosaic.colorOptions);
   const currentColor = useSelector((state: RootState) => state.mosaic.currentColor);
-  const prompt = getField(configData, 'mosaicOptionsPrompt');
+  const prompt = getField(deckConfig, 'mosaicOptionsPrompt');
   const optionCount = Math.max(MIN_MOSAIC_COLOR_OPTIONS, Math.min(streakLength, MAX_MOSAIC_COLOR_OPTIONS));
 
   return (
@@ -34,7 +34,7 @@ export const MosaicOptions = () => {
       <Button
         aria-pressed={currentColor === MOSAIC_ERASER_COLOR}
         onClick={() => dispatch(setMosaicColor(MOSAIC_ERASER_COLOR))}
-        title={getField(configData, 'eraserMessage')}
+        title={getField(deckConfig, 'eraserMessage')}
         variant={currentColor === MOSAIC_ERASER_COLOR ? 'eraser selected' : 'eraser'}
       >
         <Icon name="x" />

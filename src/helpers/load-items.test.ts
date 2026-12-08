@@ -185,7 +185,7 @@ describe('loadItems', () => {
   });
 
   it('preserves interface message properties from the loaded K-format config', async () => {
-    const configData = {
+    const deckConfig = {
       homeMessage: 'Home',
       mosaicHint: 'Open mosaic',
       streakHint: 'Activity streak',
@@ -200,9 +200,9 @@ describe('loadItems', () => {
       ratingLabel5: 'Excellent',
       resultsMessage: 'Results',
     };
-    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValue(createResponse(JSON.stringify(configData))));
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValue(createResponse(JSON.stringify(deckConfig))));
 
-    await expect(loadItems('/science')).resolves.toEqual([configData]);
+    await expect(loadItems('/science')).resolves.toEqual([deckConfig]);
   });
 
   it('loads hidden files when a token matches the route segment', async () => {

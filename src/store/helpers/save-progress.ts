@@ -1,11 +1,11 @@
 import { getField } from '../../helpers/get-field';
-import type { ConfigData } from '../../types';
+import type { DeckConfig } from '../../types';
 import { showAlert } from '../../ui/message/helpers/show-alert';
 import { STORAGE_KEY } from '../constants';
-import { loadRootData } from './load-root-data';
 import type { ProgressState } from '../types';
+import { loadRootData } from './load-root-data';
 
-export const saveProgress = (progress: ProgressState, configData: ConfigData = {}) => {
+export const saveProgress = (progress: ProgressState, deckConfig: DeckConfig = {}) => {
   if (typeof window === 'undefined') {
     return;
   }
@@ -18,6 +18,6 @@ export const saveProgress = (progress: ProgressState, configData: ConfigData = {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
   } catch (error) {
-    showAlert(`${getField(configData, 'unableToSaveAppStateMessage')}   ${error}`);
+    showAlert(`${getField(deckConfig, 'unableToSaveAppStateMessage')}   ${error}`);
   }
 };

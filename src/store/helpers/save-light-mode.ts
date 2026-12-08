@@ -1,10 +1,10 @@
 import { getField } from '../../helpers/get-field';
-import type { ConfigData } from '../../types';
+import type { DeckConfig } from '../../types';
 import { showAlert } from '../../ui/message/helpers/show-alert';
 import { STORAGE_KEY } from '../constants';
 import { loadRootData } from './load-root-data';
 
-export const saveLightMode = (lightMode: boolean, configData: ConfigData = {}) => {
+export const saveLightMode = (lightMode: boolean, deckConfig: DeckConfig = {}) => {
   if (typeof window === 'undefined') {
     return false;
   }
@@ -15,7 +15,7 @@ export const saveLightMode = (lightMode: boolean, configData: ConfigData = {}) =
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
     return true;
   } catch (error) {
-    showAlert(`${getField(configData, 'unableToSaveAppStateMessage')}   ${error}`);
+    showAlert(`${getField(deckConfig, 'unableToSaveAppStateMessage')}   ${error}`);
     return false;
   }
 };

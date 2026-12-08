@@ -29,7 +29,7 @@ export const Task = ({
   handleRating: (rating: number, time: number, response?: string) => void;
   hidden?: boolean;
 }) => {
-  const configData = useSelector((state: RootState) => state.kwyjibo.configData);
+  const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const [revealed, setRevealed] = useState(false);
   const [inputValue, setInputValue] = useState(item.default ?? '');
   const taskLabelId = useId();
@@ -63,7 +63,7 @@ export const Task = ({
                 <Box
                   variant={`icon ${faceNumberToName(validRating)}-face`}
                   role="img"
-                  title={`${getField(configData, 'lastRatingMessage')} ${ratingToPercent(validRating)}%`}
+                  title={`${getField(deckConfig, 'lastRatingMessage')} ${ratingToPercent(validRating)}%`}
                 >
                   <Icon name={RATING_ICONS[Math.floor(validRating) - 1]} />
                 </Box>
@@ -89,25 +89,25 @@ export const Task = ({
               value={inputValue}
               onChange={({ target: { value } }: ChangeEvent<HTMLInputElement>) => setInputValue(value)}
             />
-            <Rating handleRating={(rating) => rate(rating, inputValue)} binary={configData.binary} />
+            <Rating handleRating={(rating) => rate(rating, inputValue)} binary={deckConfig.binary} />
           </>
         ) : item.solution ? (
           !revealed ? (
             <ButtonSet>
               <Button onClick={() => setRevealed(true)}>
                 <Icon name="point-down" />
-                {getField(configData, 'revealButton')}
+                {getField(deckConfig, 'revealButton')}
               </Button>
             </ButtonSet>
           ) : null
         ) : (
-          <Rating handleRating={rate} binary={configData.binary} />
+          <Rating handleRating={rate} binary={deckConfig.binary} />
         )}
       </Card>
       {item.solution && revealed ? (
         <Card>
           <Content text={item.solution} variant="fill" />
-          <Rating handleRating={rate} binary={configData.binary} />
+          <Rating handleRating={rate} binary={deckConfig.binary} />
         </Card>
       ) : null}
     </div>
