@@ -84,31 +84,18 @@ export const Header = ({
       ) : null}
 
       <div className="header-toolbar" dir="ltr">
-        <div className="header-toolbar-line">
+        <div className="header-toolbar-group">
           <Button variant="text" onClick={() => showMosaic(path, navigate)} title={getField(configData, 'mosaicHint')}>
             <Icon name="tile" />
             <span className="header-toolbar-text">{Math.floor(pointBalance).toLocaleString()}</span>
           </Button>
-
-          {lastRating && ratingFace ? (
-            <Box
-              key={ratingAnimationKey}
-              className="header-toolbar-rating"
-              role="img"
-              title={`${getField(configData, 'ratingMessage')} ${ratingToPercent(lastRating)}%`}
-            >
-              <Box variant={`icon ${ratingFace}-face`}>
-                <Icon name={`face-${ratingFace}` as IconName} />
-              </Box>
-            </Box>
-          ) : null}
         </div>
 
         {streakLength > 1 ? (
-          <div className="header-toolbar-line">
+          <div className="header-toolbar-group">
             <Box
               aria-label={`${getField(configData, 'streakHint')}: ${streakLength.toLocaleString()}`}
-              className="header-toolbar-line-unit"
+              className="header-toolbar-group-unit"
               role="img"
               title={getField(configData, 'streakHint')}
             >
@@ -122,7 +109,20 @@ export const Header = ({
       </div>
 
       <div className="header-toolbar header-toolbar--right" dir="ltr">
-        <div className="header-toolbar-line">
+        <div className="header-toolbar-group">
+          {lastRating && ratingFace ? (
+            <Box
+              key={ratingAnimationKey}
+              className="header-toolbar-rating"
+              role="img"
+              title={`${getField(configData, 'ratingMessage')} ${ratingToPercent(lastRating)}%`}
+            >
+              <Box variant={`icon ${ratingFace}-face`}>
+                <Icon name={`face-${ratingFace}` as IconName} />
+              </Box>
+            </Box>
+          ) : null}
+
           <Selector
             icon="globe"
             title={getField(configData, 'languageMessage')}
@@ -145,7 +145,9 @@ export const Header = ({
           >
             <Icon name={lightMode ? 'moon' : 'sun'} />
           </Button>
+        </div>
 
+        <div className="header-toolbar-group">
           <Button
             variant="text help"
             onClick={() => showHelp(path, navigate)}

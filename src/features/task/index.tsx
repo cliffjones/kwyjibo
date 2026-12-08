@@ -53,6 +53,12 @@ export const Task = ({
                   {item.topic}
                 </div>
               ) : null}
+            </>
+          ) : undefined
+        }
+        rightToolbar={
+          item.topic || validRating ? (
+            <>
               {validRating ? (
                 <Box
                   variant={`icon ${faceNumberToName(validRating)}-face`}

@@ -49,7 +49,7 @@
     align-items: flex-start;
     display: flex;
     flex-direction: column;
-    gap: space.$small;
+    gap: space.$mid;
     left: space.$mid;
     position: absolute;
     top: space.$mid;
@@ -60,7 +60,7 @@
       right: space.$mid;
     }
 
-    &-line {
+    &-group {
       display: flex;
       gap: space.$mid;
 
@@ -96,6 +96,12 @@
     justify-content: center;
     line-height: 1;
     text-align: center;
+  }
+}
+
+@media (width > 400px) {
+  .header-toolbar {
+    flex-direction: row;
   }
 }
 
