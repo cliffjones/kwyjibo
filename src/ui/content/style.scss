@@ -4,6 +4,7 @@
 
 .content {
   text-align: center;
+  overflow-wrap: break-word;
 
   &--left {
     text-align: left;
@@ -41,7 +42,7 @@
 
   strong {
     background: linear-gradient(to top, #0000 0%, color.$highlight 20%, color.$highlight 50%, #0000 90%);
-    font-weight: normal;
+    font-weight: inherit;
   }
 
   &-heading {

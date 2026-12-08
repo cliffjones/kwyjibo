@@ -132,6 +132,17 @@ describe('Setup', () => {
     expect(store.getState().kwyjibo.items).toHaveLength(items.length);
   });
 
+  it('does not restore default headings for explicitly empty config values', () => {
+    const store = createAppStore('/empty-config', { heading: '', intro: '' }, items);
+    render(
+      <Provider store={store}>
+        <Setup customData="" handleTextChange={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.queryByRole('heading', { name: 'What Do You Want to Work On Today?' })).not.toBeInTheDocument();
+  });
+
   it('loads remote custom data before starting without replacing the user-entered URL', async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue({
       ok: true,

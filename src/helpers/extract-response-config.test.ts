@@ -8,6 +8,11 @@ describe('extractResponseConfig', () => {
     });
   });
 
+  it('normalizes numeric strings and invalid order strings', () => {
+    expect(extractResponseConfig('{order: "2.5"} Answer').config).toEqual({ order: 2.5 });
+    expect(extractResponseConfig('{order: "later"} Answer').config).toEqual({ order: 0 });
+  });
+
   it('preserves invalid config as response text', () => {
     expect(extractResponseConfig('{value: "high"} Answer')).toEqual({
       config: null,

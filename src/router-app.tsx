@@ -5,6 +5,7 @@ import { App } from './app';
 import { DEFAULT_LANG, HELP_PATH, LANG, PLACEHOLDER_PATTERN, RTL_LANGS } from './constants';
 import { K_DELIMS } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
+import { lowercaseDeckPath } from './helpers/lowercase-deck-path';
 import { normalizeSectionPath } from './helpers/normalize-section-path';
 import { createAppStore, type AppStore } from './store';
 import { loadTokens } from './store/helpers/load-tokens';
@@ -17,7 +18,7 @@ type RouteLoad = { path: string; store: AppStore } | { path: string; error: Erro
 export const RouterApp = () => {
   const { pathname: path } = useLocation();
   const navigate = useNavigate();
-  const sectionPath = normalizeSectionPath(path);
+  const sectionPath = normalizeSectionPath(lowercaseDeckPath(path));
   const dataPath = sectionPath.split('/').filter((segment) => segment !== HELP_PATH).join('/') || '/';
   const [routeLoad, setRouteLoad] = useState<RouteLoad | null>(null);
   const pendingLoad = useRef<{ key: string; promise: Promise<[ConfigData, ...TaskItem[]]> } | null>(null);
@@ -69,7 +70,7 @@ export const RouterApp = () => {
         // A route change makes this request stale, so don't replace the active route with this result.
         if (!canceled) {
           const [configData, ...items] = data;
-          const language = configData.language || DEFAULT_LANG;
+          const language = configData.language ?? DEFAULT_LANG;
           document.documentElement.lang = language;
           document.documentElement.dir = RTL_LANGS.includes(language) ? 'rtl' : 'ltr';
           setRouteLoad({ path: dataPath, store: createAppStore(dataPath, configData, items, tokens) });

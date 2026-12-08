@@ -7,6 +7,7 @@ import { isTaskData } from './is-task-data';
 import { normalizeDataText } from './normalize-data-text';
 import { parseJson } from './parse-json';
 import { trimDataText } from './trim-data-text';
+import { isPlainObject } from '../utils/is-plain-object';
 
 // Parses a K-format data string into a configuration object and an array of task objects.
 export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
@@ -20,8 +21,25 @@ export const parseFileData = (data: string): [ConfigData, ...TaskData[]] => {
       if (isConfigData(parsedData[0])) {
         configData = parsedData.shift();
       }
-      if (parsedData.every(isTaskData)) {
-        return [configData, ...parsedData];
+      const taskData = parsedData.map((item) => {
+        if (!isPlainObject(item) || !Array.isArray(item.responses)) {
+          return item;
+        }
+        return {
+          ...item,
+          responses: item.responses.map((response, index) =>
+            isPlainObject(response)
+              ? {
+                  ...response,
+                  value: response.value ?? (index ? 1 : 5),
+                  order: response.order ?? 0,
+                }
+              : response,
+          ),
+        };
+      });
+      if (taskData.every(isTaskData)) {
+        return [configData, ...taskData];
       }
     }
   }

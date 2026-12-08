@@ -67,7 +67,7 @@ describe('matchInlineToken', () => {
   it('unescapes formatting delimiters in link labels, titles, and image descriptions', () => {
     expect(matchInlineToken('[\\*label\\*](/cards "An \\_example\\_")', 0)?.token).toEqual({
       type: 'link',
-      text: '*label*',
+      text: '\\*label\\*',
       url: '/cards',
       title: 'An _example_',
     });
@@ -80,7 +80,7 @@ describe('matchInlineToken', () => {
 
   it('unescapes additional markers in link labels and image descriptions', () => {
     expect(matchInlineToken('[\\# \\[ \\- \\{ \\!](/cards)', 0)?.token).toEqual({
-      type: 'link', text: '# [ - { !', url: '/cards',
+      type: 'link', text: '\\# \\[ \\- \\{ \\!', url: '/cards',
     });
     expect(matchInlineToken('![\\# \\[ \\- \\{ \\!](image.png)', 0)?.token).toEqual({
       type: 'image', text: '# [ - { !', url: 'image.png',

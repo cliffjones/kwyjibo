@@ -32,6 +32,26 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('fills omitted array response values and orders', () => {
+    expect(
+      parseFileData(
+        '[{}, { "task": "Question?", "responses": [' +
+          '{"text":"Correct"}, {"text":"Partial","value":4}, {"text":"Last","order":2}' +
+        '] }]',
+      ),
+    ).toEqual([
+      {},
+      {
+        task: 'Question?',
+        responses: [
+          { text: 'Correct', value: 5, order: 0 },
+          { text: 'Partial', value: 4, order: 0 },
+          { text: 'Last', value: 1, order: 2 },
+        ],
+      },
+    ]);
+  });
+
   it('parses topic markers and multi-line block data', () => {
     expect(parseFileData('# Science\n\nWhat is gravity?\nA force that pulls objects together.')).toEqual([
       {},

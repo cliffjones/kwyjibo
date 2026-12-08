@@ -35,4 +35,18 @@ describe('renderInlineToken', () => {
     expect(screen.getByRole('link')).toHaveAttribute('href', '/cards');
     expect(screen.getByRole('link').querySelector('br')).not.toBeNull();
   });
+
+  it('renders formatted children in a text link', () => {
+    render(
+      createElement(
+        'div',
+        null,
+        renderInlineToken({ type: 'link', text: '_JSON_ syntax and `code`', url: '/docs' }, 0),
+      ),
+    );
+
+    const link = screen.getByRole('link', { name: 'JSON syntax and code' });
+    expect(link.querySelector('strong')).toHaveTextContent('JSON');
+    expect(link.querySelector('code')).toHaveTextContent('code');
+  });
 });

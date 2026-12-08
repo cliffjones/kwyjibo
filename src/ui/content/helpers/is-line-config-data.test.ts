@@ -11,7 +11,8 @@ describe('isLineConfigData', () => {
     expect(isLineConfigData([])).toBe(false);
     expect(isLineConfigData({ extra: true })).toBe(false);
     expect(isLineConfigData(Object.create({ start: true }))).toBe(false);
-    expect(isLineConfigData({ order: '2' })).toBe(false);
+    expect(isLineConfigData({ order: '2' })).toBe(true);
+    expect(isLineConfigData({ order: 'later' })).toBe(true);
     expect(isLineConfigData({ order: Number.POSITIVE_INFINITY })).toBe(false);
   });
 });

@@ -1,0 +1,22 @@
+{
+  "name": "Kwyjibo",
+  "short_name": "Kwyjibo",
+  "description": "A customizable system for quizzes, flashcards, to-do lists, and activity tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#040810",
+  "theme_color": "#040810",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

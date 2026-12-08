@@ -40,7 +40,7 @@ export const Header = ({
   const remainingIds = useSelector((state: RootState) => state.kwyjibo.remainingIds);
   const pointBalance = useSelector((state: RootState) => state.pointBalance);
   const streakLength = useSelector(selectStreakLength);
-  const currentLanguage = configData.language || DEFAULT_LANG;
+  const currentLanguage = configData.language ?? DEFAULT_LANG;
   const languages = LANGUAGES.some(({ code }) => code === currentLanguage)
     ? LANGUAGES
     : [{ code: currentLanguage, name: currentLanguage }, ...LANGUAGES];
@@ -52,7 +52,7 @@ export const Header = ({
   }, [lightMode]);
 
   useEffect(() => {
-    document.title = `Kwyjibo${configData.title ? `: ${configData.title}` : ''}`;
+    document.title = `Kwyjibo${configData.title !== undefined && configData.title !== '' ? `: ${configData.title}` : ''}`;
   }, [configData.title]);
 
   const ratingFace = lastRating ? faceNumberToName(lastRating) : '';

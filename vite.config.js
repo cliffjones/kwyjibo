@@ -1,8 +1,36 @@
 import react from '@vitejs/plugin-react'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import packageJson from './package.json' with { type: 'json' }
 
 const base = new URL(packageJson.homepage).pathname.replace(/\/?$/, '/')
+
+const offlineAppShell = {
+  name: 'offline-app-shell',
+  generateBundle: {
+    order: 'post',
+    handler(_options, bundle) {
+      const assets = Object.keys(bundle).filter((name) => name.startsWith('assets/')).sort()
+      const publicFiles = ['manifest.webmanifest', 'favicon.svg', 'favicon.ico',
+        'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
+      const files = ['index.html', ...assets, ...publicFiles]
+      const source = readFileSync(new URL('./src/service-worker.js', import.meta.url), 'utf8')
+      const hash = createHash('sha256')
+        .update(JSON.stringify(files))
+        .update(bundle['index.html'].source)
+        .update(source)
+      for (const file of publicFiles) {
+        hash.update(readFileSync(new URL(`./public/${file}`, import.meta.url)))
+      }
+      const version = hash.digest('hex').slice(0, 16)
+      const worker = source
+        .replace('__APP_SHELL_FILES__', JSON.stringify(files))
+        .replace('__APP_SHELL_VERSION__', JSON.stringify(version))
+      this.emitFile({ type: 'asset', fileName: 'service-worker.js', source: worker })
+    }
+  }
+}
 
 const apacheSpaFallback = {
   name: 'apache-spa-fallback',
@@ -32,7 +60,7 @@ const apacheSpaFallback = {
 // https://vite.dev/config/
 export default defineConfig({
   base,
-  plugins: [react(), apacheSpaFallback],
+  plugins: [react(), apacheSpaFallback, offlineAppShell],
   test: {
     environment: 'jsdom',
     globals: true,

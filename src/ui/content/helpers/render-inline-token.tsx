@@ -45,7 +45,7 @@ export const renderInlineToken = (token: InlineToken, key: number): ReactNode =>
         : isSoundCloudUrl(token.image.url)
           ? <Audio src={token.image.url} alt={token.image.text || undefined} />
           : <Image src={token.image.url} alt={token.image.text} />
-      : renderText(token.text);
+      : tokenizeInline(token.text).map((child, index) => renderInlineToken(child, index));
     return (
       <Link key={key} href={token.url} title={token.title} aria-label={token.image?.text || undefined}>
         {children}

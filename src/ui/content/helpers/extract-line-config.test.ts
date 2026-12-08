@@ -9,4 +9,9 @@ describe('extractLineConfig', () => {
     expect(extractLineConfig('{start} warning')).toEqual({ config: { start: true }, content: 'warning' });
     expect(extractLineConfig('{end}summary')).toEqual({ config: { end: true }, content: 'summary' });
   });
+
+  it('normalizes string order values', () => {
+    expect(extractLineConfig('{order: "3.5"} warning').config).toEqual({ order: 3.5 });
+    expect(extractLineConfig('{order: "later"} warning').config).toEqual({ order: 0 });
+  });
 });

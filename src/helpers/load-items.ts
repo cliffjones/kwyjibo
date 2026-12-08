@@ -6,6 +6,7 @@ import { createTaskItem } from './create-task-item';
 import { expandRemoteItems } from './expand-remote-items';
 import { isConfigData } from './is-config-data';
 import { isTaskData } from './is-task-data';
+import { loadCachedDeckText } from './load-cached-deck-text';
 import { parseFileData } from './parse-file-data';
 import { parsePathSegment } from './parse-path-segment';
 import { resolvePrivateFiles } from './resolve-private-files';
@@ -54,21 +55,13 @@ export const loadItems = async (path = '/', tokens: string[] = []): Promise<[Con
   const fileGroups = await Promise.all(
     candidateFiles.map(async (file) => {
       const groups: [ConfigData, ...TaskData[]][] = [];
-      // A missing file can return 204. Don't cache that response after a file is added.
-      const response = await fetch(`${DATA_PATH}${file.split('/').map(encodeURIComponent).join('/')}`, {
+      const response = await loadCachedDeckText(`${DATA_PATH}${file.split('/').map(encodeURIComponent).join('/')}`, {
         cache: 'no-store',
       });
       if (response.status !== 204 && response.status !== 403 && response.status !== 404) {
-        if (response.ok) {
-          // Some static hosts return the app shell with status 200 when a data file is missing.
-          const data = await response.text();
-          if (
-            !response.headers.get('content-type')?.includes('text/html') &&
-            !/^\s*(?:<!doctype\s+html|<html\b)/i.test(data)
-          ) {
-            groups.push(await expandRemoteItems(parseFileData(data)));
-          }
-        } else {
+        if (response.text !== null) {
+          groups.push(await expandRemoteItems(parseFileData(response.text)));
+        } else if (response.status >= 400) {
           showAlert(LANG.unableToLoadMessage.replace(PLACEHOLDER_PATTERN, `"${file}": ${response.status}`));
         }
       }

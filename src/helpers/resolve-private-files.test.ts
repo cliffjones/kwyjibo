@@ -49,11 +49,24 @@ describe('resolvePrivateFiles', () => {
     expect(alert).toHaveBeenCalledWith(LANG.unableToLoadPrivateDataMessage);
   });
 
-  it('reports network errors', async () => {
+  it('treats unavailable uncached private decks as missing', async () => {
     vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockRejectedValue(new Error('offline')));
     const alert = vi.spyOn(alerts, 'showAlert').mockImplementation(() => {});
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
     await expect(resolvePrivateFiles(segments, ['token'])).resolves.toEqual({ segments: new Set(), files: new Map() });
-    expect(alert).toHaveBeenCalledWith(`${LANG.unableToLoadPrivateDataMessage}   Error: offline`);
+    expect(alert).not.toHaveBeenCalled();
+    expect(warning).toHaveBeenCalled();
+  });
+
+  it('treats a disconnected response body like an unavailable private deck', async () => {
+    const response = new Response('{}');
+    vi.spyOn(response, 'json').mockRejectedValue(new TypeError('connection lost'));
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValue(response));
+    const alert = vi.spyOn(alerts, 'showAlert').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    await expect(resolvePrivateFiles(segments, ['token'])).resolves.toEqual({ segments: new Set(), files: new Map() });
+    expect(alert).not.toHaveBeenCalled();
   });
 });

@@ -67,7 +67,7 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
       return {
         token: {
           type: 'link',
-          text: unescapeText(label),
+          text: label,
           url: url.trim(),
           ...(title ? { title: unescapeText(title) } : {}),
         },

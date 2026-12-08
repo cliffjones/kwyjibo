@@ -1,5 +1,6 @@
 import { parseJson } from './parse-json';
 import { isPlainObject } from '../utils/is-plain-object';
+import { toOrder } from '../utils/to-order';
 
 type ResponseConfig = {
   order?: number;
@@ -20,11 +21,14 @@ export const extractResponseConfig = (text: string): { config: ResponseConfig | 
   if (
     !isPlainObject(config) ||
     Object.keys(config).some((key) => key !== 'order' && key !== 'value') ||
-    (config.order != null && (typeof config.order !== 'number' || !Number.isFinite(config.order))) ||
+    (config.order != null && typeof config.order !== 'number' && typeof config.order !== 'string') ||
     (config.value != null && typeof config.value !== 'number')
   ) {
     return { config: null, content: text };
   }
 
-  return { config, content: text.slice(suffixPosition + 1).trimStart() };
+  return {
+    config: config.order == null ? config as ResponseConfig : { ...config, order: toOrder(config.order) } as ResponseConfig,
+    content: text.slice(suffixPosition + 1).trimStart(),
+  };
 };

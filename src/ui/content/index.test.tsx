@@ -59,6 +59,23 @@ describe('Content', () => {
     expect(screen.getByRole('img', { name: 'A card' })).toHaveAttribute('src', 'images/card.png');
   });
 
+  it('renders inline formatting inside link labels', () => {
+    render(<Content text="[_JSON_ syntax and `code`](https://json5.org/)" />);
+
+    const link = screen.getByRole('link', { name: 'JSON syntax and code' });
+    expect(link.querySelector('strong')).toHaveTextContent('JSON');
+    expect(link.querySelector('code')).toHaveTextContent('code');
+  });
+
+  it('supports nested formatting in link labels without affecting surrounding text', () => {
+    render(<Content text="Before [_strong *emphasis*_](https://example.com) after" />);
+
+    const link = screen.getByRole('link', { name: 'strong emphasis' });
+    expect(link.querySelector('strong em')).toHaveTextContent('emphasis');
+    expect(screen.getByText(/Before/)).toBeInTheDocument();
+    expect(screen.getByText(/after/)).toBeInTheDocument();
+  });
+
   it('renders YouTube embeds from image syntax as videos', () => {
     render(
       <Content text={'![Example video](https://www.youtube.com/embed/example) ![](https://youtube.com/embed/other)'} />,
