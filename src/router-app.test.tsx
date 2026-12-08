@@ -231,7 +231,7 @@ describe('RouterApp', () => {
     expect(document.documentElement.dir).toBe('ltr');
   });
 
-  it.each(['arb', 'arz', 'fa', 'he', 'lah', 'ur'])('sets right-to-left document direction for %s', async (language) => {
+  it.each(['arb', 'arz', 'fa', 'he', 'pnb', 'ur'])('sets right-to-left document direction for %s', async (language) => {
     mockedLoadItems.mockResolvedValue([{ language }, ...items]);
 
     render(<RouterApp />);

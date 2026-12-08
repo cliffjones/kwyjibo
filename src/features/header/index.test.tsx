@@ -176,7 +176,6 @@ describe('Header', () => {
     expect(screen.getByRole('option', { name: 'Español' })).toHaveValue('es');
     expect(screen.getByRole('option', { name: 'Français' })).toHaveValue('fr');
     expect(screen.getByRole('option', { name: 'Norsk bokmål' })).toHaveValue('nb');
-    expect(screen.getByRole('option', { name: 'لہندا' })).toHaveValue('lah');
     expect(screen.getByRole('option', { name: 'Filipino' })).toHaveValue('fil');
     expect(screen.getByRole('option', { name: 'मराठी' })).toHaveValue('mr');
     expect(screen.getByRole('option', { name: 'தமிழ்' })).toHaveValue('ta');

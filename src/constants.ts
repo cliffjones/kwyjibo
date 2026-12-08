@@ -4,7 +4,7 @@ export const MOSAIC_PATH = 'm';
 export const HELP_PATH = 'h';
 export const SCROLL_RESTORE_THRESHOLD = 800;
 
-export const RTL_LANGS = ['arb', 'arz', 'fa', 'he', 'lah', 'ur'];
+export const RTL_LANGS = ['arb', 'arz', 'fa', 'he', 'pnb', 'ur'];
 
 export const PLACEHOLDER_PATTERN = '{}';
 export const ALTERNATION_PATTERN = /\{([^|}]+)\|([^}]+)\}/;
