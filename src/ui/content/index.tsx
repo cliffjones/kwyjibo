@@ -1,20 +1,36 @@
+import type { HTMLAttributes } from 'react';
+import { getClassString } from '../get-class-string';
 import { extractLineConfig } from './helpers/extract-line-config';
+import { getTextSize } from './helpers/get-text-size';
 import { renderContent } from './helpers/render-content';
 import './style.scss';
 import { tokenizeContent } from './helpers/tokenize-content';
 
-export const Content = ({ text }: { text: string }) => {
+export const Content = ({
+  text,
+  variant,
+  className,
+  style,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & { text: string; variant?: string }) => {
   const { config, content } = extractLineConfig(text);
+  const configVariants =
+    config == null
+      ? []
+      : Object.entries(config)
+          .filter(([, value]) => value === true)
+          .map(([key]) => key);
+  const variants = [variant, ...configVariants].filter(Boolean).join(' ');
+  const classes = [getClassString('content', variants), className].filter(Boolean).join(' ');
+  const fillsContainer = variant?.split(/\s+/).includes('fill') ?? false;
 
-  // Compile a set of variant classes based on the presence of certain flags.
-  let variantClasses = '';
-  if (config != null) {
-    Object.entries(config).forEach(([key, value]) => {
-      if (value === true) {
-        variantClasses = `${variantClasses} content--${key}`;
-      }
-    });
-  }
-
-  return <div className={`content${variantClasses}`}>{renderContent(tokenizeContent(content))}</div>;
+  return (
+    <div
+      className={classes}
+      style={fillsContainer ? { ...style, fontSize: getTextSize(text) } : style}
+      {...props}
+    >
+      {renderContent(tokenizeContent(content))}
+    </div>
+  );
 };

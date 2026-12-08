@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { ITEM_TYPES } from '../../helpers/constants';
-import { createAppStore, setCustomData } from '../../store';
+import { createAppStore } from '../../store';
+import { setCustomData } from '../../store/actions';
 import type { TaskItem } from '../../types';
 import { Setup } from './index';
 

@@ -1,7 +1,8 @@
 import { fireEvent, renderHook } from '@testing-library/react';
 import { type ReactNode } from 'react';
 import { Provider } from 'react-redux';
-import { createAppStore, setScrollPosition } from '../store';
+import { createAppStore } from '../store';
+import { setScrollPosition } from '../store/actions';
 import { getStorageKey } from '../store/helpers/get-storage-key';
 import { useScrollPosition } from './use-scroll-position';
 

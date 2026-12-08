@@ -11,7 +11,7 @@
   font: inherit;
   min-height: size.$text;
   outline: size.$border solid color.$pencil;
-  padding: 0 space.$tiny;
+  padding: 0 space.$smaller;
 
   &:focus {
     outline-width: size.$focus;

@@ -15,7 +15,8 @@ import { Task } from './features/task';
 import { DECK_MODES, K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
 import { useScrollPosition } from './hooks/use-scroll-position';
-import { reset, respond, setCustomData, type AppDispatch, type RootState } from './store';
+import { type AppDispatch, type RootState } from './store';
+import { reset, respond, setCustomData } from './store/actions';
 import './style/index.scss';
 import { Button } from './ui/button';
 import { ButtonSet } from './ui/button/button-set';
@@ -168,7 +169,8 @@ export const App = ({ path }: { path: string }) => {
             ) : (
               <>
                 {confirmingReset ? (
-                  <Card heading={getField(configData, 'resetConfirmation')}>
+                  <Card>
+                    <Content text={getField(configData, 'resetConfirmation')} variant="fill" />
                     <ButtonSet>
                       <Button variant="yes" onClick={handleReset}>
                         <Icon name="check" />

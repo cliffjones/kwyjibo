@@ -16,7 +16,6 @@ import { Input } from '../../ui/input';
 import { Rating } from '../rating';
 import { RATING_ICONS } from '../rating/constants';
 import { ratingToPercent } from '../rating/helpers/rating-to-percent';
-import { getTextSize } from './helpers/get-text-size';
 import './style.scss';
 
 const getEventTime = () => Date.now();
@@ -67,11 +66,7 @@ export const Task = ({
           ) : undefined
         }
       >
-        {item.task ? (
-          <div id={taskLabelId} style={{ fontSize: getTextSize(item.task) }}>
-            <Content text={item.task} />
-          </div>
-        ) : null}
+        {item.task ? <Content text={item.task} variant="fill" id={taskLabelId} /> : null}
         {item.type === ITEM_TYPES.choice && sortedResponses.length ? (
           <ButtonSet variant="responses">
             {sortedResponses.map((response, index) => (
@@ -91,23 +86,21 @@ export const Task = ({
             <Rating handleRating={(rating) => rate(rating, inputValue)} binary={configData.binary} />
           </>
         ) : item.solution ? (
-          revealed ? null : (
+          !revealed ? (
             <ButtonSet>
               <Button onClick={() => setRevealed(true)}>
                 <Icon name="point-down" />
                 {getField(configData, 'revealButton')}
               </Button>
             </ButtonSet>
-          )
+          ) : null
         ) : (
           <Rating handleRating={rate} binary={configData.binary} />
         )}
       </Card>
       {item.solution && revealed ? (
         <Card>
-          <div style={{ fontSize: getTextSize(item.solution) }}>
-            <Content text={item.solution} />
-          </div>
+          <Content text={item.solution} variant="fill" />
           <Rating handleRating={rate} binary={configData.binary} />
         </Card>
       ) : null}

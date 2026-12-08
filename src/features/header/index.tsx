@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
-import { ALTERNATION_PATTERN, DEFAULT_LANG, PLACEHOLDER_PATTERN } from '../../constants';
+import { ALTERNATION_PATTERN, DEFAULT_LANG, HELP_PATH, PLACEHOLDER_PATTERN } from '../../constants';
 import { getField } from '../../helpers/get-field';
-import { setLightMode, type AppDispatch, type RootState } from '../../store';
+import type { AppDispatch, RootState } from '../../store';
+import { setLightMode } from '../../store/actions';
 import { selectStreakLength } from '../../store/selectors/select-streak-length';
 import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';
@@ -45,7 +46,8 @@ export const Header = ({
     ? LANGUAGES
     : [{ code: currentLanguage, name: currentLanguage }, ...LANGUAGES];
 
-  const isActive = !initializing && remainingIds.length > 0;
+  const helpMode = path.split('/').includes(HELP_PATH);
+  const isActive = !initializing && !helpMode && remainingIds.length > 0;
 
   useEffect(() => {
     document.documentElement.dataset.theme = lightMode ? 'light' : 'dark';
@@ -77,7 +79,9 @@ export const Header = ({
           <span className="header-title-part">bo</span>
         </Link>
       </h1>
-      {configData.title ? <p className="header-title header-title--secondary">{configData.title}</p> : null}
+      {configData.title && !helpMode ? (
+        <p className="header-title header-title--secondary">{configData.title}</p>
+      ) : null}
 
       <div className="header-toolbar" dir="ltr">
         <div className="header-toolbar-line">
@@ -142,22 +146,26 @@ export const Header = ({
             <Icon name={lightMode ? 'moon' : 'sun'} />
           </Button>
 
-          <Button variant="text help" onClick={() => showHelp(path, navigate)} title={getField(configData, 'helpMessage')}>
+          <Button
+            variant="text help"
+            onClick={() => showHelp(path, navigate)}
+            title={getField(configData, 'helpMessage')}
+          >
             <Icon name="help" />
           </Button>
         </div>
       </div>
 
-      {initializing || !remainingIds.length ? null : (
+      {!initializing && !helpMode && remainingIds.length ? (
         <div className="header-info">
           {remainingMessage}
-          {confirmingReset ? null : (
+          {!confirmingReset ? (
             <Button variant="text" onClick={confirmReset} title={getField(configData, 'resetButton')}>
               <Icon name="reset" />
             </Button>
-          )}
+          ) : null}
         </div>
-      )}
+      ) : null}
     </header>
   );
 };

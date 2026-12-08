@@ -2,7 +2,8 @@ import { ITEM_TYPES } from '../helpers/constants';
 import * as dataModule from '../helpers/load-items';
 import { createInitialState } from './helpers/create-initial-state';
 import { getStorageKey } from './helpers/get-storage-key';
-import { createAppStore, respond, setCustomData, setLightMode, setMosaicTile, startDeck } from './index';
+import { createAppStore } from './index';
+import { respond, setCustomData, setLightMode, setMosaicTile, startDeck } from './actions';
 
 describe('app store', () => {
   beforeEach(() => {

@@ -6,7 +6,8 @@ import { LANG } from './constants';
 import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
 import { ITEM_TYPES } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
-import { createAppStore, respond, setCustomData, setLightMode, startDeck } from './store';
+import { createAppStore } from './store';
+import { respond, setCustomData, setLightMode, startDeck } from './store/actions';
 import { Content } from './ui/content';
 
 vi.mock('./helpers/load-items', () => ({

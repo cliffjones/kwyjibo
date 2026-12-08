@@ -2,6 +2,16 @@ import { render, screen } from '@testing-library/react';
 import { Content } from './index';
 
 describe('Content', () => {
+  it('applies variants and sizes fill content from its text', () => {
+    const { container } = render(
+      <Content text="abc" variant="fill highlighted" className="custom" id="content" />,
+    );
+    const content = container.querySelector('#content');
+
+    expect(content).toHaveClass('content', 'content--fill', 'content--highlighted', 'custom');
+    expect(content).toHaveStyle({ fontSize: '2.4rem' });
+  });
+
   it('renders multiple formatted sections without duplicate React keys', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {

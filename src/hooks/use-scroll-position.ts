@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useStore } from 'react-redux';
 import { SCROLL_RESTORE_THRESHOLD } from '../constants';
-import { setScrollPosition, type AppStore } from '../store';
+import type { AppStore } from '../store';
+import { setScrollPosition } from '../store/actions';
 
 const useAppStore = useStore.withTypes<AppStore>();
 

@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { ITEM_TYPES } from '../../helpers/constants';
-import { createAppStore, respond, setLightMode } from '../../store';
+import { createAppStore } from '../../store';
+import { respond, setLightMode } from '../../store/actions';
 import type { TaskItem } from '../../types';
 import { formatTime } from './helpers/format-time';
 import { History } from './index';

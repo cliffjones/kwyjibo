@@ -1,34 +1,22 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { normalizeConfigData } from '../helpers/normalize-config-data';
 import type { ConfigData, TaskItem } from '../types';
 import { reset } from './actions';
 import { ACTIVE_WINDOW_MS } from './constants';
 import { createInitialState } from './helpers/create-initial-state';
 import { createResetState } from './helpers/create-reset-state';
 import { getStorageKey } from './helpers/get-storage-key';
-import { loadMosaic } from './helpers/load-mosaic';
 import { loadLightMode } from './helpers/load-light-mode';
+import { loadMosaic } from './helpers/load-mosaic';
 import { loadPersistedState } from './helpers/load-persisted-state';
 import { loadProgress } from './helpers/load-progress';
 import { loadTokens } from './helpers/load-tokens';
-import { normalizeConfigData } from '../helpers/normalize-config-data';
 import { persistState } from './helpers/persist-state';
-import { saveMosaic } from './helpers/save-mosaic';
 import { saveLightMode } from './helpers/save-light-mode';
+import { saveMosaic } from './helpers/save-mosaic';
 import { saveProgress } from './helpers/save-progress';
 import { createRootReducer } from './reducers/create-root-reducer';
 import type { AppState } from './types';
-
-export {
-  reset,
-  respond,
-  selectTopics,
-  setCustomData,
-  setLightMode,
-  setScrollPosition,
-  setMosaicColor,
-  setMosaicTile,
-  startDeck,
-} from './actions';
 
 // Creates a Redux store for the app, optionally using a set of loaded items and custom data.
 export const createAppStore = (
@@ -54,9 +42,10 @@ export const createAppStore = (
   const initialLightMode = globalLightMode ?? (typeof legacyLightMode === 'boolean' ? legacyLightMode : false);
   const loadedData: [ConfigData, ...TaskItem[]] | null =
     configData !== undefined && items !== undefined ? [configData, ...items] : null;
-  const initialState = restoredState && restoredState.currentId == null && loadedData
-    ? createResetState(restoredState, sourcePath, loadedData)
-    : restoredState ?? createInitialState(sourcePath, configData, items);
+  const initialState =
+    restoredState && restoredState.currentId == null && loadedData
+      ? createResetState(restoredState, sourcePath, loadedData)
+      : (restoredState ?? createInitialState(sourcePath, configData, items));
   const initialMosaic = loadMosaic();
   const storedProgress = loadProgress();
   const initialProgress =
@@ -73,7 +62,7 @@ export const createAppStore = (
     void store.dispatch(reset(sourcePath));
   }
 
-  // @todo Remove this fallback once route-scoped lightMode migration is no longer needed.
+  // @todo: Remove this fallback once route-scoped lightMode migration is no longer needed.
   let pendingLegacyMigration = globalLightMode === undefined && typeof legacyLightMode === 'boolean';
   if (saveLightMode(initialLightMode, initialState.configData)) {
     pendingLegacyMigration = false;
@@ -85,11 +74,14 @@ export const createAppStore = (
   };
   persistAppState();
   saveMosaic(store.getState().mosaic, store.getState().kwyjibo.configData);
-  saveProgress({
-    pointBalance: store.getState().pointBalance,
-    streakStart: store.getState().streakStart,
-    streakEnd: store.getState().streakEnd,
-  }, store.getState().kwyjibo.configData);
+  saveProgress(
+    {
+      pointBalance: store.getState().pointBalance,
+      streakStart: store.getState().streakStart,
+      streakEnd: store.getState().streakEnd,
+    },
+    store.getState().kwyjibo.configData,
+  );
   let previousMosaic = store.getState().mosaic;
   let previousLightMode = store.getState().lightMode;
   let previousTilesEarned = store.getState().pointBalance;
@@ -124,7 +116,6 @@ export const createAppStore = (
   return store;
 };
 
-type AppStore = ReturnType<typeof createAppStore>;
-export type { AppStore };
+export type AppStore = ReturnType<typeof createAppStore>;
 export type RootState = ReturnType<AppStore['getState']>;
 export type AppDispatch = AppStore['dispatch'];
