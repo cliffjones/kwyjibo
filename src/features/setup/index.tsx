@@ -33,10 +33,10 @@ export const Setup = ({
   const itemCounts = useSelector(selectItemCounts);
   const selectedTopics = useSelector((state: RootState) => state.kwyjibo.selectedTopics);
 
-  const toggleTopic = (topic: string) => {
-    const nextSelection = selectedTopics.includes(topic)
-      ? selectedTopics.filter((value) => value !== topic)
-      : [...selectedTopics, topic];
+  const toggleTopic = (key: string) => {
+    const nextSelection = selectedTopics.includes(key)
+      ? selectedTopics.filter((value) => value !== key)
+      : [...selectedTopics, key];
     dispatch(selectTopics(nextSelection));
   };
 
@@ -66,18 +66,18 @@ export const Setup = ({
         <>
           {availableTopics.length ? (
             <OptionList label={getField(deckConfig, 'preloadedDataHeading')}>
-              {availableTopics.map((topic) => {
+              {availableTopics.map(({ key, label }) => {
                 let itemCountText = '';
-                if (itemCounts[topic] > 1) {
-                  itemCountText = ` (${itemCounts[topic]})`;
+                if (itemCounts[key] > 1) {
+                  itemCountText = ` (${itemCounts[key]})`;
                 }
                 return (
                   <Option
-                    key={topic}
-                    value={topic}
-                    label={`${topic}${itemCountText}`}
-                    checked={selectedTopics.includes(topic)}
-                    onChange={() => toggleTopic(topic)}
+                    key={key}
+                    value={key}
+                    label={`${label}${itemCountText}`}
+                    checked={selectedTopics.includes(key)}
+                    onChange={() => toggleTopic(key)}
                   />
                 );
               })}

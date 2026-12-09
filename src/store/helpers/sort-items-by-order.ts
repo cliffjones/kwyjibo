@@ -1,15 +1,19 @@
 import type { TaskItem } from '../../types';
+import { getTopicKey, getTopicLabel, getTopicOrder } from './get-topic-key';
 
-export const sortItemsByOrder = (items: TaskItem[]) =>
-  [...items].sort((a, b) => {
-    if (a.order != null && b.order != null) {
-      return a.order - b.order || a.topic.localeCompare(b.topic) || a.task.localeCompare(b.task);
-    }
-    if (a.order != null) {
-      return -1;
-    }
-    if (b.order != null) {
-      return 1;
-    }
-    return a.topic.localeCompare(b.topic) || a.task.localeCompare(b.task);
+const compareOrders = (a: number | undefined, b: number | undefined) => {
+  return (a ?? 0) - (b ?? 0);
+};
+
+export const sortItemsByOrder = (items: TaskItem[]) => {
+  return [...items].sort((a, b) => {
+    const topicA = getTopicLabel(a);
+    const topicB = getTopicLabel(b);
+    const topicDifference =
+      getTopicOrder(a) - getTopicOrder(b) ||
+      topicA.localeCompare(topicB) ||
+      getTopicKey(a).localeCompare(getTopicKey(b));
+
+    return topicDifference || compareOrders(a.order, b.order) || a.task.localeCompare(b.task);
   });
+};

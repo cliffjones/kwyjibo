@@ -5,6 +5,7 @@ import { getNextId } from '../../utils/get-next-id';
 import { reset, respond, selectTopics, setCustomData, setScrollPosition, startDeck } from '../actions';
 import { createInitialState } from '../helpers/create-initial-state';
 import { createResetState } from '../helpers/create-reset-state';
+import { getTopicKey } from '../helpers/get-topic-key';
 import { isValidRating } from '../helpers/is-valid-rating';
 import { sortItems } from '../helpers/sort-items';
 import { sortItemsByOrder } from '../helpers/sort-items-by-order';
@@ -116,7 +117,7 @@ export const createAppReducer = (initialState: AppState) => {
       })
 
       .addCase(startDeck, (state, action) => {
-        const selectedItems = state.items.filter(({ topic, task }) => state.selectedTopics.includes(topic || task));
+        const selectedItems = state.items.filter((item) => state.selectedTopics.includes(getTopicKey(item)));
         const customDataForStart = action.payload?.customData ?? state.customData;
         const resolvedCustomDataForStart =
           action.payload?.resolvedCustomData ?? (state.resolvedCustomData || customDataForStart);

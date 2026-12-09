@@ -4,6 +4,7 @@ import { normalizeDeckConfig } from '../../helpers/normalize-deck-config';
 import { parseFileData } from '../../helpers/parse-file-data';
 import type { DeckConfig, HistoryItem, TaskData, TaskItem } from '../../types';
 import type { AppState } from '../types';
+import { getTopicKey } from './get-topic-key';
 import { sortItems } from './sort-items';
 import { sortItemsByOrder } from './sort-items-by-order';
 
@@ -70,7 +71,7 @@ export const createInitialState = (
     ratingTotal,
     ratingCount,
     sourcePath,
-    selectedTopics: [...new Set(items.map(({ topic, task }) => topic || task))],
+    selectedTopics: [...new Set(items.map(getTopicKey))],
     remainingIds: ids,
     currentId: ids.length ? ids[0] : null,
     history,

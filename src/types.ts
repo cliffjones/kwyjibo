@@ -66,6 +66,7 @@ export type ResponseData = {
 export type TaskData = {
   task: string;
   topic?: string;
+  topicOrder?: number;
   type?: string;
   solution?: string;
   responses?: ResponseData[];
@@ -76,6 +77,7 @@ export type TaskItem = {
   id: number;
   type: string;
   topic: string;
+  topicOrder?: number;
   task: string;
   solution: string;
   responses: ResponseData[];

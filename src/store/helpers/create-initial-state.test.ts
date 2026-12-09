@@ -77,6 +77,7 @@ describe('createInitialState', () => {
         id: 1,
         type: 'task',
         topic: 'Beta',
+        topicOrder: 2,
         task: 'Third',
         solution: '',
         responses: [],
@@ -87,6 +88,7 @@ describe('createInitialState', () => {
         id: 2,
         type: 'task',
         topic: 'Alpha',
+        topicOrder: 1,
         task: 'Second',
         solution: '',
         responses: [],
@@ -97,6 +99,7 @@ describe('createInitialState', () => {
         id: 3,
         type: 'task',
         topic: 'Alpha',
+        topicOrder: 1,
         task: 'First',
         solution: '',
         responses: [],
@@ -104,14 +107,43 @@ describe('createInitialState', () => {
       },
     ]);
 
-    expect(state.items.map(({ task }) => task)).toEqual(['Second', 'Third', 'First', 'Last']);
+    expect(state.items.map(({ task }) => task)).toEqual(['Last', 'First', 'Second', 'Third']);
   });
 
   it.each(['mix', 'test'])('uses ordered ratings to prioritize %s mode items', (mode) => {
     const state = createInitialState('/ordered', { mode }, [
-      { id: 0, type: 'task', topic: '', task: 'Unordered', solution: '', responses: [], rating: 0 },
-      { id: 1, type: 'task', topic: '', task: 'Later', solution: '', responses: [], rating: 0, order: 7 },
-      { id: 2, type: 'task', topic: '', task: 'First', solution: '', responses: [], rating: 0, order: -7 },
+      {
+        id: 0,
+        type: 'task',
+        topic: 'Zulu',
+        topicOrder: -100,
+        task: 'Unordered',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: 'task',
+        topic: 'Alpha',
+        topicOrder: -200,
+        task: 'Later',
+        solution: '',
+        responses: [],
+        rating: 0,
+        order: 7,
+      },
+      {
+        id: 2,
+        type: 'task',
+        topic: 'Middle',
+        topicOrder: 999,
+        task: 'First',
+        solution: '',
+        responses: [],
+        rating: 0,
+        order: -7,
+      },
     ]);
 
     expect(state.items.map(({ task }) => task)).toEqual(['First', 'Unordered', 'Later']);

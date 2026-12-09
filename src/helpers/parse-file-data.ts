@@ -77,22 +77,25 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
   // Step through each block to process it as a task item.
   const items: TaskData[] = [];
   let topic = '';
+  let topicOrder: number | undefined;
   blocks.forEach((block) => {
     const firstLine = extractLineConfig(block[0]);
     const task = firstLine.content;
     const orderNum = firstLine.config?.order;
     const orderObject = orderNum == null ? {} : { order: orderNum };
+    const topicObject = topicOrder == null ? {} : { topicOrder };
 
     if (block.length === 1) {
       // Topic or simple item.
-      if (block[0].startsWith(K_DELIMS.topic)) {
-        topic = block[0].slice(1).trim();
+      if (firstLine.content.startsWith(K_DELIMS.topic)) {
+        topic = firstLine.content.slice(1).trim();
+        topicOrder = orderNum;
       } else {
-        items.push({ topic, task, solution: '', ...orderObject });
+        items.push({ topic, ...topicObject, task, solution: '', ...orderObject });
       }
     } else if (block.length === 2) {
       // Simple flashcard.
-      items.push({ topic, task, solution: block[1], ...orderObject });
+      items.push({ topic, ...topicObject, task, solution: block[1], ...orderObject });
     } else if (block.length >= 3) {
       // Multiple-choice question.
       const responses: ResponseData[] = block.slice(1).map((line, index) => {
@@ -104,7 +107,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
           order: responseLine.config?.order ?? 0,
         };
       });
-      items.push({ topic, task, responses, ...orderObject });
+      items.push({ topic, ...topicObject, task, responses, ...orderObject });
     }
   });
 

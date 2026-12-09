@@ -3,6 +3,7 @@ import { Provider } from 'react-redux';
 import { ITEM_TYPES } from '../../helpers/constants';
 import { createAppStore } from '../../store';
 import { setCustomData } from '../../store/actions';
+import { getTopicKey } from '../../store/helpers/get-topic-key';
 import type { TaskItem } from '../../types';
 import { Setup } from './index';
 
@@ -83,7 +84,7 @@ describe('Setup', () => {
     fireEvent.change(screen.getByLabelText('Custom card data:'), {
       target: { value: 'updated deck' },
     });
-    expect(store.getState().kwyjibo.selectedTopics).toEqual(['Zulu']);
+    expect(store.getState().kwyjibo.selectedTopics).toEqual([getTopicKey(items[0])]);
     expect(handleTextChange).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
@@ -92,6 +93,28 @@ describe('Setup', () => {
       expect(store.getState().kwyjibo.initializing).toBe(false);
       expect(store.getState().kwyjibo.items.map((item) => item.topic)).toEqual(['Zulu']);
     });
+  });
+
+  it('renders identically labeled topics as independently selectable groups', () => {
+    const orderedItems = [
+      { ...items[0], topic: 'Repeated', topicOrder: 1, id: 0 },
+      { ...items[1], topic: 'Repeated', topicOrder: 2, id: 1 },
+    ];
+    const store = createAppStore('/repeated-topics', {}, orderedItems);
+
+    render(
+      <Provider store={store}>
+        <Setup customData="" handleTextChange={vi.fn()} />
+      </Provider>,
+    );
+
+    const topics = screen.getAllByRole('checkbox', { name: 'Repeated' });
+    expect(topics).toHaveLength(2);
+
+    fireEvent.click(topics[1]);
+    expect(store.getState().kwyjibo.selectedTopics).toHaveLength(1);
+    expect(topics[0]).toBeChecked();
+    expect(topics[1]).not.toBeChecked();
   });
 
   it('disables Start only when custom data and available topics are both empty', () => {

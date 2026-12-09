@@ -100,6 +100,33 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('parses only order from topic line configuration', () => {
+    expect(
+      parseFileData('{ order: "3", left: true } # Ordered Topic\n\nQuestion?\n\n# Default Topic\n\nAnother?'),
+    ).toEqual([
+      {},
+      { topic: 'Ordered Topic', topicOrder: 3, task: 'Question?', solution: '' },
+      { topic: 'Default Topic', task: 'Another?', solution: '' },
+    ]);
+  });
+
+  it('does not emit configured topic lines as task items', () => {
+    const [, ...items] = parseFileData(
+      '{order: 3} # THREE\n\n{order: 1} Test3\n\n{order: 2} Testing 3.\n\n' +
+        '{order: 1} # ONE\n\n{order: 1} Test1\n\nTesting 1.\n\n' +
+        '{order: 2} # TWO\n\nTest2\n\n{order: 1} Testing 2.',
+    );
+
+    expect(items).toEqual([
+      { topic: 'THREE', topicOrder: 3, task: 'Test3', solution: '', order: 1 },
+      { topic: 'THREE', topicOrder: 3, task: 'Testing 3.', solution: '', order: 2 },
+      { topic: 'ONE', topicOrder: 1, task: 'Test1', solution: '', order: 1 },
+      { topic: 'ONE', topicOrder: 1, task: 'Testing 1.', solution: '' },
+      { topic: 'TWO', topicOrder: 2, task: 'Test2', solution: '' },
+      { topic: 'TWO', topicOrder: 2, task: 'Testing 2.', solution: '', order: 1 },
+    ]);
+  });
+
   it('parses response value and order configuration', () => {
     const [, item] = parseFileData(
       '# Topic\n\nWhich answer?\n{value: 4} Almost\n{order: 2} Fixed second\n{ order: 3, value: 2 } Partially correct',
