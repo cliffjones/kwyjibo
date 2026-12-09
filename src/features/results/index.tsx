@@ -4,6 +4,7 @@ import type { RootState } from '../../store';
 import { Button } from '../../ui/button';
 import { ButtonSet } from '../../ui/button/button-set';
 import { Card } from '../../ui/card';
+import { Content } from '../../ui/content';
 import { Icon } from '../../ui/icon';
 import { getResults } from './helpers/get-results';
 
@@ -15,7 +16,8 @@ export const Results = ({ endTime, handleReset }: { endTime: number; handleReset
   const startTime = useSelector((state: RootState) => state.kwyjibo.startTime);
 
   return (
-    <Card heading={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, deckConfig)}>
+    <Card>
+      <Content text={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, deckConfig)} variant="fill" />
       <ButtonSet>
         <Button onClick={handleReset}>
           <Icon name="reset" />

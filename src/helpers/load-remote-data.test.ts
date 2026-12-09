@@ -20,12 +20,12 @@ describe('loadRemoteData', () => {
   it('parses a successful remote text response into config and task data', async () => {
     vi.mocked(loadRemoteText).mockResolvedValue('Question?\n\nAnswer.');
     vi.mocked(parseFileData).mockReturnValue([
-      { title: 'Deck title', mode: 'mix' },
+      { title: 'Deck title', mode: 'shuffle' },
       { task: 'Question?', solution: 'Answer.' },
     ] as any);
 
     await expect(loadRemoteData('https://example.com/cards.k')).resolves.toEqual([
-      { title: 'Deck title', mode: 'mix' },
+      { title: 'Deck title', mode: 'shuffle' },
       { task: 'Question?', solution: 'Answer.' },
     ]);
     expect(parseFileData).toHaveBeenCalledWith('Question?\n\nAnswer.');
@@ -38,6 +38,6 @@ describe('loadRemoteData', () => {
     await expect(loadRemoteData('https://example.com/cards.k')).resolves.toEqual([{ mode: 'search' }]);
 
     vi.mocked(parseFileData).mockReturnValue([{ mode: 'invalid' }] as any);
-    await expect(loadRemoteData('https://example.com/cards.k')).resolves.toEqual([{ mode: 'mix' }]);
+    await expect(loadRemoteData('https://example.com/cards.k')).resolves.toEqual([{ mode: 'shuffle' }]);
   });
 });

@@ -24,7 +24,7 @@ export const createInitialState = (
   history: HistoryItem[] = [],
 ): AppState => {
   const normalizedConfig = normalizeDeckConfig({ ...deckConfig });
-  const shuffled = normalizedConfig.mode === DECK_MODES.mix || normalizedConfig.mode === DECK_MODES.test;
+  const shuffled = normalizedConfig.mode === DECK_MODES.shuffle || normalizedConfig.mode === DECK_MODES.quiz;
   const items: TaskItem[] = loadedItems.map((item) => ({
     ...item,
     rating: shuffled && item.order != null ? item.order / Number.MAX_SAFE_INTEGER : item.rating,
@@ -44,7 +44,7 @@ export const createInitialState = (
   const orderedItems = [...orderDeckItems(finalConfig, items)];
   items.length = 0;
   items.push(...orderedItems);
-  const finalShuffled = finalConfig.mode === DECK_MODES.mix || finalConfig.mode === DECK_MODES.test;
+  const finalShuffled = finalConfig.mode === DECK_MODES.shuffle || finalConfig.mode === DECK_MODES.quiz;
   if (finalShuffled) {
     items.forEach((item) => {
       if (item.order != null) {

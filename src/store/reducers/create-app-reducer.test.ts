@@ -43,9 +43,9 @@ describe('createAppReducer', () => {
     expect(mastered.currentId).toBe(1);
   });
 
-  it('removes test-mode items after any rating while advancing like mix mode', () => {
+  it('removes quiz-mode items after any rating while advancing like shuffle mode', () => {
     const second = { ...item, id: 1, task: 'Second?' };
-    const initial = createInitialState('/science', { mode: 'test' }, [item, second], '', false, 1);
+    const initial = createInitialState('/science', { mode: 'quiz' }, [item, second], '', false, 1);
     const reducer = createAppReducer(initial);
     const firstId = initial.currentId ?? 0;
     const nextId = firstId === 0 ? 1 : 0;
@@ -57,8 +57,8 @@ describe('createAppReducer', () => {
     expect(rated.history).toHaveLength(1);
   });
 
-  it('removes the final test-mode item on a successful rating', () => {
-    const initial = createInitialState('/science', { mode: 'test' }, [item], '', false, 1);
+  it('removes the final quiz-mode item on a successful rating', () => {
+    const initial = createInitialState('/science', { mode: 'quiz' }, [item], '', false, 1);
     const reducer = createAppReducer(initial);
 
     const rated = reducer(initial, respond({ rating: 5 }));

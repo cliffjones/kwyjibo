@@ -51,7 +51,7 @@ export const createAppReducer = (initialState: AppState) => {
         state.ratingTotal += rating - 1;
         state.ratingCount++;
 
-        const itemIsMastered = currentIndex !== -1 && (rating > 4 || state.deckConfig.mode === DECK_MODES.test);
+        const itemIsMastered = currentIndex !== -1 && (rating > 4 || state.deckConfig.mode === DECK_MODES.quiz);
         const itemIsLast = currentIndex === state.remainingIds.length - 1;
 
         if (itemIsMastered) {
@@ -86,7 +86,7 @@ export const createAppReducer = (initialState: AppState) => {
         // If we hit the end of the list, re-sort and start with first or second item.
         if (itemIsLast || nextId == null) {
           state.items =
-            state.deckConfig.mode === DECK_MODES.mix || state.deckConfig.mode === DECK_MODES.test
+            state.deckConfig.mode === DECK_MODES.shuffle || state.deckConfig.mode === DECK_MODES.quiz
               ? sortItems(state.items)
               : sortItemsByOrder(state.items);
           state.remainingIds = state.items.filter(({ id }) => state.remainingIds.includes(id)).map(({ id }) => id);

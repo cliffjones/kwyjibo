@@ -60,7 +60,7 @@ export const Setup = ({
 
   return (
     <Card heading={getField(deckConfig, 'heading')}>
-      {deckConfig.intro ? <Content text={deckConfig.intro} /> : null}
+      {deckConfig.intro ? <Content text={deckConfig.intro} variant="fill" /> : null}
 
       {!deckConfig.locked ? (
         <>

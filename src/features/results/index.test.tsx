@@ -13,7 +13,7 @@ describe('Results', () => {
       </Provider>,
     );
 
-    expect(screen.getByRole('heading', { name: 'No cards selected.' })).toBeVisible();
+    expect(screen.getByText('No cards selected.')).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
     expect(handleReset).toHaveBeenCalledOnce();
   });

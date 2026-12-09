@@ -9,7 +9,7 @@ describe('createInitialState', () => {
       resultsMessage: 'Results',
     };
 
-    expect(createInitialState('/test', deckConfig).deckConfig).toEqual({ ...deckConfig, mode: 'mix' });
+    expect(createInitialState('/test', deckConfig).deckConfig).toEqual({ ...deckConfig, mode: 'shuffle' });
   });
 
   it('sorts loaded items and assigns stable ids', () => {
@@ -48,7 +48,7 @@ describe('createInitialState', () => {
 
     const state = createInitialState('/test', {}, [], '', false, 123, 3, 2, undefined, parsedCustomData);
 
-    expect(state.deckConfig).toEqual({ title: 'Custom deck', mode: 'mix' });
+    expect(state.deckConfig).toEqual({ title: 'Custom deck', mode: 'shuffle' });
     expect(state.startTime).toBe(123);
     expect(state.items).toHaveLength(1);
     expect(state.items[0]).toMatchObject({ task: 'Custom question?', solution: 'Custom answer.' });
@@ -63,40 +63,36 @@ describe('createInitialState', () => {
   });
 
   it('applies ordering when the final merged config enables it', () => {
-    const state = createInitialState(
-      '/ordered',
-      { ordered: true, mode: 'list' },
-      [
-        {
-          id: 0,
-          type: 'task',
-          topic: 'First',
-          task: 'One',
-          solution: '',
-          responses: [],
-          rating: 0,
-        },
-        {
-          id: 1,
-          type: 'task',
-          topic: 'First',
-          task: 'Explicit',
-          solution: '',
-          responses: [],
-          rating: 0,
-          order: 5,
-        },
-        {
-          id: 2,
-          type: 'task',
-          topic: 'Second',
-          task: 'One again',
-          solution: '',
-          responses: [],
-          rating: 0,
-        },
-      ],
-    );
+    const state = createInitialState('/ordered', { ordered: true, mode: 'list' }, [
+      {
+        id: 0,
+        type: 'task',
+        topic: 'First',
+        task: 'One',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: 'task',
+        topic: 'First',
+        task: 'Explicit',
+        solution: '',
+        responses: [],
+        rating: 0,
+        order: 5,
+      },
+      {
+        id: 2,
+        type: 'task',
+        topic: 'Second',
+        task: 'One again',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
 
     expect(state.items.map(({ topicOrder, order }) => ({ topicOrder, order }))).toEqual([
       { topicOrder: 1, order: 1 },
@@ -153,7 +149,7 @@ describe('createInitialState', () => {
     expect(state.items.map(({ task }) => task)).toEqual(['Last', 'First', 'Second', 'Third']);
   });
 
-  it.each(['mix', 'test'])('uses ordered ratings to prioritize %s mode items', (mode) => {
+  it.each(['shuffle', 'quiz'])('uses ordered ratings to prioritize %s mode items', (mode) => {
     const state = createInitialState('/ordered', { mode }, [
       {
         id: 0,
