@@ -54,6 +54,7 @@ export type DeckConfig = {
   mosaicUrlCopiedMessage?: string;
   mode?: string;
   binary?: boolean;
+  ordered?: boolean;
   locked?: boolean;
 };
 

@@ -6,6 +6,7 @@ import { extractResponseConfig } from './extract-response-config';
 import { isDeckConfig } from './is-deck-config';
 import { isTaskData } from './is-task-data';
 import { normalizeDataText } from './normalize-data-text';
+import { orderDeckItems } from './order-deck-items';
 import { parseJson } from './parse-json';
 import { trimDataText } from './trim-data-text';
 
@@ -39,7 +40,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
         };
       });
       if (taskData.every(isTaskData)) {
-        return [deckConfig, ...taskData];
+        return [deckConfig, ...orderDeckItems(deckConfig, taskData)];
       }
     }
   }
@@ -78,24 +79,38 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
   const items: TaskData[] = [];
   let topic = '';
   let topicOrder: number | undefined;
+  let topicIndex = 0;
+  let taskIndex = 0;
   blocks.forEach((block) => {
     const firstLine = extractLineConfig(block[0]);
     const task = firstLine.content;
     const orderNum = firstLine.config?.order;
-    const orderObject = orderNum == null ? {} : { order: orderNum };
-    const topicObject = topicOrder == null ? {} : { topicOrder };
+    const isTopic = block.length === 1 && firstLine.content.startsWith(K_DELIMS.topic);
+    if (!isTopic && deckConfig.ordered === true) {
+      taskIndex++;
+    }
+    const taskOrder = orderNum ?? (deckConfig.ordered === true ? taskIndex : undefined);
+    const orderObject = taskOrder == null ? {} : { order: taskOrder };
 
     if (block.length === 1) {
       // Topic or simple item.
-      if (firstLine.content.startsWith(K_DELIMS.topic)) {
+      if (isTopic) {
         topic = firstLine.content.slice(1).trim();
-        topicOrder = orderNum;
+        topicIndex++;
+        taskIndex = 0;
+        topicOrder = orderNum ?? (deckConfig.ordered === true ? topicIndex : undefined);
       } else {
-        items.push({ topic, ...topicObject, task, solution: '', ...orderObject });
+        items.push({ topic, ...(topicOrder == null ? {} : { topicOrder }), task, solution: '', ...orderObject });
       }
     } else if (block.length === 2) {
       // Simple flashcard.
-      items.push({ topic, ...topicObject, task, solution: block[1], ...orderObject });
+      items.push({
+        topic,
+        ...(topicOrder == null ? {} : { topicOrder }),
+        task,
+        solution: block[1],
+        ...orderObject,
+      });
     } else if (block.length >= 3) {
       // Multiple-choice question.
       const responses: ResponseData[] = block.slice(1).map((line, index) => {
@@ -107,9 +122,9 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
           order: responseLine.config?.order ?? 0,
         };
       });
-      items.push({ topic, ...topicObject, task, responses, ...orderObject });
+      items.push({ topic, ...(topicOrder == null ? {} : { topicOrder }), task, responses, ...orderObject });
     }
   });
 
-  return [deckConfig, ...items];
+  return [deckConfig, ...orderDeckItems(deckConfig, items)];
 };

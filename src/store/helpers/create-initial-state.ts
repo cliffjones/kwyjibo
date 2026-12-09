@@ -1,6 +1,7 @@
 import { DECK_MODES } from '../../helpers/constants';
 import { createTaskItem } from '../../helpers/create-task-item';
 import { normalizeDeckConfig } from '../../helpers/normalize-deck-config';
+import { orderDeckItems } from '../../helpers/order-deck-items';
 import { parseFileData } from '../../helpers/parse-file-data';
 import type { DeckConfig, HistoryItem, TaskData, TaskItem } from '../../types';
 import type { AppState } from '../types';
@@ -40,6 +41,9 @@ export const createInitialState = (
   }
 
   const finalConfig = normalizeDeckConfig({ ...deckConfig, ...customDeckConfig });
+  const orderedItems = [...orderDeckItems(finalConfig, items)];
+  items.length = 0;
+  items.push(...orderedItems);
   const finalShuffled = finalConfig.mode === DECK_MODES.mix || finalConfig.mode === DECK_MODES.test;
   if (finalShuffled) {
     items.forEach((item) => {

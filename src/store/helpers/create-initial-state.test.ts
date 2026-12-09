@@ -62,6 +62,49 @@ describe('createInitialState', () => {
     });
   });
 
+  it('applies ordering when the final merged config enables it', () => {
+    const state = createInitialState(
+      '/ordered',
+      { ordered: true, mode: 'list' },
+      [
+        {
+          id: 0,
+          type: 'task',
+          topic: 'First',
+          task: 'One',
+          solution: '',
+          responses: [],
+          rating: 0,
+        },
+        {
+          id: 1,
+          type: 'task',
+          topic: 'First',
+          task: 'Explicit',
+          solution: '',
+          responses: [],
+          rating: 0,
+          order: 5,
+        },
+        {
+          id: 2,
+          type: 'task',
+          topic: 'Second',
+          task: 'One again',
+          solution: '',
+          responses: [],
+          rating: 0,
+        },
+      ],
+    );
+
+    expect(state.items.map(({ topicOrder, order }) => ({ topicOrder, order }))).toEqual([
+      { topicOrder: 1, order: 1 },
+      { topicOrder: 1, order: 5 },
+      { topicOrder: 2, order: 1 },
+    ]);
+  });
+
   it.each(['list', 'table', 'search', 'book', 'game'])('deterministically sorts %s mode items', (mode) => {
     const state = createInitialState('/ordered', { mode }, [
       {

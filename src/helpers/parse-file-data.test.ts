@@ -127,6 +127,47 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('automatically numbers topics and cards independently when ordered', () => {
+    expect(
+      parseFileData(
+        '{ ordered }\n\n# First\n\nFirst task\n\n{order: 5} First explicit\n\n' +
+          '{order: 8} # Second\n\nSecond task\n\n{order: 2} Second explicit\n\nThird task\n\n' +
+          '# Third\n\nThird topic task',
+      ),
+    ).toEqual([
+      { ordered: true },
+      { topic: 'First', topicOrder: 1, task: 'First task', solution: '', order: 1 },
+      { topic: 'First', topicOrder: 1, task: 'First explicit', solution: '', order: 5 },
+      { topic: 'Second', topicOrder: 8, task: 'Second task', solution: '', order: 1 },
+      { topic: 'Second', topicOrder: 8, task: 'Second explicit', solution: '', order: 2 },
+      { topic: 'Second', topicOrder: 8, task: 'Third task', solution: '', order: 3 },
+      { topic: 'Third', topicOrder: 3, task: 'Third topic task', solution: '', order: 1 },
+    ]);
+  });
+
+  it('does not count topicless tasks as a topic in ordered decks', () => {
+    expect(parseFileData('{ ordered }\n\nStandalone\n\n# First topic\n\nTopic task')).toEqual([
+      { ordered: true },
+      { topic: '', task: 'Standalone', solution: '', order: 1 },
+      { topic: 'First topic', topicOrder: 1, task: 'Topic task', solution: '', order: 1 },
+    ]);
+  });
+
+  it('applies automatic ordering to array-based task data', () => {
+    expect(
+      parseFileData(
+        '[{ordered:true}, {topic:"A",task:"First"}, {topic:"A",task:"Explicit",order:9}, ' +
+          '{topic:"B",task:"Second",topicOrder:4}, {topic:"B",task:"Third"}]',
+      ),
+    ).toEqual([
+      { ordered: true },
+      { topic: 'A', topicOrder: 1, task: 'First', order: 1 },
+      { topic: 'A', topicOrder: 1, task: 'Explicit', order: 9 },
+      { topic: 'B', topicOrder: 4, task: 'Second', order: 1 },
+      { topic: 'B', topicOrder: 4, task: 'Third', order: 2 },
+    ]);
+  });
+
   it('parses response value and order configuration', () => {
     const [, item] = parseFileData(
       '# Topic\n\nWhich answer?\n{value: 4} Almost\n{order: 2} Fixed second\n{ order: 3, value: 2 } Partially correct',
