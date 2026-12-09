@@ -12,11 +12,13 @@ import { hideMosaic } from './features/mosaic/helpers/hide-mosaic';
 import { Results } from './features/results';
 import { Setup } from './features/setup';
 import { Task } from './features/task';
+import { TaskTable } from './features/task/task-table';
 import { DECK_MODES, K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
 import { useScrollPosition } from './hooks/use-scroll-position';
 import { type AppDispatch, type RootState } from './store';
 import { reset, respond, setCustomData } from './store/actions';
+import { getTopicKey } from './store/helpers/get-topic-key';
 import './style/index.scss';
 import { Button } from './ui/button';
 import { ButtonSet } from './ui/button/button-set';
@@ -67,6 +69,10 @@ export const App = ({ path }: { path: string }) => {
   };
 
   const confirmReset = () => {
+    if (deckConfig.mode === DECK_MODES.table) {
+      void handleReset();
+      return;
+    }
     setConfirmingReset(true);
   };
 
@@ -184,7 +190,24 @@ export const App = ({ path }: { path: string }) => {
                   </Card>
                 ) : null}
                 {remainingIds.length && currentItem ? (
-                  deckConfig.mode === DECK_MODES.list || deckConfig.mode === DECK_MODES.book ? (
+                  deckConfig.mode === DECK_MODES.table ? (
+                    Array.from(
+                      [...remainingIds]
+                      .map((id) => items.find((item) => item.id === id))
+                      .filter((item): item is NonNullable<typeof item> => item != null)
+                      .reduce<Map<string, typeof items>>((tables, item) => {
+                        const key = getTopicKey(item);
+                        tables.set(key, [...(tables.get(key) ?? []), item]);
+                        return tables;
+                      }, new Map())
+                        .entries(),
+                    ).map(([key, tableItems]) => (
+                      <TaskTable
+                        key={key}
+                        items={tableItems}
+                      />
+                    ))
+                  ) : deckConfig.mode === DECK_MODES.list || deckConfig.mode === DECK_MODES.book ? (
                     remainingIds.map((id) => {
                       const item = items.find((task) => task.id === id);
                       return item ? (

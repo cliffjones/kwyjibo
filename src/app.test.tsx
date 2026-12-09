@@ -252,6 +252,64 @@ describe('App', () => {
     expect(store.getState().kwyjibo.remainingIds).toEqual([0, 1]);
   });
 
+  it('renders table cards by topic and resets immediately from the header', async () => {
+    const store = createAppStore('/table', { mode: 'table' }, [
+      {
+        id: 0,
+        type: ITEM_TYPES.flash,
+        topic: 'First topic',
+        topicOrder: 1,
+        task: 'First question.',
+        solution: 'First answer.',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: ITEM_TYPES.choice,
+        topic: 'First topic',
+        topicOrder: 1,
+        task: 'Second question.',
+        solution: '',
+        responses: [
+          { text: 'Incorrect', value: 1, order: 0 },
+          { text: 'Correct', value: 5, order: 1 },
+        ],
+        rating: 0,
+      },
+      {
+        id: 2,
+        type: ITEM_TYPES.simple,
+        topic: 'Second topic',
+        topicOrder: 2,
+        task: 'Second topic task.',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+    mockedLoadItems.mockResolvedValue([{ mode: 'table' }]);
+    renderApp('/table', store);
+
+    const tables = screen.getAllByRole('table');
+    expect(tables).toHaveLength(2);
+    expect(within(tables[0]).getAllByRole('row')).toHaveLength(2);
+    expect(within(tables[0]).getByText('First answer.')).toBeInTheDocument();
+    expect(within(tables[0]).getByText('Correct')).toBeInTheDocument();
+    expect(within(tables[1]).getAllByRole('row')).toHaveLength(1);
+    expect(screen.queryByTitle('Pretty much.')).not.toBeInTheDocument();
+
+    expect(screen.queryByRole('button', { name: 'Close table' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTitle('Reset'));
+    expect(screen.queryByText('Really end this session and reset the deck?')).not.toBeInTheDocument();
+    expect(mockedLoadItems).toHaveBeenCalled();
+    await waitFor(() => expect(store.getState().kwyjibo.initializing).toBe(true));
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What Do You Want to Work On Today?' })).toBeInTheDocument();
+    expect(store.getState().kwyjibo.history).toHaveLength(0);
+  });
+
   it('shows only one task at a time in game mode and advances after completion', () => {
     const store = createAppStore('/game', { mode: 'game' }, [
       {

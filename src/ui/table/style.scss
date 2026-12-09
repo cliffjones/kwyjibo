@@ -1,0 +1,23 @@
+@use '../../style/color';
+@use '../../style/size';
+@use '../../style/space';
+
+.table {
+  border-collapse: collapse;
+  text-align: start;
+  width: 100%;
+
+  td {
+    border-bottom: size.$border solid color.$shadow;
+    padding: space.$mid;
+    vertical-align: top;
+  }
+
+  td + td {
+    border-inline-start: size.$border solid color.$shadow;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
