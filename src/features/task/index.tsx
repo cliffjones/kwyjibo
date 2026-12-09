@@ -1,10 +1,10 @@
 import { useId, useState, type ChangeEvent } from 'react';
 import { useSelector } from 'react-redux';
-import { ITEM_TYPES } from '../../helpers/constants';
+import { DECK_MODES, ITEM_TYPES } from '../../helpers/constants';
 import { getField } from '../../helpers/get-field';
 import { sortResponses } from '../../helpers/sort-responses';
 import type { RootState } from '../../store';
-import type { TaskItem } from '../../types';
+import type { ResponseData, TaskItem } from '../../types';
 import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';
 import { ButtonSet } from '../../ui/button/button-set';
@@ -31,15 +31,28 @@ export const Task = ({
 }) => {
   const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const [revealed, setRevealed] = useState(false);
+  const [choiceReview, setChoiceReview] = useState<{ response: ResponseData; solution: string } | null>(null);
   const [inputValue, setInputValue] = useState(item.default ?? '');
   const taskLabelId = useId();
   const validRating = item.rating >= 1 && item.rating < 5 ? item.rating : 0;
   const sortedResponses = sortResponses(item.responses);
+  const choiceSolution = item.responses.find(({ value }) => value === 5)?.text;
+  const deferredChoiceModes = [DECK_MODES.shuffle, DECK_MODES.list, DECK_MODES.book, DECK_MODES.game];
 
   const rate = (rating: number, response?: string) => {
     setRevealed(false);
+    setChoiceReview(null);
     setInputValue(item.default ?? '');
     handleRating(rating, getEventTime(), response);
+  };
+
+  const chooseResponse = (response: ResponseData) => {
+    if (response.value < 5 && choiceSolution && deferredChoiceModes.includes(deckConfig.mode ?? '')) {
+      setChoiceReview({ response, solution: choiceSolution });
+      return;
+    }
+
+    rate(response.value, response.text);
   };
 
   return (
@@ -74,13 +87,15 @@ export const Task = ({
       >
         {item.task ? <Content text={item.task} variant="fill" id={taskLabelId} /> : null}
         {item.type === ITEM_TYPES.choice && sortedResponses.length ? (
-          <ButtonSet variant="responses">
-            {sortedResponses.map((response, index) => (
-              <Button key={`${index}: ${response.text}`} onClick={() => rate(response.value, response.text)}>
-                <Content text={response.text} />
-              </Button>
-            ))}
-          </ButtonSet>
+          choiceReview ? null : (
+            <ButtonSet variant="responses">
+              {sortedResponses.map((response, index) => (
+                <Button key={`${index}: ${response.text}`} onClick={() => chooseResponse(response)}>
+                  <Content text={response.text} />
+                </Button>
+              ))}
+            </ButtonSet>
+          )
         ) : item.type === ITEM_TYPES.input ? (
           <>
             <Input
@@ -104,7 +119,17 @@ export const Task = ({
           <Rating handleRating={rate} binary={deckConfig.binary} />
         )}
       </Card>
-      {item.solution && revealed ? (
+      {choiceReview ? (
+        <Card>
+          <Content text={choiceReview.solution} variant="fill" />
+          <ButtonSet>
+            <Button onClick={() => rate(choiceReview.response.value, choiceReview.response.text)}>
+              <Icon name="point-right" />
+              Continue
+            </Button>
+          </ButtonSet>
+        </Card>
+      ) : item.solution && revealed ? (
         <Card>
           <Content text={item.solution} variant="fill" />
           <Rating handleRating={rate} binary={deckConfig.binary} />

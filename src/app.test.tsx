@@ -353,7 +353,7 @@ describe('App', () => {
   });
 
   it('records the selected quiz response in rating history', () => {
-    const store = createAppStore('/quiz');
+    const store = createAppStore('/quiz', { mode: 'quiz' });
     store.dispatch(setCustomData('# Science\n\nWhich answer?\nCorrect\nIncorrect'));
 
     renderApp('/quiz', store);
@@ -364,6 +364,40 @@ describe('App', () => {
     expect(store.getState().kwyjibo.history[0]).toMatchObject({
       type: ITEM_TYPES.choice,
       topic: 'Science',
+      task: 'Which answer?',
+      response: 'Incorrect',
+      rating: 1,
+    });
+  });
+
+  it('waits for continue before rating an incorrect shuffle choice', () => {
+    const store = createAppStore('/shuffle-choice', { mode: 'shuffle' }, [
+      {
+        id: 0,
+        type: ITEM_TYPES.choice,
+        topic: 'Science',
+        task: 'Which answer?',
+        solution: '',
+        responses: [
+          { text: 'Correct', value: 5, order: 0 },
+          { text: 'Incorrect', value: 1, order: 1 },
+        ],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+    renderApp('/shuffle-choice', store);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Incorrect' }));
+
+    expect(store.getState().kwyjibo.history).toHaveLength(0);
+    expect(screen.queryByRole('button', { name: 'Incorrect' })).not.toBeInTheDocument();
+    expect(screen.getByText('Correct')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+
+    expect(store.getState().kwyjibo.history[0]).toMatchObject({
+      type: ITEM_TYPES.choice,
       task: 'Which answer?',
       response: 'Incorrect',
       rating: 1,

@@ -79,9 +79,48 @@ describe('Task', () => {
     expect(screen.queryByText('Got it?')).not.toBeInTheDocument();
   });
 
-  it('rates a multiple-choice response using a configured partial value', () => {
+  it.each(['shuffle', 'list', 'book', 'game'])(
+    'reveals the first correct choice before continuing in %s mode',
+    (mode) => {
+      const handleRating = vi.fn();
+      const store = createAppStore('/partial-choice', { mode });
+      const { container } = render(
+        <Provider store={store}>
+          <Task
+            item={{
+              ...item,
+              type: ITEM_TYPES.choice,
+              solution: '',
+              responses: [
+                { text: 'Almost', value: 4, order: 2 },
+                { text: 'First correct', value: 5, order: 3 },
+                { text: 'Second correct', value: 5, order: 1 },
+              ],
+            }}
+            handleRating={handleRating}
+          />
+        </Provider>,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Almost' }));
+
+      expect(handleRating).not.toHaveBeenCalled();
+      expect(screen.queryByRole('button', { name: 'Almost' })).not.toBeInTheDocument();
+      expect(screen.getByText('First correct')).toBeInTheDocument();
+      expect(screen.queryByText('Second correct')).not.toBeInTheDocument();
+      expect(container.querySelectorAll('.card')).toHaveLength(2);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+
+      expect(handleRating).toHaveBeenCalledWith(4, expect.any(Number), 'Almost');
+      expect(screen.getByRole('button', { name: 'Almost' })).toBeInTheDocument();
+      expect(container.querySelectorAll('.card')).toHaveLength(1);
+    },
+  );
+
+  it('rates a correct response immediately', () => {
     const handleRating = vi.fn();
-    const store = createAppStore('/partial-choice');
+    const store = createAppStore('/correct-choice');
     render(
       <Provider store={store}>
         <Task
@@ -89,15 +128,41 @@ describe('Task', () => {
             ...item,
             type: ITEM_TYPES.choice,
             solution: '',
-            responses: [{ text: 'Almost', value: 4, order: 1 }],
+            responses: [{ text: 'Correct', value: 5, order: 1 }],
           }}
           handleRating={handleRating}
         />
       </Provider>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Almost' }));
-    expect(handleRating).toHaveBeenCalledWith(4, expect.any(Number), 'Almost');
+    fireEvent.click(screen.getByRole('button', { name: 'Correct' }));
+    expect(handleRating).toHaveBeenCalledWith(5, expect.any(Number), 'Correct');
+    expect(screen.queryByRole('button', { name: 'Continue' })).not.toBeInTheDocument();
+  });
+
+  it('keeps immediate partial ratings in quiz mode', () => {
+    const handleRating = vi.fn();
+    const store = createAppStore('/quiz-choice', { mode: 'quiz' });
+    render(
+      <Provider store={store}>
+        <Task
+          item={{
+            ...item,
+            type: ITEM_TYPES.choice,
+            solution: '',
+            responses: [
+              { text: 'Incorrect', value: 1, order: 1 },
+              { text: 'Correct', value: 5, order: 2 },
+            ],
+          }}
+          handleRating={handleRating}
+        />
+      </Provider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Incorrect' }));
+    expect(handleRating).toHaveBeenCalledWith(1, expect.any(Number), 'Incorrect');
+    expect(screen.queryByRole('button', { name: 'Continue' })).not.toBeInTheDocument();
   });
 
   it('shows an input default and restores it after a rating', () => {
