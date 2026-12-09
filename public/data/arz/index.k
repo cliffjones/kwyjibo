@@ -24,9 +24,11 @@
   customDataHeading: 'بيانات الكروت بتاعتك:',
   customDataPlaceholder:
     '# الموضوع بيبدأ بعلامة الشباك\n\nالسطر لوحده بيكون مهمة مطلوب تتعمل.\n\nممكن كمان تستخدم سطرين:\nالسطر الأول سؤال، واللي بعده الإجابة.\nوالسطور اللي بعد كده بتبقى اختيارات غلط في أسئلة الاختيار من متعدد.',
+  searchLabel: 'دور:',
   startButton: 'ابدأ',
   historyHeading: 'نشاطك',
   revealButton: 'ورّيني الإجابة',
+  continueButton: 'كمل',
   resetButton: 'إعادة ضبط',
   resetConfirmation: 'متأكد إنك عايز تخلص الجلسة دي وتعيد ضبط الرزمة؟',
   yesButton: 'أيوه',

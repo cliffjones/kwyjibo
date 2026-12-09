@@ -25,9 +25,11 @@
   customDataHeading: 'Ya own card data:',
   customDataPlaceholder:
     '# Topic dey start with hash sign\n\nOne line by itself na task to do.\n\nYou fit use two line too?\nThe first line na question, the next one na answer.\nAny line after dat go be wrong option for choose-one question.',
+  searchLabel: 'Search:',
   startButton: 'Begin am',
   historyHeading: 'Wetin You Don Do',
   revealButton: 'Make the answer show',
+  continueButton: 'Continue',
   resetButton: 'Start am afresh',
   resetConfirmation: 'You sure say you wan end dis session and reset the deck?',
   yesButton: 'Na so',

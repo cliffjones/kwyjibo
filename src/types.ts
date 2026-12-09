@@ -24,9 +24,11 @@ export type DeckConfig = {
   preloadedDataHeading?: string;
   customDataHeading?: string;
   customDataPlaceholder?: string;
+  searchLabel?: string;
   startButton?: string;
   historyHeading?: string;
   revealButton?: string;
+  continueButton?: string;
   resetButton?: string;
   resetConfirmation?: string;
   yesButton?: string;

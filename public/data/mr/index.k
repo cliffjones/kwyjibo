@@ -24,9 +24,11 @@
   customDataHeading: 'सानुकूल कार्ड माहिती:',
   customDataPlaceholder:
     '# विषय हॅशने सुरू होतो\n\nस्वतंत्र ओळ म्हणजे पूर्ण करायचे काम.\n\nदोन ओळींचे काय?\nपहिली ओळ प्रश्न आणि पुढची उत्तर.\nनंतरच्या ओळी बहुपर्यायी चुकीचे पर्याय आहेत.',
+  searchLabel: 'शोधा:',
   startButton: 'सुरू करा',
   historyHeading: 'तुमचे उपक्रम',
   revealButton: 'उत्तर दाखवा',
+  continueButton: 'पुढे जा',
   resetButton: 'रीसेट करा',
   resetConfirmation: 'हे सत्र संपवून डेक रीसेट करायचा आहे का?',
   yesButton: 'होय',

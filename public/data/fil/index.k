@@ -24,9 +24,11 @@
   customDataHeading: 'Custom na data ng card:',
   customDataPlaceholder:
     '# Nagsisimula sa Hash ang Paksa\n\nIsang gawaing tapusin ang hiwalay na linya.\n\nPaano kung pares ng linya?\nAng unang linya ang tanong, at ang kasunod ay ang sagot.\nAng mga linya pagkatapos nito ay mga maling pagpipilian.',
+  searchLabel: 'Maghanap:',
   startButton: 'Simulan',
   historyHeading: 'Ang Iyong Aktibidad',
   revealButton: 'Ipakita',
+  continueButton: 'Magpatuloy',
   resetButton: 'I-reset',
   resetConfirmation: 'Tapusin talaga ang session at i-reset ang deck?',
   yesButton: 'Oo',

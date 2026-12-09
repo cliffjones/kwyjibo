@@ -24,9 +24,11 @@
   customDataHeading: 'ብጁ የካርድ ውሂብ፥',
   customDataPlaceholder:
     '# ርዕስ በሀሽ ምልክት ይጀምራል\n\nአንድ መስመር የሚፈጸም ተግባር ነው።\n\nሁለት መስመሮችስ፧\nየመጀመሪያው መስመር ጥያቄ ነው፣ ቀጣዩም መልስ ነው።\nከዚያ በኋላ ያሉት መስመሮች ለብዙ ምርጫ ጥያቄ የተሳሳቱ አማራጮች ናቸው።',
+  searchLabel: 'ፈልግ:',
   startButton: 'ጀምር',
   historyHeading: 'የእርስዎ እንቅስቃሴ',
   revealButton: 'መልሱን አሳይ',
+  continueButton: 'ቀጥል',
   resetButton: 'ዳግም አስጀምር',
   resetConfirmation: 'ክፍለ ጊዜውን በእውነት ጨርሰው ዴኩን ዳግም ማስጀመር ይፈልጋሉ?',
   yesButton: 'አዎ',

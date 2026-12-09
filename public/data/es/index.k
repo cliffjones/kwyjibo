@@ -24,9 +24,11 @@
   customDataHeading: 'Datos de tarjeta a medida:',
   customDataPlaceholder:
     '# Un tema empieza con una almohadilla\n\nUna línea suelta es una tarea por hacer.\n\n¿Qué tal un par de líneas?\nLa primera línea es una pregunta y la siguiente es la respuesta.\nCualquier línea posterior son opciones incorrectas de opción múltiple.',
+  searchLabel: 'Buscar:',
   startButton: 'Comenzar',
   historyHeading: 'Tu actividad',
   revealButton: 'Revelar',
+  continueButton: 'Continuar',
   resetButton: 'Reiniciar',
   resetConfirmation: '¿De verdad quieres terminar esta sesión y restablecer el mazo?',
   yesButton: 'Sí',

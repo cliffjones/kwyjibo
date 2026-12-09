@@ -24,9 +24,11 @@
   customDataHeading: 'Données personnalisées des cartes :',
   customDataPlaceholder:
     '# Un thème commence par un dièse\n\nUne ligne isolée représente une tâche à accomplir.\n\nEt si l’on utilisait deux lignes ?\nLa première est une question et la suivante est la réponse.\nLes lignes suivantes deviennent des réponses incorrectes pour un choix multiple.',
+  searchLabel: 'Rechercher:',
   startButton: 'Commencer',
   historyHeading: 'Votre activité',
   revealButton: 'Afficher la réponse',
+  continueButton: 'Continuer',
   resetButton: 'Réinitialiser',
   resetConfirmation: 'Voulez-vous vraiment terminer cette session et réinitialiser le paquet ?',
   yesButton: 'Oui',

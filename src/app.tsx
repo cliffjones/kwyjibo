@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useState, type ChangeEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { HELP_PATH, MOSAIC_PATH } from './constants';
@@ -12,6 +12,7 @@ import { hideMosaic } from './features/mosaic/helpers/hide-mosaic';
 import { Results } from './features/results';
 import { Setup } from './features/setup';
 import { Task } from './features/task';
+import { getSecondaryContent } from './features/task/helpers/get-secondary-content';
 import { TaskTable } from './features/task/task-table';
 import { DECK_MODES, K_DELIMS } from './helpers/constants';
 import { getField } from './helpers/get-field';
@@ -25,6 +26,8 @@ import { ButtonSet } from './ui/button/button-set';
 import { Card } from './ui/card';
 import { Content } from './ui/content';
 import { Icon } from './ui/icon';
+import { Input } from './ui/input';
+import { looseSearch } from './utils/loose-search';
 
 const History = lazy(() => import('./features/history').then(({ History }) => ({ default: History })));
 
@@ -48,6 +51,7 @@ export const App = ({ path }: { path: string }) => {
   const [lastRating, setLastRating] = useState(0);
   const [ratingAnimationKey, setRatingAnimationKey] = useState(0);
   const [endTime, setEndTime] = useState(0);
+  const [searchValue, setSearchValue] = useState('');
 
   const helpMode = path.split('/').includes(HELP_PATH);
   const mosaicSegments = path
@@ -69,7 +73,7 @@ export const App = ({ path }: { path: string }) => {
   };
 
   const confirmReset = () => {
-    if (deckConfig.mode === DECK_MODES.table) {
+    if (deckConfig.mode === DECK_MODES.table || deckConfig.mode === DECK_MODES.search) {
       void handleReset();
       return;
     }
@@ -85,6 +89,7 @@ export const App = ({ path }: { path: string }) => {
     if (reset.fulfilled.match(result)) {
       setConfirmingReset(false);
       setEndTime(0);
+      setSearchValue('');
     }
   };
 
@@ -190,23 +195,38 @@ export const App = ({ path }: { path: string }) => {
                   </Card>
                 ) : null}
                 {remainingIds.length && currentItem ? (
-                  deckConfig.mode === DECK_MODES.table ? (
-                    Array.from(
-                      [...remainingIds]
-                      .map((id) => items.find((item) => item.id === id))
-                      .filter((item): item is NonNullable<typeof item> => item != null)
-                      .reduce<Map<string, typeof items>>((tables, item) => {
-                        const key = getTopicKey(item);
-                        tables.set(key, [...(tables.get(key) ?? []), item]);
-                        return tables;
-                      }, new Map())
-                        .entries(),
-                    ).map(([key, tableItems]) => (
-                      <TaskTable
-                        key={key}
-                        items={tableItems}
-                      />
-                    ))
+                  deckConfig.mode === DECK_MODES.table || deckConfig.mode === DECK_MODES.search ? (
+                    <>
+                      {deckConfig.mode === DECK_MODES.search ? (
+                        <Card>
+                          <Input
+                            label={getField(deckConfig, 'searchLabel')}
+                            value={searchValue}
+                            onChange={({ target: { value } }: ChangeEvent<HTMLInputElement>) => setSearchValue(value)}
+                          />
+                        </Card>
+                      ) : null}
+                      {Array.from(
+                        [...remainingIds]
+                          .map((id) => items.find((item) => item.id === id))
+                          .filter((item): item is NonNullable<typeof item> => item != null)
+                          .reduce<Map<string, typeof items>>((tables, item) => {
+                            const key = getTopicKey(item);
+                            tables.set(key, [...(tables.get(key) ?? []), item]);
+                            return tables;
+                          }, new Map())
+                          .entries(),
+                      ).map(([key, tableItems]) => {
+                        const visibleItems =
+                          deckConfig.mode === DECK_MODES.search
+                            ? tableItems.filter((item) =>
+                                looseSearch(`${item.task} ${getSecondaryContent(item)}`, searchValue),
+                              )
+                            : tableItems;
+
+                        return visibleItems.length ? <TaskTable key={key} items={visibleItems} /> : null;
+                      })}
+                    </>
                   ) : deckConfig.mode === DECK_MODES.list || deckConfig.mode === DECK_MODES.book ? (
                     remainingIds.map((id) => {
                       const item = items.find((task) => task.id === id);

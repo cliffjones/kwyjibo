@@ -50,9 +50,11 @@ export const LANG = {
   customDataHeading: 'Custom card data:',
   customDataPlaceholder:
     '# A Topic Begins with a Hash\n\nAn isolated line is a task to complete.\n\nHow about a pair of lines?\nThe first line is a question, and the next is the answer.\nAny subsequent lines are multiple-choice distractors.',
+  searchLabel: 'Search:',
   startButton: 'Start',
   historyHeading: 'Your Activity',
   revealButton: 'Reveal',
+  continueButton: 'Continue',
   resetButton: 'Reset',
   resetConfirmation: 'Really end this session and reset the deck?',
   yesButton: 'Yes',

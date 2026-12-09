@@ -24,9 +24,11 @@
   customDataHeading: 'داده‌های کارت دلخواه:',
   customDataPlaceholder:
     '# موضوع با یک نشانهٔ # آغاز می‌شود\n\nیک خطِ تنها، کاری برای انجام دادن است.\n\nدو خط چطور؟\nخط اول پرسش است و خط بعد پاسخ.\nخط‌های بعدی گزینه‌های نادرستِ چندگزینه‌ای هستند.',
+  searchLabel: 'جستجو:',
   startButton: 'شروع',
   historyHeading: 'فعالیت شما',
   revealButton: 'نمایش پاسخ',
+  continueButton: 'ادامه',
   resetButton: 'بازنشانی',
   resetConfirmation: 'واقعاً می‌خواهید این نشست را پایان دهید و دسته را بازنشانی کنید؟',
   yesButton: 'بله',

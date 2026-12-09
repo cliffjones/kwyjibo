@@ -24,9 +24,11 @@
   customDataHeading: 'Bayanan katuna na musamman:',
   customDataPlaceholder:
     '# Taken batu yana farawa da alamar hash\n\nLayi guda ɗaya aiki ne da za a yi.\n\nYaya game da layi biyu?\nLayin farko tambaya ce, na biyun kuma amsa ce.\nLayukan da suka biyo baya zaɓuɓɓukan amsa marasa daidai ne.',
+  searchLabel: 'Nema:',
   startButton: 'Fara',
   historyHeading: 'Ayyukanku',
   revealButton: 'Nuna amsa',
+  continueButton: 'Ci gaba',
   resetButton: 'Sake saitawa',
   resetConfirmation: 'Kana son kawo ƙarshen wannan zaman da sake saita dandalin da gaske?',
   yesButton: 'Eh',

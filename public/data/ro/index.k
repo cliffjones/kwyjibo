@@ -25,9 +25,11 @@
   customDataHeading: 'Date personalizate pentru cartonașe:',
   customDataPlaceholder:
     '# Un subiect începe cu un diez\n\nUn singur rând reprezintă o sarcină de îndeplinit.\n\nCe-ar fi să folosim două rânduri?\nPrimul rând este o întrebare, iar următorul este răspunsul.\nRândurile următoare sunt variante greșite pentru o întrebare cu răspunsuri multiple.',
+  searchLabel: 'Căutare:',
   startButton: 'Începe',
   historyHeading: 'Activitatea ta',
   revealButton: 'Arată răspunsul',
+  continueButton: 'Continuă',
   resetButton: 'Resetează',
   resetConfirmation: 'Sigur doriți să încheiați această sesiune și să resetați pachetul?',
   yesButton: 'Da',

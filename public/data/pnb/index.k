@@ -24,9 +24,11 @@
   customDataHeading: 'اپنی مرضی دے کارڈ دا ڈیٹا:',
   customDataPlaceholder:
     '# ہیش نال موضوع شروع ہوندا اے\n\nکَلّی سطر اک پورا کرن والا کم اے۔\n\nدو سطراں کیویں لگدیاں نیں؟\nپہلی سطر سوال اے، تے اگلی جواب۔\nاودے بعد دیاں ساریاں سطراں کثیر الانتخابی سوال دے غلط جواب نیں۔',
+  searchLabel: 'تلاش:',
   startButton: 'شروع کرو',
   historyHeading: 'تہاڈی سرگرمی',
   revealButton: 'جواب وکھاؤ',
+  continueButton: 'جاری رکھو',
   resetButton: 'پھر توں ترتیب دے او',
   resetConfirmation: 'کی واقعی ایہ سیشن ختم کر کے ڈیک دوبارہ ترتیب دینی اے؟',
   yesButton: 'ہاں',

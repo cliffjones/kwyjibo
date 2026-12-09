@@ -24,9 +24,11 @@
   customDataHeading: 'Anpassade kortdata:',
   customDataPlaceholder:
     '# Ett ämne börjar med en hashtag\n\nEn ensam rad är en uppgift att utföra.\n\nVad sägs om två rader?\nDen första raden är en fråga och nästa är svaret.\nAlla efterföljande rader är felaktiga svarsalternativ.',
+  searchLabel: 'Sök:',
   startButton: 'Starta',
   historyHeading: 'Din aktivitet',
   revealButton: 'Visa svar',
+  continueButton: 'Fortsätt',
   resetButton: 'Återställ',
   resetConfirmation: 'Vill du verkligen avsluta den här sessionen och återställa kortleken?',
   yesButton: 'Ja',

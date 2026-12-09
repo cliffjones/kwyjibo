@@ -25,9 +25,11 @@
   customDataHeading: 'Eigen kaartgegevens:',
   customDataPlaceholder:
     '# Een onderwerp begint met een hekje\n\nEen losse regel is een taak om uit te voeren.\n\nWat dacht je van twee regels?\nDe eerste regel is een vraag en de volgende het antwoord.\nAlle volgende regels zijn foute meerkeuzeopties.',
+  searchLabel: 'Zoeken:',
   startButton: 'Starten',
   historyHeading: 'Je activiteit',
   revealButton: 'Tonen',
+  continueButton: 'Doorgaan',
   resetButton: 'Opnieuw instellen',
   resetConfirmation: 'Wil je deze sessie echt beëindigen en het kaartspel opnieuw instellen?',
   yesButton: 'Ja',

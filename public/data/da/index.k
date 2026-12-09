@@ -24,9 +24,11 @@
   customDataHeading: 'Tilpassede kortdata:',
   customDataPlaceholder:
     '# Et emne begynder med en hashtag\n\nEn enkelt linje er en opgave, der skal udføres.\n\nHvad med to linjer?\nDen første linje er et spørgsmål, og den næste er svaret.\nEventuelle efterfølgende linjer er forkerte svarmuligheder.',
+  searchLabel: 'Søg:',
   startButton: 'Start',
   historyHeading: 'Din aktivitet',
   revealButton: 'Vis svar',
+  continueButton: 'Fortsæt',
   resetButton: 'Nulstil',
   resetConfirmation: 'Vil du virkelig afslutte denne session og nulstille sættet?',
   yesButton: 'Ja',

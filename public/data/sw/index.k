@@ -24,9 +24,11 @@
   customDataHeading: 'Data maalum ya kadi:',
   customDataPlaceholder:
     '# Mada huanza kwa alama ya reli\n\nMstari mmoja ni kazi ya kukamilisha.\n\nVipi kuhusu mistari miwili?\nMstari wa kwanza ni swali na unaofuata ni jibu.\nMistari mingine ni majibu yasiyo sahihi ya swali la kuchagua.',
+  searchLabel: 'Tafuta:',
   startButton: 'Anza',
   historyHeading: 'Shughuli zako',
   revealButton: 'Onyesha jibu',
+  continueButton: 'Endelea',
   resetButton: 'Weka upya',
   resetConfirmation: 'Una uhakika unataka kumaliza kipindi hiki na kuweka upya deki?',
   yesButton: 'Ndiyo',

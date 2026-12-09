@@ -23,9 +23,11 @@
   preloadedDataHeading: 'Àwọn káàdì tí a ti gbé kalẹ̀:',
   customDataHeading: 'Dátà káàdì tìẹ:',
   customDataPlaceholder: '# Orí-ọ̀rọ̀ kan bẹ̀rẹ̀ pẹ̀lú àmì ìfọhùn\n\nÌlà kan ṣoṣo jẹ́ iṣẹ́ láti ṣe.\n\nÌwọ lè ṣe bíi ìlà méjì?\nÌlà àkọ́kọ́ jẹ́ ìbéèrè, kejì sì jẹ́ ìdáhùn.\nGbogbo ìlà tí ó tẹ̀lé jẹ́ àwọn ìdáhùn tó lé.',
+  searchLabel: 'Wá:',
   startButton: 'Bẹ̀rẹ̀',
   historyHeading: 'Iṣẹ́ Rẹ',
   revealButton: 'Fi hàn',
+  continueButton: 'Tẹ̀síwájú',
   resetButton: 'Ṣètò Padà',
   resetConfirmation: 'Ṣé o fẹ́ parí àkóko yìí kí o sì tún àkójọ ṣètò?',
   yesButton: 'Bẹ́ẹ̀ ni',
@@ -50,5 +52,5 @@
   donationMessage: 'Ṣe ẹ̀bùn lórí Ko-fi',
   unableToSaveAppStateMessage: 'A kò lè pa ipò app mọ́.',
   clipboardUnavailableMessage: 'Àtẹ rẹ̀ kò sí.',
-  mosaicUrlCopiedMessage: 'A ti ṣe àdàkọ URL mosaic rẹ sí àtẹ.'
+  mosaicUrlCopiedMessage: 'A ti ṣe àdàkọ URL mosaic rẹ sí àtẹ.',
 }

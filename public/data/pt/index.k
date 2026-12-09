@@ -25,9 +25,11 @@
   customDataHeading: 'Dados personalizados dos cartões:',
   customDataPlaceholder:
     '# Um tópico começa com cerquilha\n\nUma linha isolada representa uma tarefa.\n\nQue tal um par de linhas?\nA primeira linha é uma pergunta e a seguinte é a resposta.\nAs linhas seguintes serão alternativas incorretas de uma questão de múltipla escolha.',
+  searchLabel: 'Pesquisar:',
   startButton: 'Começar',
   historyHeading: 'Sua atividade',
   revealButton: 'Revelar',
+  continueButton: 'Continuar',
   resetButton: 'Reiniciar',
   resetConfirmation: 'Tem certeza de que deseja encerrar esta sessão e reiniciar o baralho?',
   yesButton: 'Sim',

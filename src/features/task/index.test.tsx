@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
+import { LANG } from '../../constants';
 import { ITEM_TYPES } from '../../helpers/constants';
 import { createAppStore } from '../../store';
 import type { TaskItem } from '../../types';
@@ -110,7 +111,7 @@ describe('Task', () => {
       expect(screen.queryByText('Second correct')).not.toBeInTheDocument();
       expect(container.querySelectorAll('.card')).toHaveLength(2);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+      fireEvent.click(screen.getByRole('button', { name: LANG.continueButton }));
 
       expect(handleRating).toHaveBeenCalledWith(4, expect.any(Number), 'Almost');
       expect(screen.getByRole('button', { name: 'Almost' })).toBeInTheDocument();
@@ -137,7 +138,7 @@ describe('Task', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Correct' }));
     expect(handleRating).toHaveBeenCalledWith(5, expect.any(Number), 'Correct');
-    expect(screen.queryByRole('button', { name: 'Continue' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: LANG.continueButton })).not.toBeInTheDocument();
   });
 
   it('keeps immediate partial ratings in quiz mode', () => {
@@ -162,7 +163,7 @@ describe('Task', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Incorrect' }));
     expect(handleRating).toHaveBeenCalledWith(1, expect.any(Number), 'Incorrect');
-    expect(screen.queryByRole('button', { name: 'Continue' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: LANG.continueButton })).not.toBeInTheDocument();
   });
 
   it('shows an input default and restores it after a rating', () => {

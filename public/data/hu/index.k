@@ -24,9 +24,11 @@
   customDataHeading: 'Egyéni kártyaadatok:',
   customDataPlaceholder:
     '# A téma kettőskereszttel kezdődik\n\nEgy önálló sor egy elvégzendő feladat.\n\nMi lenne két sorral?\nAz első sor a kérdés, a következő pedig a válasz.\nA további sorok a feleletválasztós kérdés hibás válaszai.',
+  searchLabel: 'Keresés:',
   startButton: 'Indítás',
   historyHeading: 'Tevékenységed',
   revealButton: 'Válasz megjelenítése',
+  continueButton: 'Folytatás',
   resetButton: 'Visszaállítás',
   resetConfirmation: 'Biztosan befejezi ezt a munkamenetet, és visszaállítja a paklit?',
   yesButton: 'Igen',

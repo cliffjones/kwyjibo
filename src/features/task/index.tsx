@@ -125,7 +125,7 @@ export const Task = ({
           <ButtonSet>
             <Button onClick={() => rate(choiceReview.response.value, choiceReview.response.text)}>
               <Icon name="point-right" />
-              Continue
+              {getField(deckConfig, 'continueButton')}
             </Button>
           </ButtonSet>
         </Card>

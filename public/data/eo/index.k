@@ -24,9 +24,11 @@
   customDataHeading: 'Propraj kartodatenoj:',
   customDataPlaceholder:
     '# Temo komenciĝas per krad-signo\n\nUnuopa linio estas tasko plenumenda.\n\nKiel pri paro da linioj?\nLa unua linio estas demando, kaj la sekva estas la respondo.\nĈiuj postaj linioj estas malĝustaj elektoj por plurelekta demando.',
+  searchLabel: 'Serĉi:',
   startButton: 'Komenci',
   historyHeading: 'Via agado',
   revealButton: 'Montri',
+  continueButton: 'Daŭrigi',
   resetButton: 'Rekomenci',
   resetConfirmation: 'Ĉu vere fini ĉi tiun seancon kaj restarigi la kartaron?',
   yesButton: 'Jes',

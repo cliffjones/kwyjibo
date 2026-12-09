@@ -24,9 +24,11 @@
   customDataHeading: 'נתוני כרטיסיות מותאמים אישית:',
   customDataPlaceholder:
     '# נושא מתחיל בסולמית\n\nשורה בודדת היא משימה לביצוע.\n\nמה דעתכם על זוג שורות?\nהשורה הראשונה היא שאלה, והבאה אחריה היא התשובה.\nכל השורות שאחריה הן מסיחים לשאלת רב־ברירה.',
+  searchLabel: 'חיפוש:',
   startButton: 'התחלה',
   historyHeading: 'הפעילות שלך',
   revealButton: 'הצגת התשובה',
+  continueButton: 'המשך',
   resetButton: 'איפוס',
   resetConfirmation: 'האם לסיים את ההפעלה הזו ולאפס את החפיסה?',
   yesButton: 'כן',

@@ -24,9 +24,11 @@
   customDataHeading: 'Dati personalizzati delle schede:',
   customDataPlaceholder:
     '# Un argomento inizia con un cancelletto\n\nUna riga isolata è un’attività da completare.\n\nChe ne dici di due righe?\nLa prima è una domanda e la successiva è la risposta.\nLe righe seguenti sono opzioni errate a scelta multipla.',
+  searchLabel: 'Cerca:',
   startButton: 'Inizia',
   historyHeading: 'La tua attività',
   revealButton: 'Mostra',
+  continueButton: 'Continua',
   resetButton: 'Reimposta',
   resetConfirmation: 'Vuoi davvero terminare questa sessione e reimpostare il mazzo?',
   yesButton: 'Sì',

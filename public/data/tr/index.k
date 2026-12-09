@@ -24,9 +24,11 @@
   customDataHeading: 'Özel kart verileri:',
   customDataPlaceholder:
     '# Bir konu diyez işaretiyle başlar\n\nTek başına duran bir satır, tamamlanması gereken bir görevdir.\n\nİki satırlı bir örneğe ne dersiniz?\nİlk satır soru, sonraki satır yanıttır.\nBundan sonraki satırlar çoktan seçmeli sorular için yanlış seçeneklerdir.',
+  searchLabel: 'Ara:',
   startButton: 'Başla',
   historyHeading: 'Etkinliğiniz',
   revealButton: 'Göster',
+  continueButton: 'Devam et',
   resetButton: 'Sıfırla',
   resetConfirmation: 'Bu oturumu sonlandırıp desteyi sıfırlamak istediğinizden emin misiniz?',
   yesButton: 'Evet',

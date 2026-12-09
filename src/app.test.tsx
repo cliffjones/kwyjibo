@@ -310,15 +310,111 @@ describe('App', () => {
     expect(store.getState().kwyjibo.history).toHaveLength(0);
   });
 
+  it('filters search rows across their content and hides empty tables', () => {
+    const store = createAppStore('/search', { mode: 'search' }, [
+      {
+        id: 0,
+        type: ITEM_TYPES.flash,
+        topic: 'Science',
+        topicOrder: 1,
+        task: 'First question?',
+        solution: 'Café answer.',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: ITEM_TYPES.choice,
+        topic: 'Science',
+        topicOrder: 1,
+        task: 'Second question?',
+        solution: '',
+        responses: [
+          { text: 'Incorrect', value: 1, order: 0 },
+          { text: 'Correct response', value: 5, order: 1 },
+        ],
+        rating: 0,
+      },
+      {
+        id: 2,
+        type: ITEM_TYPES.simple,
+        topic: 'Other',
+        topicOrder: 2,
+        task: 'Unrelated task.',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+    renderApp('/search', store);
+
+    const search = screen.getByRole('textbox', { name: LANG.searchLabel });
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: '-- ?!' } });
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'CAFE-answer' } });
+
+    expect(screen.getByText('First question?')).toBeInTheDocument();
+    expect(screen.queryByText('Second question?')).not.toBeInTheDocument();
+    expect(screen.queryByText('Unrelated task.')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('table')).toHaveLength(1);
+
+    fireEvent.change(search, { target: { value: 'correctresponse' } });
+
+    expect(screen.queryByText('First question?')).not.toBeInTheDocument();
+    expect(screen.getByText('Second question?')).toBeInTheDocument();
+    expect(screen.getAllByRole('table')).toHaveLength(1);
+
+    fireEvent.change(search, { target: { value: 'incorrect' } });
+
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+  });
+
+  it('resets search mode immediately from the header', async () => {
+    mockedLoadItems.mockResolvedValue([{ mode: 'search' }]);
+    const store = createAppStore('/search-reset', { mode: 'search' }, [
+      {
+        id: 0,
+        type: ITEM_TYPES.simple,
+        topic: '',
+        task: 'Searchable task.',
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(startDeck());
+    renderApp('/search-reset', store);
+
+    fireEvent.click(screen.getByTitle('Reset'));
+
+    expect(screen.queryByText('Really end this session and reset the deck?')).not.toBeInTheDocument();
+    expect(mockedLoadItems).toHaveBeenCalled();
+    await waitFor(() => expect(store.getState().kwyjibo.initializing).toBe(true));
+  });
+
   it('shows only one task at a time in game mode and advances after completion', () => {
     const store = createAppStore('/game', { mode: 'game' }, [
       {
-        id: 0, type: ITEM_TYPES.simple, topic: 'Alpha', task: 'First task.',
-        solution: '', responses: [], rating: 0,
+        id: 0,
+        type: ITEM_TYPES.simple,
+        topic: 'Alpha',
+        task: 'First task.',
+        solution: '',
+        responses: [],
+        rating: 0,
       },
       {
-        id: 1, type: ITEM_TYPES.simple, topic: 'Beta', task: 'Second task.',
-        solution: '', responses: [], rating: 0,
+        id: 1,
+        type: ITEM_TYPES.simple,
+        topic: 'Beta',
+        task: 'Second task.',
+        solution: '',
+        responses: [],
+        rating: 0,
       },
     ]);
     store.dispatch(startDeck());
@@ -394,7 +490,7 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: 'Incorrect' })).not.toBeInTheDocument();
     expect(screen.getByText('Correct')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    fireEvent.click(screen.getByRole('button', { name: LANG.continueButton }));
 
     expect(store.getState().kwyjibo.history[0]).toMatchObject({
       type: ITEM_TYPES.choice,

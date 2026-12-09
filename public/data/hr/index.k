@@ -24,9 +24,11 @@
   customDataHeading: 'Prilagođeni podaci kartica:',
   customDataPlaceholder:
     '# Tema počinje znakom ljestvi\n\nJedan redak predstavlja zadatak koji treba izvršiti.\n\nŠto kažete na dva retka?\nPrvi redak je pitanje, a sljedeći je odgovor.\nSvi sljedeći retci su netočni odgovori za pitanja s višestrukim izborom.',
+  searchLabel: 'Traži:',
   startButton: 'Počni',
   historyHeading: 'Vaša aktivnost',
   revealButton: 'Otkrij odgovor',
+  continueButton: 'Nastavi',
   resetButton: 'Ponovno postavi',
   resetConfirmation: 'Želite li zaista završiti ovu sesiju i ponovno postaviti špil?',
   yesButton: 'Da',
