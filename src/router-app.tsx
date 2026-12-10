@@ -5,7 +5,7 @@ import { App } from './app';
 import { DEFAULT_LANG, HELP_PATH, LANG, PLACEHOLDER_PATTERN, RTL_LANGS } from './constants';
 import { K_DELIMS } from './helpers/constants';
 import { loadItems } from './helpers/load-items';
-import { lowercaseDeckPath } from './helpers/lowercase-deck-path';
+import { normalizeDeckPath } from './helpers/normalize-deck-path';
 import { normalizeSectionPath } from './helpers/normalize-section-path';
 import { createAppStore, type AppStore } from './store';
 import { loadTokens } from './store/helpers/load-tokens';
@@ -18,7 +18,7 @@ type RouteLoad = { path: string; store: AppStore } | { path: string; error: Erro
 export const RouterApp = () => {
   const { pathname: path } = useLocation();
   const navigate = useNavigate();
-  const sectionPath = normalizeSectionPath(lowercaseDeckPath(path));
+  const sectionPath = normalizeSectionPath(normalizeDeckPath(path));
   const dataPath =
     sectionPath
       .split('/')

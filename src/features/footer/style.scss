@@ -2,6 +2,7 @@
 @use '../../style/space';
 
 .footer {
+  align-items: center;
   color: color.$pencil;
   display: flex;
   gap: space.$mid;

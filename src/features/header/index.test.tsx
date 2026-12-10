@@ -212,4 +212,41 @@ describe('Header', () => {
 
     expect(screen.getByTestId('current-path')).toHaveTextContent('/');
   });
+
+  it('lists cached decks by namespace and navigates to entered paths', () => {
+    createAppStore('/zeta', { title: 'Zeta deck' });
+    createAppStore('/es', { title: 'En español' });
+    createAppStore('/es:fitness', { title: 'Fitness español' });
+    createAppStore('/de', { title: 'Auf Deutsch' });
+    createAppStore('/de:grammar', {});
+    const store = createAppStore('/current', { title: 'Current deck' });
+    const { container } = render(
+      <MemoryRouter basename="/k" initialEntries={['/k/current']}>
+        <Provider store={store}>
+          <Header confirmReset={vi.fn()} confirmingReset={false} />
+          <CurrentPath />
+        </Provider>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Choose a deck to load' }));
+
+    const options = [...container.querySelectorAll<HTMLOptionElement>('datalist option')];
+    expect(options.map(({ value }) => value)).toEqual([
+      'current (Current deck)',
+      'de (Auf Deutsch)',
+      'de:grammar',
+      'es (En español)',
+      'es:fitness (Fitness español)',
+      'zeta (Zeta deck)',
+    ]);
+    expect(options.every((option) => !option.hasAttribute('label'))).toBe(true);
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Choose a deck to load' }), {
+      target: { value: '/k/ES:Grammar.K' },
+    });
+    fireEvent.submit(screen.getByRole('combobox', { name: 'Choose a deck to load' }).closest('form')!);
+
+    expect(screen.getByTestId('current-path')).toHaveTextContent('/es:grammar');
+  });
 });

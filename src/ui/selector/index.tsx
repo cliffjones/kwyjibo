@@ -55,17 +55,34 @@ export const Selector = ({
     setIsOpen(true);
   };
 
-  if (icon && !isOpen) {
+  if (icon) {
     return (
-      <Button
-        variant="text"
-        onClick={handleOpen}
-        title={title}
-        aria-label={ariaLabel}
-        disabled={props.disabled}
-      >
-        <Icon name={icon} />
-      </Button>
+      <span className="selector-menu">
+        <Button
+          variant="text"
+          onClick={handleOpen}
+          title={title}
+          aria-label={ariaLabel}
+          disabled={props.disabled}
+          aria-expanded={isOpen}
+        >
+          <Icon name={icon} />
+        </Button>
+        {isOpen ? (
+          <select
+            ref={selectorRef}
+            className={getClassString('selector', `menu ${variant ?? ''}`)}
+            autoFocus
+            onChange={handleChange}
+            onBlur={handleBlur}
+            title={title}
+            aria-label={ariaLabel ?? title}
+            {...props}
+          >
+            {children}
+          </select>
+        ) : null}
+      </span>
     );
   }
 
@@ -73,7 +90,6 @@ export const Selector = ({
     <select
       ref={selectorRef}
       className={getClassString('selector', variant)}
-      autoFocus={Boolean(icon)}
       onChange={handleChange}
       onBlur={handleBlur}
       title={title}

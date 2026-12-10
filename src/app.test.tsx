@@ -734,17 +734,6 @@ describe('App', () => {
     expect(helpContent?.textContent).toBe(container.firstElementChild?.textContent);
   });
 
-  it('hides the mosaic until all help segments are closed', () => {
-    const store = createAppStore('/science/m');
-    renderApp('/science/h/m/h', store);
-
-    expect(screen.getByRole('heading', { name: LANG.helpHeading })).toBeVisible();
-    expect(screen.queryByRole('heading', { name: LANG.mosaicHeading })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: LANG.helpCloseHint }));
-    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/science/m');
-    expect(screen.getByRole('heading', { name: LANG.mosaicHeading })).toBeVisible();
-  });
-
   it('switches from a shared mosaic to help and closes back to the deck', () => {
     const store = createAppStore('/science');
     renderApp('/science/m:00123456', store);

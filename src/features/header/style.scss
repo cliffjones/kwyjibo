@@ -4,20 +4,40 @@
 @use '../../style/space';
 
 .header {
+  align-items: center;
   display: flex;
   flex-direction: column;
   gap: space.$mid;
-  align-items: center;
+
+  &-core {
+    -webkit-text-stroke: size.$stroke color.$desk;
+    background: linear-gradient(
+      to bottom,
+      color.$desk 0%,
+      color-mix(in srgb, color.$desk 50%, transparent) 80%,
+      #0000 100%
+    );
+    height: size.$header;
+    left: 0;
+    paint-order: stroke fill;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: layer.$header;
+
+    svg {
+      background: color.$desk;
+      border-radius: size.$text;
+      box-shadow: 0 0 size.$glow color.$desk;
+    }
+  }
 
   &-title {
-    -webkit-text-stroke: size.$stroke color.$desk;
     font-size: size.$title;
     letter-spacing: 0.05em;
     line-height: 1;
     margin: 0;
-    paint-order: stroke fill;
     text-align: center;
-    z-index: layer.$title;
 
     &--active {
       animation: header-title-pulse 60s infinite;
@@ -53,6 +73,7 @@
     left: space.$mid;
     position: absolute;
     top: space.$mid;
+    z-index: layer.$toolbar;
 
     &--right {
       align-items: flex-end;

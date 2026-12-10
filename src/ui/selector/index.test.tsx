@@ -66,15 +66,15 @@ describe('Selector', () => {
       fireEvent.click(button);
 
       const selector = screen.getByRole('combobox', { name: 'Theme' });
-      expect(selector).toHaveClass('selector');
-      expect(screen.queryByRole('button', { name: 'Theme' })).not.toBeInTheDocument();
+      expect(selector).toHaveClass('selector', 'selector--menu');
+      expect(screen.getByRole('button', { name: 'Theme' })).toHaveAttribute('aria-expanded', 'true');
       expect(showPicker).toHaveBeenCalledTimes(1);
 
       fireEvent.change(selector, { target: { value: 'light' } });
 
       expect(onChange).toHaveBeenCalledTimes(1);
       expect(screen.queryByRole('combobox', { name: 'Theme' })).not.toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Theme' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Theme' })).toHaveAttribute('aria-expanded', 'false');
     } finally {
       if (descriptor) {
         Object.defineProperty(HTMLSelectElement.prototype, 'showPicker', descriptor);

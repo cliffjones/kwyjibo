@@ -1,3 +1,4 @@
+import { showAlert } from '../ui/message/helpers/show-alert';
 import { isPlainObject } from '../utils/is-plain-object';
 import { BASE_URL } from './constants';
 import { isPrivateFilesResponse } from './is-private-files-response';
@@ -45,25 +46,30 @@ export const saveOfflinePrivateFiles = async (
   try {
     const tokenHashes = await hashTokens(tokens);
     const tokenHash = await digest(JSON.stringify(tokenHashes));
-    await Promise.all(segments.map(async ({ segment, files }) => {
-      const { prefix, key } = await cacheKeys(segment, tokenHash);
-      const previous = await findCachedFiles(prefix, tokenHashes);
-      const retained = previous
-        ? previous.files.filter((file) => file.segment === segment && !files.includes(file.name))
-        : [];
-      await deleteOfflineDecksWithPrefix(prefix);
-      if (result.segments.includes(segment)) {
-        await writeOfflineDeck(key, JSON.stringify({
-          tokenHashes,
-          data: {
-            segments: [segment],
-            files: [...retained, ...result.files.filter((file) => file.segment === segment)],
-          },
-        }));
-      }
-    }));
+    await Promise.all(
+      segments.map(async ({ segment, files }) => {
+        const { prefix, key } = await cacheKeys(segment, tokenHash);
+        const previous = await findCachedFiles(prefix, tokenHashes);
+        const retained = previous
+          ? previous.files.filter((file) => file.segment === segment && !files.includes(file.name))
+          : [];
+        await deleteOfflineDecksWithPrefix(prefix);
+        if (result.segments.includes(segment)) {
+          await writeOfflineDeck(
+            key,
+            JSON.stringify({
+              tokenHashes,
+              data: {
+                segments: [segment],
+                files: [...retained, ...result.files.filter((file) => file.segment === segment)],
+              },
+            }),
+          );
+        }
+      }),
+    );
   } catch (error) {
-    console.error('Unable to save private decks for offline use.', error);
+    showAlert(`Unable to save private decks for offline use.   ${error}`);
   }
 };
 
@@ -88,7 +94,7 @@ export const loadOfflinePrivateFiles = async (
       result.files.push(...cached.files.filter((file) => file.segment === segment && files.includes(file.name)));
     }
   } catch (error) {
-    console.error('Unable to load private decks for offline use.', error);
+    showAlert(`Unable to load private decks for offline use.   ${error}`);
   }
   return result;
 };

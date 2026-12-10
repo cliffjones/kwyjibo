@@ -55,6 +55,7 @@ body {
   gap: space.$biggest;
   line-height: 1.2;
   margin: 0 auto;
+  padding-top: size.$header;
   width: min(600px, 100%);
 }
 
