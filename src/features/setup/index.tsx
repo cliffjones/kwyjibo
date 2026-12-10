@@ -95,7 +95,10 @@ export const Setup = ({
       ) : null}
 
       <ButtonSet>
-        <Button disabled={!selectedTopics.length && (deckConfig.locked || !customData)} onClick={handleStartDeck}>
+        <Button
+          disabled={deckConfig.locked ? !availableTopics.length : !selectedTopics.length && !customData}
+          onClick={handleStartDeck}
+        >
           <Icon name="point-right" />
           {getField(deckConfig, 'startButton')}
         </Button>

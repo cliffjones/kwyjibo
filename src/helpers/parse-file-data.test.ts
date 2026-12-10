@@ -232,6 +232,22 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('gives the first game card a default of -1 even when ordered is explicitly enabled', () => {
+    const [, ...items] = parseFileData(
+      '{mode: game, ordered}\n\n# First\n\nZebra\n\nApple\n\n# Second\n\n{order: 5} Explicit\n\nAnother',
+    );
+    expect(items.map(({ task, order }) => ({ task, order }))).toEqual([
+      { task: 'Zebra', order: -1 },
+      { task: 'Apple', order: 2 },
+      { task: 'Explicit', order: 5 },
+      { task: 'Another', order: 2 },
+    ]);
+    const [, ...jsonItems] = parseFileData(
+      '[{mode: game, ordered: true}, {topic: First, task: Zebra}, {topic: First, task: Apple}]',
+    );
+    expect(jsonItems.map(({ order }) => order)).toEqual([-1, 2]);
+  });
+
   it('does not count topicless tasks as a topic in ordered decks', () => {
     expect(parseFileData('{ ordered }\n\nStandalone\n\n# First topic\n\nTopic task')).toEqual([
       { ordered: true },

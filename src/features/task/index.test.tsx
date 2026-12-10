@@ -17,6 +17,44 @@ const item: TaskItem = {
 };
 
 describe('Task', () => {
+  it.each([
+    ['shuffle', true],
+    ['list', true],
+    ['quiz', false],
+    ['game', false],
+    ['book', false],
+    ['table', false],
+    ['search', false],
+  ])('shows the card rating in %s mode only when allowed', (mode, visible) => {
+    const store = createAppStore(`/task-${mode}`, { mode });
+    const { container } = render(
+      <Provider store={store}>
+        <Task item={{ ...item, topic: '' }} handleRating={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.queryByTitle(`${LANG.lastRatingMessage} 50%`) !== null).toBe(visible);
+    expect(container.querySelector('.card')?.classList.contains('card--has-toolbar')).toBe(visible);
+  });
+
+  it.each([
+    ['game', false],
+    ['book', true],
+    ['list', true],
+    ['shuffle', true],
+    ['quiz', true],
+  ])('shows the topic on a card in %s mode only when allowed', (mode, visible) => {
+    const store = createAppStore(`/topic-${mode}`, { mode });
+    const { container } = render(
+      <Provider store={store}>
+        <Task item={{ ...item, rating: 0 }} handleRating={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.queryByText(item.topic) !== null).toBe(visible);
+    expect(container.querySelector('.card')?.classList.contains('card--has-toolbar')).toBe(visible);
+  });
+
   it('renders the topic and rating, then reveals and rates the answer', () => {
     vi.spyOn(Date, 'now').mockReturnValue(1234);
     const handleRating = vi.fn();

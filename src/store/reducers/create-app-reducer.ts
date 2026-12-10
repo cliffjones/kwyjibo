@@ -5,7 +5,7 @@ import { getNextId } from '../../utils/get-next-id';
 import { reset, respond, selectTopics, setCustomData, setScrollPosition, startDeck } from '../actions';
 import { createInitialState } from '../helpers/create-initial-state';
 import { createResetState } from '../helpers/create-reset-state';
-import { getTopicKey } from '../helpers/get-topic-key';
+import { getTopicKey, getTopicKeys } from '../helpers/get-topic-key';
 import { isValidRating } from '../helpers/is-valid-rating';
 import { sortItems } from '../helpers/sort-items';
 import { sortItemsByOrder } from '../helpers/sort-items-by-order';
@@ -26,7 +26,7 @@ export const createAppReducer = (initialState: AppState) => {
         const { rating, response, link } = action.payload;
         const currentItem = state.items.find(({ id }) => id === currentId);
 
-        if (currentItem) {
+        if (currentItem && state.deckConfig.mode !== DECK_MODES.book && state.deckConfig.mode !== DECK_MODES.game) {
           state.history.push({
             time: Date.now(),
             type: currentItem.type,
@@ -118,11 +118,13 @@ export const createAppReducer = (initialState: AppState) => {
 
         // If we hit the end of the list, re-sort and start with first or second item.
         if (itemIsLast || nextId == null) {
-          state.items =
-            state.deckConfig.mode === DECK_MODES.shuffle || state.deckConfig.mode === DECK_MODES.quiz
-              ? sortItems(state.items)
-              : sortItemsByOrder(state.items);
-          state.remainingIds = state.items.filter(({ id }) => state.remainingIds.includes(id)).map(({ id }) => id);
+          if (state.deckConfig.mode !== DECK_MODES.game) {
+            state.items =
+              state.deckConfig.mode === DECK_MODES.shuffle || state.deckConfig.mode === DECK_MODES.quiz
+                ? sortItems(state.items)
+                : sortItemsByOrder(state.items);
+            state.remainingIds = state.items.filter(({ id }) => state.remainingIds.includes(id)).map(({ id }) => id);
+          }
           nextId = state.remainingIds[0];
           if (nextId === currentId && state.remainingIds.length > 1) {
             nextId = state.remainingIds[1];
@@ -133,7 +135,7 @@ export const createAppReducer = (initialState: AppState) => {
       })
 
       .addCase(selectTopics, (state, action) => {
-        state.selectedTopics = action.payload;
+        state.selectedTopics = state.deckConfig.locked ? getTopicKeys(state.items) : action.payload;
       })
 
       .addCase(setCustomData, (state, action) => {
@@ -150,7 +152,9 @@ export const createAppReducer = (initialState: AppState) => {
       })
 
       .addCase(startDeck, (state, action) => {
-        const selectedItems = state.items.filter((item) => state.selectedTopics.includes(getTopicKey(item)));
+        const selectedItems = state.deckConfig.locked
+          ? state.items
+          : state.items.filter((item) => state.selectedTopics.includes(getTopicKey(item)));
         const customDataForStart = action.payload?.customData ?? state.customData;
         const resolvedCustomDataForStart =
           action.payload?.resolvedCustomData ?? (state.resolvedCustomData || customDataForStart);
@@ -168,6 +172,7 @@ export const createAppReducer = (initialState: AppState) => {
           resolvedCustomDataForStart,
           parsedCustomData,
           state.history,
+          state.deckConfig.mode === DECK_MODES.game,
         );
 
         nextState.scrollPositions = state.scrollPositions;

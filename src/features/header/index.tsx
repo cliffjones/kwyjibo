@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { ALTERNATION_PATTERN, DEFAULT_LANG, HELP_PATH, PLACEHOLDER_PATTERN } from '../../constants';
+import { DECK_MODES } from '../../helpers/constants';
 import { getField } from '../../helpers/get-field';
 import type { AppDispatch, RootState } from '../../store';
 import { setLightMode } from '../../store/actions';
@@ -110,7 +111,7 @@ export const Header = ({
 
       <div className="header-toolbar header-toolbar--right" dir="ltr">
         <div className="header-toolbar-group">
-          {lastRating && ratingFace ? (
+          {(deckConfig.mode === DECK_MODES.shuffle || deckConfig.mode === DECK_MODES.list) && lastRating && ratingFace ? (
             <Box
               key={ratingAnimationKey}
               className="header-toolbar-rating"

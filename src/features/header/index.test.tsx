@@ -25,6 +25,27 @@ describe('Header', () => {
     delete document.documentElement.dataset.theme;
   });
 
+  it.each([
+    ['shuffle', true],
+    ['list', true],
+    ['quiz', false],
+    ['game', false],
+    ['book', false],
+    ['table', false],
+    ['search', false],
+  ])('shows the latest rating in %s mode only when allowed', (mode, visible) => {
+    const store = createAppStore('/rating', { mode });
+    render(
+      <MemoryRouter basename="/k" initialEntries={['/k/rating']}>
+        <Provider store={store}>
+          <Header confirmReset={vi.fn()} confirmingReset={false} lastRating={3} />
+        </Provider>
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByTitle(`${LANG.ratingMessage} 50%`) !== null).toBe(visible);
+  });
+
   it('shows card counts and calls the reset confirmation handler', () => {
     const store = createAppStore('/test', {}, items);
     store.dispatch(startDeck());

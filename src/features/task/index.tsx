@@ -35,6 +35,7 @@ export const Task = ({
   const [inputValue, setInputValue] = useState(item.default ?? '');
   const taskLabelId = useId();
   const validRating = item.rating >= 1 && item.rating < 5 ? item.rating : 0;
+  const showRating = validRating && (deckConfig.mode === DECK_MODES.shuffle || deckConfig.mode === DECK_MODES.list);
   const sortedResponses = sortResponses(item.responses);
   const choiceSolution = item.responses.find(({ value }) => value === 5)?.text;
   const deferredChoiceModes = [DECK_MODES.shuffle, DECK_MODES.list, DECK_MODES.book, DECK_MODES.game];
@@ -63,29 +64,21 @@ export const Task = ({
     <div className="task" hidden={hidden}>
       <Card
         leftToolbar={
-          item.topic || validRating ? (
-            <>
-              {item.topic ? (
-                <div className="task-topic" dir="auto">
-                  {item.topic}
-                </div>
-              ) : null}
-            </>
+          item.topic && deckConfig.mode !== DECK_MODES.game ? (
+            <div className="task-topic" dir="auto">
+              {item.topic}
+            </div>
           ) : undefined
         }
         rightToolbar={
-          item.topic || validRating ? (
-            <>
-              {validRating ? (
-                <Box
-                  variant={`icon ${faceNumberToName(validRating)}-face`}
-                  role="img"
-                  title={`${getField(deckConfig, 'lastRatingMessage')} ${ratingToPercent(validRating)}%`}
-                >
-                  <Icon name={RATING_ICONS[Math.floor(validRating) - 1]} />
-                </Box>
-              ) : null}
-            </>
+          showRating ? (
+            <Box
+              variant={`icon ${faceNumberToName(validRating)}-face`}
+              role="img"
+              title={`${getField(deckConfig, 'lastRatingMessage')} ${ratingToPercent(validRating)}%`}
+            >
+              <Icon name={RATING_ICONS[Math.floor(validRating) - 1]} />
+            </Box>
           ) : undefined
         }
       >

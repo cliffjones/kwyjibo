@@ -1,3 +1,5 @@
+import { createTaskItem } from '../../helpers/create-task-item';
+import { parseFileData } from '../../helpers/parse-file-data';
 import { createInitialState } from './create-initial-state';
 
 describe('createInitialState', () => {
@@ -62,7 +64,7 @@ describe('createInitialState', () => {
     });
   });
 
-  it('forces binary and ordered mode for game decks and preserves their input order', () => {
+  it('defaults the first game card in each topic to order -1 without enabling ordered mode', () => {
     const state = createInitialState(
       '/game', { mode: 'game', binary: false, ordered: false }, [], '', false, 1, 0, 0, undefined,
       [
@@ -73,9 +75,95 @@ describe('createInitialState', () => {
       ],
     );
 
-    expect(state.deckConfig).toMatchObject({ mode: 'game', binary: true, ordered: true });
-    expect(state.items.map(({ task }) => task)).toEqual(['Zebra', 'Apple', 'Next topic']);
-    expect(state.items[state.currentId ?? -1]?.task).toBe('Zebra');
+    expect(state.deckConfig).toMatchObject({ mode: 'game', binary: true, ordered: false });
+    expect(state.items.map(({ task, order }) => ({ task, order })).sort((a, b) => a.task.localeCompare(b.task))).toEqual([
+      { task: 'Apple', order: undefined },
+      { task: 'Next topic', order: -1 },
+      { task: 'Zebra', order: -1 },
+    ]);
+    expect(['Next topic', 'Zebra']).toContain(state.items[state.currentId ?? -1]?.task);
+  });
+
+  it.each([false, true])('defaults only the first topicless game card when ordered is %s', (ordered) => {
+    const state = createInitialState('/game', { mode: 'game', ordered }, [], '', false, 1, 0, 0, undefined, [
+      {},
+      { task: 'First' },
+      { task: 'Second' },
+      { topic: 'Named', task: 'Named first' },
+      { task: 'Third', order: 4 },
+    ]);
+
+    expect(Object.fromEntries(state.items.map(({ task, order }) => [task, order]))).toEqual({
+      First: -1,
+      Second: ordered ? 2 : undefined,
+      'Named first': -1,
+      Third: 4,
+    });
+  });
+
+  it.each([
+    ['line format', '{mode: game}\n\nZebra\n\nApple\n\nBanana'],
+    ['JSON format', '[{mode: game}, {task: Zebra}, {task: Apple}, {task: Banana}]'],
+  ])('preserves the first topicless card from %s through deck start', (_format, data) => {
+    const [config, ...cards] = parseFileData(data);
+    const loaded = cards.map((card, index) => createTaskItem(card, index));
+    const initial = createInitialState('/game', config, loaded);
+    const started = createInitialState('/game', config, initial.items, '', false, 1, 0, 0, undefined, [{}], [], true);
+
+    expect(started.items[started.currentId ?? -1].task).toBe('Zebra');
+    expect(started.items.filter(({ order }) => order === -1).map(({ task }) => task)).toEqual(['Zebra']);
+  });
+
+  it('shuffles cards across topics with equal chances for the lowest-order starting cards', () => {
+    const randomSpy = vi.spyOn(Math, 'random');
+    try {
+      const counts: Record<string, number> = { Alpha: 0, Beta: 0, Zulu: 0 };
+      for (let first = 0; first < 4; first++) {
+        for (let second = 0; second < 3; second++) {
+          for (let third = 0; third < 2; third++) {
+            randomSpy.mockReset()
+              .mockReturnValueOnce((first + 0.5) / 4)
+              .mockReturnValueOnce((second + 0.5) / 3)
+              .mockReturnValueOnce((third + 0.5) / 2);
+            const state = createInitialState('/game', { mode: 'game' }, [], '', false, 1, 0, 0, undefined, [
+              {},
+              { topic: 'Alpha', task: 'First Alpha' },
+              { topic: 'Alpha', task: 'Later Alpha' },
+              { topic: 'Beta', task: 'First Beta' },
+              { topic: 'Zulu', task: 'First Zulu' },
+            ]);
+            expect(state.items.map(({ order }) => order ?? 0)).toEqual([-1, -1, -1, 0]);
+            expect(state.currentId).toBe(state.items[0].id);
+            counts[state.items[0].topic]++;
+          }
+        }
+      }
+      expect(counts).toEqual({ Alpha: 8, Beta: 8, Zulu: 8 });
+    } finally {
+      randomSpy.mockRestore();
+    }
+  });
+
+  it('respects explicit lower orders and ordered game mode', () => {
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0.99);
+    try {
+      const data = [
+        {},
+        { topic: 'Zulu', task: 'First Zulu', order: -3 },
+        { topic: 'Alpha', task: 'First Alpha' },
+      ] as const;
+      const unordered = createInitialState('/game', { mode: 'game' }, [], '', false, 1, 0, 0, undefined, [...data]);
+      expect(unordered.items[unordered.currentId ?? -1].topic).toBe('Zulu');
+
+      const ordered = createInitialState('/game', { mode: 'game', ordered: true }, [], '', false, 1, 0, 0, undefined, [
+        {},
+        { topic: 'Alpha', task: 'First Alpha' },
+        { topic: 'Zulu', task: 'First Zulu' },
+      ]);
+      expect(ordered.items[ordered.currentId ?? -1].topic).toBe('Alpha');
+    } finally {
+      randomSpy.mockRestore();
+    }
   });
 
   it('applies ordering when the final merged config enables it', () => {

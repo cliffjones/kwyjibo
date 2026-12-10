@@ -5,7 +5,7 @@ import { orderDeckItems } from '../../helpers/order-deck-items';
 import { parseFileData } from '../../helpers/parse-file-data';
 import type { DeckConfig, HistoryItem, TaskData, TaskItem } from '../../types';
 import type { AppState } from '../types';
-import { getTopicKey } from './get-topic-key';
+import { getTopicKey, getTopicKeys } from './get-topic-key';
 import { sortItems } from './sort-items';
 import { sortItemsByOrder } from './sort-items-by-order';
 
@@ -22,6 +22,7 @@ export const createInitialState = (
   resolvedCustomData?: string,
   parsedCustomData?: [DeckConfig, ...TaskData[]],
   history: HistoryItem[] = [],
+  gameOrderInitialized = false,
 ): AppState => {
   const normalizedConfig = normalizeDeckConfig({ ...deckConfig });
   const shuffled = normalizedConfig.mode === DECK_MODES.shuffle || normalizedConfig.mode === DECK_MODES.quiz;
@@ -41,6 +42,21 @@ export const createInitialState = (
   }
 
   const finalConfig = normalizeDeckConfig({ ...deckConfig, ...customDeckConfig });
+  if (finalConfig.mode === DECK_MODES.game) {
+    const gameTopic = (item: TaskItem) => item.topic ? getTopicKey(item) : undefined;
+    // Loaded cards may already have been sorted; do not identify their first cards again.
+    const seenTopics = new Set(gameOrderInitialized ? loadedItems.map(gameTopic) : []);
+    items.forEach((item, index) => {
+      if (gameOrderInitialized && index < loadedItems.length) {
+        return;
+      }
+      const topic = gameTopic(item);
+      if (!seenTopics.has(topic)) {
+        item.order ??= -1;
+        seenTopics.add(topic);
+      }
+    });
+  }
   const orderedItems = [...orderDeckItems(finalConfig, items)];
   items.length = 0;
   items.push(...orderedItems);
@@ -54,6 +70,12 @@ export const createInitialState = (
     const sortedItems = sortItems(items);
     items.length = 0;
     items.push(...sortedItems);
+  } else if (!initializing && finalConfig.mode === DECK_MODES.game && !finalConfig.ordered) {
+    for (let index = items.length - 1; index > 0; index--) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      [items[index], items[randomIndex]] = [items[randomIndex], items[index]];
+    }
+    items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   } else {
     const sortedItems = sortItemsByOrder(items);
     items.length = 0;
@@ -75,9 +97,9 @@ export const createInitialState = (
     ratingTotal,
     ratingCount,
     sourcePath,
-    selectedTopics: [...new Set(items.map(getTopicKey))],
+    selectedTopics: getTopicKeys(items),
     remainingIds: ids,
-    currentId: ids.length ? ids[0] : null,
+    currentId: ids[0] ?? null,
     history,
   };
 };

@@ -20,7 +20,9 @@ export const createResetState = (
     undefined,
     state.history,
   );
-  nextState.selectedTopics = state.selectedTopics;
+  if (!nextState.deckConfig.locked) {
+    nextState.selectedTopics = state.selectedTopics;
+  }
   nextState.scrollPositions = state.scrollPositions;
   return nextState;
 };

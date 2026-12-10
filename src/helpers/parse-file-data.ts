@@ -2,7 +2,7 @@ import type { DeckConfig, ResponseData, TaskData } from '../types';
 import { extractLineConfig } from '../ui/content/helpers/extract-line-config';
 import { coerceConfig } from '../utils/coerce-config';
 import { isPlainObject } from '../utils/is-plain-object';
-import { K_DELIMS } from './constants';
+import { DECK_MODES, K_DELIMS } from './constants';
 import { extractResponseConfig } from './extract-response-config';
 import { isDeckConfig } from './is-deck-config';
 import { isTaskData } from './is-task-data';
@@ -129,7 +129,11 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
     if (!isTopic && deckConfig.ordered === true) {
       taskIndex++;
     }
-    const taskOrder = orderNum ?? (deckConfig.ordered === true ? taskIndex : undefined);
+    const taskOrder =
+      orderNum ??
+      (deckConfig.ordered === true
+        ? deckConfig.mode === DECK_MODES.game && taskIndex === 1 ? -1 : taskIndex
+        : undefined);
     const orderObject = taskOrder == null ? {} : { order: taskOrder };
 
     if (block.length === 1) {

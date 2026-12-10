@@ -7,4 +7,6 @@ export const getTopicKey = (item: TaskData | TaskItem) => {
   return item.topicOrder == null ? label : `${label} (${item.topicOrder})`;
 };
 
+export const getTopicKeys = (items: readonly TaskItem[]) => [...new Set(items.map(getTopicKey))];
+
 export const getTopicOrder = (item: TaskData | TaskItem) => (item.topic ? item.topicOrder ?? 0 : item.order ?? 0);

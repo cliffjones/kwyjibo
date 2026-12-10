@@ -6,6 +6,7 @@ import { ACTIVE_WINDOW_MS } from './constants';
 import { createInitialState } from './helpers/create-initial-state';
 import { createResetState } from './helpers/create-reset-state';
 import { getStorageKey } from './helpers/get-storage-key';
+import { getTopicKeys } from './helpers/get-topic-key';
 import { loadLightMode } from './helpers/load-light-mode';
 import { loadMosaic } from './helpers/load-mosaic';
 import { loadPersistedState } from './helpers/load-persisted-state';
@@ -37,6 +38,9 @@ export const createAppStore = (
       sourcePath,
       deckConfig: normalizeDeckConfig(savedAppState.deckConfig),
     };
+    if (restoredState.initializing && restoredState.deckConfig.locked) {
+      restoredState.selectedTopics = getTopicKeys(restoredState.items);
+    }
   }
   const globalLightMode = loadLightMode();
   const initialLightMode = globalLightMode ?? (typeof legacyLightMode === 'boolean' ? legacyLightMode : false);

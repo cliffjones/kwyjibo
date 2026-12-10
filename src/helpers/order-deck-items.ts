@@ -1,4 +1,5 @@
 import type { DeckConfig, TaskData } from '../types';
+import { DECK_MODES } from './constants';
 
 export const orderDeckItems = <T extends TaskData>(deckConfig: DeckConfig, items: T[]): T[] => {
   if (deckConfig.ordered !== true) {
@@ -31,7 +32,7 @@ export const orderDeckItems = <T extends TaskData>(deckConfig: DeckConfig, items
     return {
       ...item,
       ...(item.topic && currentTopicOrder != null ? { topicOrder: currentTopicOrder } : {}),
-      order: item.order ?? taskIndex,
+      order: item.order ?? (deckConfig.mode === DECK_MODES.game && taskIndex === 1 ? -1 : taskIndex),
     };
   });
 };

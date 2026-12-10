@@ -24,4 +24,19 @@ describe('createResetState', () => {
       initializing: true,
     });
   });
+
+  it('selects every available topic and topicless card when resetting a locked deck', () => {
+    const saved = createInitialState('/old');
+    saved.selectedTopics = ['Old'];
+    const item = { id: 0, type: 'task', topic: 'Repeated', task: 'One', solution: '', responses: [], rating: 0 };
+    const reset = createResetState(saved, '/locked', [
+      { locked: true, mode: 'list' },
+      { ...item, topicOrder: 1 },
+      { ...item, id: 1, topicOrder: 2, task: 'Two' },
+      { ...item, id: 2, topic: '', task: 'Topicless' },
+    ]);
+
+    expect(reset.selectedTopics).toEqual(expect.arrayContaining(['Repeated (1)', 'Repeated (2)', 'Topicless']));
+    expect(reset.selectedTopics).toHaveLength(3);
+  });
 });

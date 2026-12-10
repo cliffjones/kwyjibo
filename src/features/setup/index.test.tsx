@@ -3,6 +3,8 @@ import { Provider } from 'react-redux';
 import { ITEM_TYPES } from '../../helpers/constants';
 import { createAppStore } from '../../store';
 import { setCustomData } from '../../store/actions';
+import { createInitialState } from '../../store/helpers/create-initial-state';
+import { getStorageKey } from '../../store/helpers/get-storage-key';
 import { getTopicKey } from '../../store/helpers/get-topic-key';
 import type { TaskItem } from '../../types';
 import { Setup } from './index';
@@ -154,6 +156,37 @@ describe('Setup', () => {
     await waitFor(() => expect(store.getState().kwyjibo.initializing).toBe(false));
     expect(store.getState().kwyjibo.items.map(({ task }) => task)).not.toContain('Custom question?');
     expect(store.getState().kwyjibo.items).toHaveLength(items.length);
+  });
+
+  it.each([[[]], [['Alpha']]])('selects every locked topic when restoring selection %j', async (selectedTopics) => {
+    const saved = createInitialState('/locked-restored', { locked: true }, items);
+    saved.selectedTopics = selectedTopics;
+    window.localStorage.setItem(getStorageKey(saved.sourcePath), JSON.stringify(saved));
+    const store = createAppStore(saved.sourcePath);
+
+    render(
+      <Provider store={store}>
+        <Setup customData="" handleTextChange={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(store.getState().kwyjibo.selectedTopics).toEqual(expect.arrayContaining(['Alpha', 'Zulu']));
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Start' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await waitFor(() => expect(store.getState().kwyjibo.initializing).toBe(false));
+    expect(store.getState().kwyjibo.items.map(({ task }) => task).sort()).toEqual(items.map(({ task }) => task).sort());
+  });
+
+  it('disables Start for a locked deck with no cards', () => {
+    const store = createAppStore('/empty-locked', { locked: true }, []);
+    render(
+      <Provider store={store}>
+        <Setup customData="" handleTextChange={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled();
   });
 
   it('does not restore default headings for explicitly empty config values', () => {
