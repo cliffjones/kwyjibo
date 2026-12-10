@@ -10,6 +10,35 @@ describe('parseJson', () => {
     expect(parseJson('{"language":"en","title":"Demo"}')).toEqual({ language: 'en', title: 'Demo' });
   });
 
+  it('treats unquoted values as strings while preserving literals and numbers', () => {
+    expect(parseJson(
+      '{title: A great deck, mode: game, enabled: true, off: false, empty: null, ' +
+      'count: -1.5e2, hex: 0x10, amount: 20 kg, label: true story, url: https://example.com/a}',
+    )).toEqual({
+      title: 'A great deck', mode: 'game', enabled: true, off: false, empty: null,
+      count: -150, hex: 16, amount: '20 kg', label: 'true story', url: 'https://example.com/a',
+    });
+  });
+
+  it('handles bare strings in arrays and nested objects without confusing them with flags', () => {
+    expect(parseJson('[first item, true, {flag, key: word, nested: [two words, 2]}, last]')).toEqual([
+      'first item', true, { flag: true, key: 'word', nested: ['two words', 2] }, 'last',
+    ]);
+  });
+
+  it('preserves quoted content, escaped backslashes, JSON5 comments and flags', () => {
+    expect(parseJson(String.raw`{ text: "ends with \\", key: value, flag /* comment */, count: 2 /* units */, π: hello }`))
+      .toEqual({ text: 'ends with \\', key: 'value', flag: true, count: 2, π: 'hello' });
+    expect(parseJson('{ url: https://example.com/a, text: It\'s great, value: null // comment\n }')).toEqual({
+      url: 'https://example.com/a', text: "It's great", value: null,
+    });
+  });
+
+  it('continues to report malformed input', () => {
+    expect(parseJson('{title:}')).toBeNull();
+    expect(showAlert).toHaveBeenCalledWith(expect.stringContaining('Unable to parse JSON.'));
+  });
+
   it('allows object keys with no explicit value', () => {
     expect(parseJson('{ start, title: "Demo", active }')).toEqual({
       start: true,

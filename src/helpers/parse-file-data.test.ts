@@ -32,6 +32,21 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('parses unquoted strings in deck, task and response configs', () => {
+    const [config, task] = parseFileData(
+      '{mode: game, title: A story}\n\n# Story\n\n{key: start} Choose.\n{link: next} Go\n{link: end} Finish',
+    );
+    expect(config).toEqual({ mode: 'game', title: 'A story' });
+    expect(task).toMatchObject({
+      key: 'start',
+      task: 'Choose.',
+      responses: [
+        { text: 'Go', link: 'next', value: 5 },
+        { text: 'Finish', link: 'end', value: 5 },
+      ],
+    });
+  });
+
   it('coerces deck, task and response fields in JSON decks', () => {
     expect(parseFileData(
       '[{title:42, binary:"false", ordered:"TRUE", locked:0}, ' +
