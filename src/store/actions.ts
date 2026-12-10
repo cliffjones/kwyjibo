@@ -17,7 +17,9 @@ export const startDeck = createAction<
     }
   | undefined
 >('kwyjibo/startDeck');
-export const respond = createAction<{ rating: number; response?: string; itemId?: number }>('kwyjibo/respond');
+export const respond = createAction<{ rating: number; response?: string; link?: string; itemId?: number }>(
+  'kwyjibo/respond',
+);
 export const reset = createAsyncThunk('kwyjibo/reset', async (path: string) => ({
   items: await loadItems(path, loadTokens()),
   path,

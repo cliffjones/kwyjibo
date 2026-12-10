@@ -19,6 +19,10 @@ export const isTaskItem = (value: unknown): value is TaskItem => {
     return false;
   }
 
+  if (value.key != null && typeof value.key !== 'string') {
+    return false;
+  }
+
   if (value.topicOrder != null && typeof value.topicOrder !== 'number') {
     return false;
   }

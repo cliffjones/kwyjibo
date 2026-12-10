@@ -62,6 +62,22 @@ describe('createInitialState', () => {
     });
   });
 
+  it('forces binary and ordered mode for game decks and preserves their input order', () => {
+    const state = createInitialState(
+      '/game', { mode: 'game', binary: false, ordered: false }, [], '', false, 1, 0, 0, undefined,
+      [
+        {},
+        { topic: 'Zulu', task: 'Zebra' },
+        { topic: 'Zulu', task: 'Apple' },
+        { topic: 'Alpha', task: 'Next topic' },
+      ],
+    );
+
+    expect(state.deckConfig).toMatchObject({ mode: 'game', binary: true, ordered: true });
+    expect(state.items.map(({ task }) => task)).toEqual(['Zebra', 'Apple', 'Next topic']);
+    expect(state.items[state.currentId ?? -1]?.task).toBe('Zebra');
+  });
+
   it('applies ordering when the final merged config enables it', () => {
     const state = createInitialState('/ordered', { ordered: true, mode: 'list' }, [
       {
@@ -101,7 +117,7 @@ describe('createInitialState', () => {
     ]);
   });
 
-  it.each(['list', 'table', 'search', 'book', 'game'])('deterministically sorts %s mode items', (mode) => {
+  it.each(['list', 'table', 'search', 'book'])('deterministically sorts %s mode items', (mode) => {
     const state = createInitialState('/ordered', { mode }, [
       {
         id: 0,

@@ -18,5 +18,9 @@ export const isResponseData = (value: unknown): value is ResponseData => {
     return false;
   }
 
+  if (value.link != null && typeof value.link !== 'string') {
+    return false;
+  }
+
   return true;
 };

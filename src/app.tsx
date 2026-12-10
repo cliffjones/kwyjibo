@@ -65,11 +65,11 @@ export const App = ({ path }: { path: string }) => {
     ?.slice(`m${K_DELIMS.namespace}`.length);
   const sharedMosaicCode = mosaicCode && decodeMosaic(mosaicCode) ? mosaicCode : undefined;
 
-  const handleRating = (rating: number, time: number, response?: string, itemId?: number) => {
+  const handleRating = (rating: number, time: number, response?: string, link?: string, itemId?: number) => {
     setLastRating(rating);
     setRatingAnimationKey((value) => value + 1);
     setEndTime(time);
-    dispatch(respond({ rating, response, itemId }));
+    dispatch(respond({ rating, response, link, itemId }));
   };
 
   const confirmReset = () => {
@@ -234,7 +234,9 @@ export const App = ({ path }: { path: string }) => {
                         <Task
                           key={item.id}
                           item={item}
-                          handleRating={(rating, time, response) => handleRating(rating, time, response, item.id)}
+                          handleRating={(rating, time, response, link) =>
+                            handleRating(rating, time, response, link, item.id)
+                          }
                           hidden={confirmingReset}
                         />
                       ) : null;

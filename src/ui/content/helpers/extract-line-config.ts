@@ -1,4 +1,6 @@
 import { parseJson } from '../../../helpers/parse-json';
+import { coerceConfig } from '../../../utils/coerce-config';
+import { isPlainObject } from '../../../utils/is-plain-object';
 import { toOrder } from '../../../utils/to-order';
 import { LineConfig } from '../types';
 import { isLineConfig } from './is-line-config';
@@ -14,7 +16,14 @@ export const extractLineConfig = (text: string): { config: LineConfig | null; co
     return basicOutput;
   }
 
-  const config = parseJson(text.slice(0, suffixPosition + 1));
+  const parsedConfig = parseJson(text.slice(0, suffixPosition + 1));
+  const config = isPlainObject(parsedConfig)
+    ? coerceConfig(parsedConfig, {
+        strings: ['key', 'default'],
+        numbers: ['order'],
+        booleans: ['left', 'right', 'start', 'end'],
+      })
+    : parsedConfig;
   if (!isLineConfig(config)) {
     return basicOutput;
   }

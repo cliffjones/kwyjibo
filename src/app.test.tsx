@@ -63,6 +63,31 @@ describe('App', () => {
     delete document.documentElement.dataset.theme;
   });
 
+  it.each([
+    ['line config', '# Topic\n\n{default: "20"} Count?\nAmount: {}'],
+    ['JSON', '[{}, {task:"Count?", type:"input", solution:"Amount:", default:"20"}]'],
+  ])('prefills an input from a task-level default in %s', (_format, data) => {
+    const store = createAppStore('/task-default');
+    store.dispatch(setCustomData(data));
+    renderApp('/task-default', store);
+
+    fireEvent.click(screen.getByRole('button', { name: LANG.startButton }));
+    expect(screen.getByRole('textbox', { name: 'Amount:' })).toHaveValue('20');
+  });
+
+  it('uses converted deck and line config values when starting a session', () => {
+    const store = createAppStore('/coerced-config');
+    store.dispatch(setCustomData(
+      '{binary: "false", ordered: "true", startButton: 123}\n\n# Topic\n\n{default: 20} Count?\nAmount: {}',
+    ));
+    renderApp('/coerced-config', store);
+
+    fireEvent.click(screen.getByRole('button', { name: LANG.startButton }));
+    expect(store.getState().kwyjibo.deckConfig).toMatchObject({ binary: false, ordered: true, startButton: '123' });
+    expect(screen.getByRole('textbox', { name: 'Amount:' })).toHaveValue('20');
+    expect(screen.getByTitle(LANG.ratingLabel5)).toBeVisible();
+  });
+
   it('starts a deck, reveals an answer, and advances after a confident rating', () => {
     const store = createAppStore('/test');
     store.dispatch(setCustomData('# Test\n\nQuestion one?\nAnswer one.\n\nQuestion two?\nAnswer two.'));
@@ -396,7 +421,7 @@ describe('App', () => {
     await waitFor(() => expect(store.getState().kwyjibo.initializing).toBe(true));
   });
 
-  it('shows only one task at a time in game mode and advances after completion', () => {
+  it('ends a game when Done is pressed on a card without choices', () => {
     const store = createAppStore('/game', { mode: 'game' }, [
       {
         id: 0,
@@ -424,7 +449,33 @@ describe('App', () => {
     expect(screen.queryByText('Second task.')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(screen.queryByText('First task.')).not.toBeInTheDocument();
-    expect(screen.getByText('Second task.')).toBeVisible();
+    expect(screen.queryByText('Second task.')).not.toBeInTheDocument();
+    expect(store.getState().kwyjibo.currentId).toBeNull();
+    expect(store.getState().kwyjibo.remainingIds).toEqual([]);
+    expect(screen.getByText(/You completed/)).toBeVisible();
+  });
+
+  it('revisits a previous game choice through a response link', () => {
+    const store = createAppStore('/game-links', { mode: 'game' });
+    store.dispatch(
+      setCustomData(
+        "# Story\n\n{key:'start'} Wake up.\n{link:'explore'} Look around.\n{link:'shout'} Shout.\n\n" +
+          "{key:'explore'} The end.\n\n{key:'shout'} No response.\n{link:'explore'} Explore.\n{link:'start'} Sleep.",
+      ),
+    );
+    renderApp('/game-links', store);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Shout.' }));
+    expect(screen.getByText('No response.')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Sleep.' }));
+    expect(screen.getByText('Wake up.')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Look around.' }));
+    expect(screen.getByText('The end.')).toBeVisible();
+    expect(store.getState().kwyjibo.remainingIds).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.getByText(/You completed/)).toBeVisible();
+    expect(store.getState().kwyjibo.currentId).toBeNull();
   });
 
   it('preserves an entered answer when reset confirmation is cancelled', () => {

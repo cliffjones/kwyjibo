@@ -21,5 +21,13 @@ export const isLineConfig = (value: unknown): value is LineConfig => {
     return false;
   }
 
+  if (value.key != null && typeof value.key !== 'string') {
+    return false;
+  }
+
+  if (value.default != null && typeof value.default !== 'string') {
+    return false;
+  }
+
   return true;
 };

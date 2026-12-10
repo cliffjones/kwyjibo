@@ -141,6 +141,27 @@ describe('Task', () => {
     expect(screen.queryByRole('button', { name: LANG.continueButton })).not.toBeInTheDocument();
   });
 
+  it('passes a response link to the rating handler', () => {
+    const handleRating = vi.fn();
+    const store = createAppStore('/linked-choice');
+    render(
+      <Provider store={store}>
+        <Task
+          item={{
+            ...item,
+            type: ITEM_TYPES.choice,
+            solution: '',
+            responses: [{ text: 'Next', value: 5, order: 1, link: 'next-key' }],
+          }}
+          handleRating={handleRating}
+        />
+      </Provider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(handleRating).toHaveBeenCalledWith(5, expect.any(Number), 'Next', 'next-key');
+  });
+
   it('keeps immediate partial ratings in quiz mode', () => {
     const handleRating = vi.fn();
     const store = createAppStore('/quiz-choice', { mode: 'quiz' });

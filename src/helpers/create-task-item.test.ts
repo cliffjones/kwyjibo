@@ -41,9 +41,19 @@ describe('createTaskItem', () => {
       solution: 'How many?',
       default: '20',
     });
+
     expect(createTaskItem(
       { task: 'Write.', solution: 'Answer? {default: "hello"}' },
       1,
     )).toMatchObject({ default: 'hello' });
+  });
+
+  it('keeps task defaults unless an input marker supplies its own', () => {
+    expect(createTaskItem({ task: 'Write.', default: '', solution: 'Answer? {}' }, 1)).toMatchObject({
+      type: ITEM_TYPES.input,
+      default: '',
+    });
+    expect(createTaskItem({ task: 'Write.', default: 'task', solution: 'Answer? {default: "marker"}' }, 1))
+      .toMatchObject({ default: 'marker' });
   });
 });

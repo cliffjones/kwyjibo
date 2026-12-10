@@ -16,6 +16,7 @@ describe('isTaskItem', () => {
     expect(isTaskItem(createItem())).toBe(true);
     expect(isTaskItem(createItem({ type: ITEM_TYPES.simple, solution: '' }))).toBe(true);
     expect(isTaskItem(createItem({ type: ITEM_TYPES.input, solution: '', default: '20' }))).toBe(true);
+    expect(isTaskItem(createItem({ key: 'science' }))).toBe(true);
     expect(isTaskItem(createItem({ type: ITEM_TYPES.input, solution: '', default: 20 }))).toBe(false);
   });
 

@@ -8,5 +8,6 @@ export const normalizeDeckConfig = (deckConfig: DeckConfig): DeckConfig => {
     ...deckConfig,
     mode,
     ...(deckConfig.binary || mode === DECK_MODES.book || mode === DECK_MODES.game ? { binary: true } : {}),
+    ...(mode === DECK_MODES.game ? { ordered: true } : {}),
   };
 };

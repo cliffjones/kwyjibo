@@ -79,18 +79,96 @@ describe('createAppReducer', () => {
     expect(rated.remainingIds).toEqual([0]);
   });
 
-  it('advances through game-mode items one at a time with binary completion', () => {
-    const second = { ...item, id: 1, task: 'Second?' };
-    const third = { ...item, id: 2, task: 'Third?' };
-    const initial = createInitialState('/game', { mode: 'game' }, [item, second, third], '', false, 1);
+  it.each([ITEM_TYPES.simple, ITEM_TYPES.flash, ITEM_TYPES.input, ITEM_TYPES.choice])(
+    'ends a game on Done for a %s card without choices',
+    (type) => {
+      const second = { ...item, id: 1, task: 'Second?' };
+      const initial = createInitialState('/game', { mode: 'game' }, [{ ...item, type }, second], '', false, 1);
+      const reducer = createAppReducer(initial);
+
+      const rated = reducer(initial, respond({ rating: 5 }));
+
+      expect(rated.remainingIds).toEqual([]);
+      expect(rated.currentId).toBeNull();
+      expect(rated.history).toEqual([expect.objectContaining({ type, task: 'Question?', rating: 5 })]);
+      expect(rated.ratingCount).toBe(1);
+    },
+  );
+
+  it('retains game choices when following links back to a visited card', () => {
+    const first = { ...item, type: ITEM_TYPES.choice, key: 'start', responses: [{ text: 'Go', value: 5, order: 0 }] };
+    const second = { ...first, id: 1, key: 'next', task: 'Second?' };
+    const initial = createInitialState('/game', { mode: 'game' }, [first, second], '', false, 1);
     const reducer = createAppReducer(initial);
 
-    expect(initial.deckConfig.binary).toBe(true);
-    const rated = reducer(initial, respond({ rating: 5 }));
+    const forward = reducer(initial, respond({ rating: 5, response: 'Go', link: 'next' }));
+    expect(forward.remainingIds).toEqual([0, 1]);
+    expect(forward.currentId).toBe(1);
 
-    expect(rated.remainingIds).toEqual([1, 2]);
+    const back = reducer(forward, respond({ rating: 5, response: 'Back', link: 'start' }));
+    expect(back.remainingIds).toEqual([0, 1]);
+    expect(back.currentId).toBe(0);
+    expect(back.history.map(({ response }) => response)).toEqual(['Go', 'Back']);
+
+    const same = reducer(back, respond({ rating: 5, response: 'Stay', link: 'start' }));
+    expect(same.remainingIds).toEqual([0, 1]);
+    expect(same.currentId).toBe(0);
+  });
+
+  it('retains a game choice when no link is provided', () => {
+    const choice = { ...item, type: ITEM_TYPES.choice, responses: [{ text: 'Continue', value: 5, order: 0 }] };
+    const second = { ...item, id: 1, task: 'Second?' };
+    const initial = createInitialState('/game', { mode: 'game' }, [choice, second], '', false, 1);
+
+    const rated = createAppReducer(initial)(initial, respond({ rating: 5, response: 'Continue' }));
+
+    expect(rated.remainingIds).toEqual([0, 1]);
     expect(rated.currentId).toBe(1);
-    expect(rated.items.map(({ task }) => task)).toEqual(['Question?', 'Second?', 'Third?']);
+  });
+
+  it('can link a single game choice back to itself', () => {
+    const choice = { ...item, type: ITEM_TYPES.choice, key: 'start', responses: [{ text: 'Again', value: 5, order: 0 }] };
+    const initial = createInitialState('/game', { mode: 'game' }, [choice], '', false, 1);
+
+    const rated = createAppReducer(initial)(initial, respond({ rating: 5, response: 'Again', link: 'start' }));
+
+    expect(rated.remainingIds).toEqual([0]);
+    expect(rated.currentId).toBe(0);
+  });
+
+  it('jumps to a remaining card whose key matches a response link', () => {
+    const second = { ...item, id: 1, key: 'next', task: 'Second?' };
+    const third = { ...item, id: 2, key: 'later', task: 'Third?' };
+    const initial = createInitialState('/science', { mode: 'list' }, [item, second, third], '', false, 1);
+    const reducer = createAppReducer(initial);
+
+    const linked = reducer(initial, respond({ rating: 5, response: 'Go', link: 'later' }));
+
+    expect(linked.remainingIds).toEqual([1, 2]);
+    expect(linked.currentId).toBe(2);
+  });
+
+  it('proceeds normally in non-game mode when a response link has no match', () => {
+    const second = { ...item, id: 1, key: 'next', task: 'Second?' };
+    const initial = createInitialState('/science', { mode: 'list' }, [item, second], '', false, 1);
+    const reducer = createAppReducer(initial);
+
+    const linked = reducer(initial, respond({ rating: 5, response: 'Missing', link: 'missing' }));
+
+    expect(linked.remainingIds).toEqual([1]);
+    expect(linked.currentId).toBe(1);
+  });
+
+  it('ends game mode when a response link has no match', () => {
+    const choice = { ...item, type: ITEM_TYPES.choice, responses: [{ text: 'Missing', value: 5, order: 0 }] };
+    const second = { ...item, id: 1, key: 'next', task: 'Second?' };
+    const initial = createInitialState('/game', { mode: 'game' }, [choice, second], '', false, 1);
+    const reducer = createAppReducer(initial);
+
+    const linked = reducer(initial, respond({ rating: 5, response: 'Missing', link: 'missing' }));
+
+    expect(linked.remainingIds).toEqual([]);
+    expect(linked.currentId).toBeNull();
   });
 
   it('starts a new deck and preserves selected topics and history when reset completes', () => {

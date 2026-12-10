@@ -26,7 +26,7 @@ export const Task = ({
   hidden = false,
 }: {
   item: TaskItem;
-  handleRating: (rating: number, time: number, response?: string) => void;
+  handleRating: (rating: number, time: number, response?: string, link?: string) => void;
   hidden?: boolean;
 }) => {
   const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
@@ -39,11 +39,15 @@ export const Task = ({
   const choiceSolution = item.responses.find(({ value }) => value === 5)?.text;
   const deferredChoiceModes = [DECK_MODES.shuffle, DECK_MODES.list, DECK_MODES.book, DECK_MODES.game];
 
-  const rate = (rating: number, response?: string) => {
+  const rate = (rating: number, response?: string, link?: string) => {
     setRevealed(false);
     setChoiceReview(null);
     setInputValue(item.default ?? '');
-    handleRating(rating, getEventTime(), response);
+    if (link === undefined) {
+      handleRating(rating, getEventTime(), response);
+    } else {
+      handleRating(rating, getEventTime(), response, link);
+    }
   };
 
   const chooseResponse = (response: ResponseData) => {
@@ -52,7 +56,7 @@ export const Task = ({
       return;
     }
 
-    rate(response.value, response.text);
+    rate(response.value, response.text, response.link);
   };
 
   return (
@@ -123,7 +127,11 @@ export const Task = ({
         <Card>
           <Content text={choiceReview.solution} variant="fill" />
           <ButtonSet>
-            <Button onClick={() => rate(choiceReview.response.value, choiceReview.response.text)}>
+            <Button
+              onClick={() =>
+                rate(choiceReview.response.value, choiceReview.response.text, choiceReview.response.link)
+              }
+            >
               <Icon name="point-right" />
               {getField(deckConfig, 'continueButton')}
             </Button>

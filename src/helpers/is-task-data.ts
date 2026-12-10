@@ -11,6 +11,14 @@ export const isTaskData = (value: unknown): value is TaskData => {
     return false;
   }
 
+  if (value.key != null && typeof value.key !== 'string') {
+    return false;
+  }
+
+  if (value.default != null && typeof value.default !== 'string') {
+    return false;
+  }
+
   if (value.topicOrder != null && typeof value.topicOrder !== 'number') {
     return false;
   }

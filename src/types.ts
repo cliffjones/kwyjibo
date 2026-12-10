@@ -64,36 +64,40 @@ export type ResponseData = {
   text: string;
   value: number;
   order: number;
+  link?: string;
 };
 
 export type TaskData = {
   task: string;
-  topic?: string;
-  topicOrder?: number;
   type?: string;
   solution?: string;
   responses?: ResponseData[];
   order?: number;
+  key?: string;
+  default?: string;
+  topic?: string;
+  topicOrder?: number;
 };
 
 export type TaskItem = {
   id: number;
-  type: string;
-  topic: string;
-  topicOrder?: number;
   task: string;
+  type: string;
   solution: string;
   responses: ResponseData[];
   order?: number;
-  rating: number;
+  key?: string;
   default?: string;
+  topic: string;
+  topicOrder?: number;
+  rating: number;
 };
 
 export type HistoryItem = {
   time: number;
-  type: string;
-  topic: string;
   task: string;
+  type: string;
   response?: string;
+  topic: string;
   rating: number;
 };

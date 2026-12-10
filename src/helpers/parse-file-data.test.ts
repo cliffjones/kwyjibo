@@ -32,6 +32,78 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('coerces deck, task and response fields in JSON decks', () => {
+    expect(parseFileData(
+      '[{title:42, binary:"false", ordered:"TRUE", locked:0}, ' +
+      '{task:123, topic:5, key:7, default:20, order:"rank 1,234", topicOrder:"missing", ' +
+      'responses:[{text:99, link:12, value:"score 3.5", order:"later"}]}]',
+    )).toEqual([
+      { title: '42', binary: false, ordered: true, locked: false },
+      {
+        task: '123', topic: '5', key: '7', default: '20', order: 1234, topicOrder: 0,
+        responses: [{ text: '99', link: '12', value: 3.5, order: 0 }],
+      },
+    ]);
+  });
+
+  it('coerces deck and line configs before ordering and parsing cards', () => {
+    const [config, task] = parseFileData(
+      '{heading:123, ordered:"false", binary:"true", locked:1}\n\n' +
+      '{key: 7, default: 20, order: "rank -1,234.5"} Count?\nAmount: {}',
+    );
+    expect(config).toEqual({ heading: '123', ordered: false, binary: true, locked: true });
+    expect(task).toMatchObject({ task: 'Count?', key: '7', default: '20', order: -1234.5 });
+  });
+
+  it('parses task-level defaults from line configs and JSON', () => {
+    const [, lineInput, simple, choice] = parseFileData(
+      '# Topic\n\n{key: "q", default: "20"} Count?\nAmount: {}\n\n' +
+        '{default: ""} Simple\n\n{default: "unused"} Choice?\nYes\nNo',
+    );
+    expect(lineInput).toMatchObject({ task: 'Count?', key: 'q', default: '20' });
+    expect(createTaskItem(lineInput, 0)).toMatchObject({ type: 'input', solution: 'Amount:', default: '20' });
+    expect(simple.default).toBe('');
+    expect(choice.default).toBe('unused');
+
+    const [, jsonInput] = parseFileData('[{}, {task:"Count?", type:"input", solution:"Amount:", default:"20"}]');
+    expect(createTaskItem(jsonInput, 0)).toMatchObject({ type: 'input', solution: 'Amount:', default: '20' });
+  });
+
+  it('parses task keys and linked response values', () => {
+    expect(
+      parseFileData(
+        '#\n\n{key: "start"} First question?\n{link: "next"} Next\n{link: "other", value: 3} Partial',
+      ),
+    ).toEqual([
+      {},
+      {
+        topic: '',
+        key: 'start',
+        task: 'First question?',
+        responses: [
+          { text: 'Next', value: 5, order: 0, link: 'next' },
+          { text: 'Partial', value: 3, order: 0, link: 'other' },
+        ],
+      },
+    ]);
+
+    expect(
+      parseFileData(
+        '[{}, {"task":"Start","key":"start","responses":[{"text":"Go","link":"next"},{"text":"Stay","value":2,"link":"stay"}]}]',
+      ),
+    ).toEqual([
+      {},
+      {
+        task: 'Start',
+        key: 'start',
+        responses: [
+          { text: 'Go', value: 5, order: 0, link: 'next' },
+          { text: 'Stay', value: 2, order: 0, link: 'stay' },
+        ],
+      },
+    ]);
+  });
+
   it('fills omitted array response values and orders', () => {
     expect(
       parseFileData(
@@ -191,7 +263,7 @@ describe('parseFileData', () => {
     expect(item.responses).toEqual([
       { text: 'Too high', value: 5, order: 0 },
       { text: 'Too low', value: 1, order: 0 },
-      { text: '{value: "high"} Unchanged', value: 1, order: 0 },
+      { text: 'Unchanged', value: 1, order: 0 },
     ]);
   });
 

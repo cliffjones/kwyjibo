@@ -2,7 +2,7 @@ import { isResponseData } from './is-response-data';
 
 describe('isResponseData', () => {
   it('accepts valid response data', () => {
-    expect(isResponseData({ text: 'Hello', value: 1, order: 2 })).toBe(true);
+    expect(isResponseData({ text: 'Hello', value: 1, order: 2, link: 'next' })).toBe(true);
   });
 
   it('rejects non-plain objects and invalid types', () => {

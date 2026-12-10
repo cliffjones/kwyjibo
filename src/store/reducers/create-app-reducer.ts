@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { DECK_MODES } from '../../helpers/constants';
+import { DECK_MODES, ITEM_TYPES } from '../../helpers/constants';
 import { parseFileData } from '../../helpers/parse-file-data';
 import { getNextId } from '../../utils/get-next-id';
 import { reset, respond, selectTopics, setCustomData, setScrollPosition, startDeck } from '../actions';
@@ -23,7 +23,7 @@ export const createAppReducer = (initialState: AppState) => {
 
         const currentId = itemId;
         const currentIndex = state.remainingIds.indexOf(currentId);
-        const { rating, response } = action.payload;
+        const { rating, response, link } = action.payload;
         const currentItem = state.items.find(({ id }) => id === currentId);
 
         if (currentItem) {
@@ -51,7 +51,25 @@ export const createAppReducer = (initialState: AppState) => {
         state.ratingTotal += rating - 1;
         state.ratingCount++;
 
-        const itemIsMastered = currentIndex !== -1 && (rating > 4 || state.deckConfig.mode === DECK_MODES.quiz);
+        const isGameChoice =
+          state.deckConfig.mode === DECK_MODES.game &&
+          currentItem?.type === ITEM_TYPES.choice &&
+          currentItem.responses.length > 0;
+        if (
+          state.deckConfig.mode === DECK_MODES.game &&
+          currentItem &&
+          currentId === state.currentId &&
+          currentIndex !== -1 &&
+          !isGameChoice &&
+          rating === 5
+        ) {
+          state.remainingIds = [];
+          state.currentId = null;
+          return;
+        }
+
+        const itemIsMastered =
+          currentIndex !== -1 && !isGameChoice && (rating > 4 || state.deckConfig.mode === DECK_MODES.quiz);
         const itemIsLast = currentIndex === state.remainingIds.length - 1;
 
         if (itemIsMastered) {
@@ -61,6 +79,21 @@ export const createAppReducer = (initialState: AppState) => {
         if (state.remainingIds.length === 0) {
           state.currentId = null;
           return;
+        }
+
+        if (link != null) {
+          const linkedItem = state.items.find(
+            (candidate) => state.remainingIds.includes(candidate.id) && candidate.key === link,
+          );
+          if (linkedItem) {
+            state.currentId = linkedItem.id;
+            return;
+          }
+          if (state.deckConfig.mode === DECK_MODES.game) {
+            state.remainingIds = [];
+            state.currentId = null;
+            return;
+          }
         }
 
         if (state.deckConfig.mode === DECK_MODES.list || state.deckConfig.mode === DECK_MODES.book) {

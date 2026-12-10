@@ -1,5 +1,6 @@
 import type { DeckConfig, ResponseData, TaskData } from '../types';
 import { extractLineConfig } from '../ui/content/helpers/extract-line-config';
+import { coerceConfig } from '../utils/coerce-config';
 import { isPlainObject } from '../utils/is-plain-object';
 import { K_DELIMS } from './constants';
 import { extractResponseConfig } from './extract-response-config';
@@ -10,6 +11,31 @@ import { orderDeckItems } from './order-deck-items';
 import { parseJson } from './parse-json';
 import { trimDataText } from './trim-data-text';
 
+const deckFields = {
+  strings: [
+    'language', 'languageMessage', 'lightModeMessage', 'helpMessage', 'helpHeading', 'helpCloseHint', 'help',
+    'homeMessage', 'mosaicHint', 'streakHint', 'mosaicHeading', 'sharedMosaicHeading', 'mosaicShareHint',
+    'mosaicCloseHint', 'mosaicIntro', 'mosaicOptionsPrompt', 'eraserMessage', 'title', 'heading',
+    'cardsLoadedMessage', 'cardsRemainingMessage', 'intro', 'preloadedDataHeading', 'customDataHeading',
+    'customDataPlaceholder', 'searchLabel', 'startButton', 'historyHeading', 'revealButton', 'continueButton',
+    'resetButton', 'resetConfirmation', 'yesButton', 'noButton', 'ratingPrompt', 'ratingLabel1', 'ratingLabel2',
+    'ratingLabel3', 'ratingLabel4', 'ratingLabel5', 'binaryRatingLabel', 'ratingMessage', 'lastRatingMessage',
+    'seconds', 'minutes', 'hours', 'days', 'noCardsMessage', 'resultsMessage', 'binaryResultsMessage', 'byline',
+    'donationMessage', 'unableToSaveAppStateMessage', 'clipboardUnavailableMessage', 'mosaicUrlCopiedMessage', 'mode',
+  ],
+  booleans: ['binary', 'ordered', 'locked'],
+} satisfies { strings: (keyof DeckConfig)[]; booleans: (keyof DeckConfig)[] };
+
+const taskFields = {
+  strings: ['task', 'type', 'solution', 'key', 'default', 'topic'],
+  numbers: ['order', 'topicOrder'],
+} satisfies { strings: (keyof TaskData)[]; numbers: (keyof TaskData)[] };
+
+const responseFields = {
+  strings: ['text', 'link'],
+  numbers: ['value', 'order'],
+} satisfies { strings: (keyof ResponseData)[]; numbers: (keyof ResponseData)[] };
+
 // Parses a K-format data string into a configuration object and an array of task objects.
 export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
   let newData = trimDataText(data);
@@ -19,24 +45,33 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
   if (newData.startsWith('[')) {
     const parsedData = parseJson(newData);
     if (Array.isArray(parsedData) && parsedData.length) {
-      if (isDeckConfig(parsedData[0])) {
-        deckConfig = parsedData.shift();
+      if (isPlainObject(parsedData[0])) {
+        const parsedConfig = coerceConfig(parsedData.shift(), deckFields);
+        if (isDeckConfig(parsedConfig)) {
+          deckConfig = parsedConfig;
+        }
       }
       const taskData = parsedData.map((item) => {
-        if (!isPlainObject(item) || !Array.isArray(item.responses)) {
+        if (!isPlainObject(item)) {
           return item;
         }
+        const task = coerceConfig(item, taskFields);
+        if (!Array.isArray(task.responses)) {
+          return task;
+        }
         return {
-          ...item,
-          responses: item.responses.map((response, index) =>
-            isPlainObject(response)
-              ? {
-                  ...response,
-                  value: response.value ?? (index ? 1 : 5),
-                  order: response.order ?? 0,
-                }
-              : response,
-          ),
+          ...task,
+          responses: task.responses.map((response, index) => {
+            if (!isPlainObject(response)) {
+              return response;
+            }
+            const parsedResponse = coerceConfig(response, responseFields);
+            return {
+              ...parsedResponse,
+              value: parsedResponse.value ?? (parsedResponse.link ? 5 : (index ? 1 : 5)),
+              order: parsedResponse.order ?? 0,
+            };
+          }),
         };
       });
       if (taskData.every(isTaskData)) {
@@ -50,9 +85,12 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
     const closingPos = /\}(?:[ \t]*)(?=\r?$)/m.exec(newData)?.index ?? -1;
     if (closingPos > 0) {
       const parsedObject = parseJson(newData.slice(0, closingPos + 1));
-      if (isDeckConfig(parsedObject)) {
-        deckConfig = parsedObject;
-        newData = trimDataText(newData.slice(closingPos + 1));
+      if (isPlainObject(parsedObject)) {
+        const parsedConfig = coerceConfig(parsedObject, deckFields);
+        if (isDeckConfig(parsedConfig)) {
+          deckConfig = parsedConfig;
+          newData = trimDataText(newData.slice(closingPos + 1));
+        }
       }
     }
   }
@@ -84,6 +122,8 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
   blocks.forEach((block) => {
     const firstLine = extractLineConfig(block[0]);
     const task = firstLine.content;
+    const key = firstLine.config?.key;
+    const defaultValue = firstLine.config?.default;
     const orderNum = firstLine.config?.order;
     const isTopic = block.length === 1 && firstLine.content.startsWith(K_DELIMS.topic);
     if (!isTopic && deckConfig.ordered === true) {
@@ -100,13 +140,23 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
         taskIndex = 0;
         topicOrder = orderNum ?? (deckConfig.ordered === true ? topicIndex : undefined);
       } else {
-        items.push({ topic, ...(topicOrder == null ? {} : { topicOrder }), task, solution: '', ...orderObject });
+        items.push({
+          topic,
+          ...(topicOrder == null ? {} : { topicOrder }),
+          ...(key == null ? {} : { key }),
+          ...(defaultValue == null ? {} : { default: defaultValue }),
+          task,
+          solution: '',
+          ...orderObject,
+        });
       }
     } else if (block.length === 2) {
       // Simple flashcard.
       items.push({
         topic,
         ...(topicOrder == null ? {} : { topicOrder }),
+        ...(key == null ? {} : { key }),
+        ...(defaultValue == null ? {} : { default: defaultValue }),
         task,
         solution: block[1],
         ...orderObject,
@@ -116,13 +166,26 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
       const responses: ResponseData[] = block.slice(1).map((line, index) => {
         const responseLine = extractResponseConfig(line);
         const configuredValue = responseLine.config?.value;
+        const link = responseLine.config?.link;
         return {
           text: responseLine.content,
-          value: configuredValue == null ? (index ? 1 : 5) : Math.min(5, Math.max(1, configuredValue)),
+          value:
+            configuredValue == null
+              ? (link ? 5 : (index ? 1 : 5))
+              : Math.min(5, Math.max(1, configuredValue)),
           order: responseLine.config?.order ?? 0,
+          ...(link == null ? {} : { link }),
         };
       });
-      items.push({ topic, ...(topicOrder == null ? {} : { topicOrder }), task, responses, ...orderObject });
+      items.push({
+        topic,
+        ...(topicOrder == null ? {} : { topicOrder }),
+        ...(key == null ? {} : { key }),
+        ...(defaultValue == null ? {} : { default: defaultValue }),
+        task,
+        responses,
+        ...orderObject,
+      });
     }
   });
 
