@@ -1,5 +1,6 @@
 export type IconName =
   | 'check'
+  | 'deck'
   | 'face-negative'
   | 'face-neutral'
   | 'face-no'
