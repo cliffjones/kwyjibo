@@ -8,4 +8,8 @@
   gap: space.$mid;
   justify-content: center;
   line-height: 1;
+
+  > .link {
+    top: 2px;
+  }
 }
