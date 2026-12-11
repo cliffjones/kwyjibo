@@ -66,7 +66,7 @@ describe('Header', () => {
 
   it('updates the document title from the configured title and resets it when absent', () => {
     const store = createAppStore('/title', { title: 'Science' });
-    const { rerender } = render(
+    const { unmount } = render(
       <MemoryRouter basename="/k" initialEntries={['/k/title']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
@@ -75,9 +75,10 @@ describe('Header', () => {
     );
 
     expect(document.title).toBe('Kwyjibo: Science');
+    unmount();
 
     const storeWithoutTitle = createAppStore('/title-without-config');
-    rerender(
+    render(
       <MemoryRouter basename="/k" initialEntries={['/k/title-without-config']}>
         <Provider store={storeWithoutTitle}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
@@ -85,7 +86,29 @@ describe('Header', () => {
       </MemoryRouter>,
     );
 
-    expect(document.title).toBe('Kwyjibo');
+    expect(document.title).toBe('Kwyjibo: title-without-config');
+  });
+
+  it.each([
+    ['/k/en/h', 'Aide'],
+    ['/k/en/m', 'Votre mosaïque'],
+    ['/k/en/m:invalid', 'Votre mosaïque'],
+    ['/k/en/m:00123456', 'Mosaïque partagée'],
+  ])('uses the localized displayed heading for section route %s', (path, expectedTitle) => {
+    const store = createAppStore('/en', {
+      helpHeading: 'Aide',
+      mosaicHeading: 'Votre mosaïque',
+      sharedMosaicHeading: 'Mosaïque partagée',
+    });
+    render(
+      <MemoryRouter basename="/k" initialEntries={[path]}>
+        <Provider store={store}>
+          <Header confirmReset={vi.fn()} confirmingReset={false} />
+        </Provider>
+      </MemoryRouter>,
+    );
+
+    expect(document.title).toBe(`Kwyjibo: ${expectedTitle}`);
   });
 
   it('toggles and persists the global color theme from the header', () => {

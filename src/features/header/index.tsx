@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { ALTERNATION_PATTERN, HELP_PATH, MOSAIC_PATH, PLACEHOLDER_PATTERN } from '../../constants';
 import { DECK_MODES } from '../../helpers/constants';
 import { getField } from '../../helpers/get-field';
+import { getPageTitle } from '../../helpers/get-page-title';
 import type { AppDispatch, RootState } from '../../store';
 import { setLightMode } from '../../store/actions';
 import { selectStreakLength } from '../../store/selectors/select-streak-length';
@@ -53,8 +54,8 @@ export const Header = ({
   }, [lightMode]);
 
   useEffect(() => {
-    document.title = `Kwyjibo${deckConfig.title !== undefined && deckConfig.title !== '' ? `: ${deckConfig.title}` : ''}`;
-  }, [deckConfig.title]);
+    document.title = getPageTitle(path, deckConfig);
+  }, [deckConfig, path]);
 
   const ratingFace = lastRating ? faceNumberToName(lastRating) : '';
   let remainingMessage;

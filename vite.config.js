@@ -1,8 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import packageJson from './package.json' with { type: 'json' }
+import { generateMetadataMap } from './scripts/generate-metadata-map.mjs'
 
 const base = new URL(packageJson.homepage).pathname.replace(/\/?$/, '/')
 
@@ -32,6 +34,21 @@ const offlineAppShell = {
   }
 }
 
+const socialMetadata = {
+  name: 'social-metadata',
+  async generateBundle() {
+    const metadata = await generateMetadataMap(
+      fileURLToPath(new URL('./public/data', import.meta.url)),
+      fileURLToPath(new URL('./private/data', import.meta.url)),
+    )
+    this.emitFile({
+      type: 'asset',
+      fileName: 'metadata-map.json',
+      source: JSON.stringify(metadata),
+    })
+  }
+}
+
 const apacheSpaFallback = {
   name: 'apache-spa-fallback',
   generateBundle() {
@@ -51,7 +68,7 @@ const apacheSpaFallback = {
         'RewriteRule ^data/ - [F,L]',
         'RewriteCond %{REQUEST_FILENAME} -f',
         'RewriteRule ^ - [L]',
-        'RewriteRule ^ index.html [L]'
+        'RewriteRule ^ metadata.php [L]'
       ].join('\n')
     })
   }
@@ -60,7 +77,7 @@ const apacheSpaFallback = {
 // https://vite.dev/config/
 export default defineConfig({
   base,
-  plugins: [react(), apacheSpaFallback, offlineAppShell],
+  plugins: [react(), apacheSpaFallback, socialMetadata, offlineAppShell],
   test: {
     environment: 'jsdom',
     globals: true,
