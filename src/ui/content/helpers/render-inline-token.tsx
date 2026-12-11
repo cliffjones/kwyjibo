@@ -20,7 +20,7 @@ const isYouTubeUrl = (url: string): boolean => {
 const isSoundCloudUrl = (url: string): boolean => {
   try {
     const host = new URL(url, window.location.href).hostname.toLowerCase();
-    return host === 'soundcloud.com' || host === 'w.soundcloud.com';
+    return host === 'soundcloud.com' || host === 'www.soundcloud.com' || host === 'w.soundcloud.com';
   } catch {
     return false;
   }

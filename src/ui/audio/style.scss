@@ -1,4 +1,9 @@
+@use '../../style/size';
+
 .audio {
   border: 0;
+  border-radius: size.$corner;
+  color-scheme: normal;
   max-width: 100%;
+  overflow: hidden;
 }

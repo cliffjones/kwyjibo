@@ -1,4 +1,6 @@
 import { render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { createAppStore } from '../../store';
 import { Content } from './index';
 
 describe('Content', () => {
@@ -119,13 +121,16 @@ describe('Content', () => {
   });
 
   it('renders SoundCloud player and share links as audio', () => {
+    const store = createAppStore('/', {}, []);
     render(
-      <Content
-        text={
-          '![Embed](https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/example) ' +
-          '![Share](https://soundcloud.com/artist/track?si=tracking)'
-        }
-      />,
+      <Provider store={store}>
+        <Content
+          text={
+            '![Embed](https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/example) ' +
+            '![Share](https://www.soundcloud.com/artist/track?si=tracking)'
+          }
+        />
+      </Provider>,
     );
 
     expect(screen.getAllByTitle(/Embed|Share/)).toHaveLength(2);

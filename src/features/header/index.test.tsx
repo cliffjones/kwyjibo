@@ -256,6 +256,7 @@ describe('Header', () => {
 
     const options = [...container.querySelectorAll<HTMLOptionElement>('datalist option')];
     expect(options.map(({ value }) => value)).toEqual([
+      '(Kwyjibo)',
       'current (Current deck)',
       'de (Auf Deutsch)',
       'de:grammar',
