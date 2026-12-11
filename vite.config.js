@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import packageJson from './package.json' with { type: 'json' }
@@ -52,6 +52,14 @@ const socialMetadata = {
 const apacheSpaFallback = {
   name: 'apache-spa-fallback',
   generateBundle() {
+    const envPath = fileURLToPath(new URL('./private/env.txt', import.meta.url))
+    let extraLine = ''
+    if (existsSync(envPath)) {
+      extraLine = readFileSync(envPath, 'utf8').replace(/\r?\n$/, '')
+      if (!extraLine || /[\r\n]/.test(extraLine)) {
+        this.error('private/env.txt must contain exactly one non-empty line.')
+      }
+    }
     this.emitFile({
       type: 'asset',
       fileName: '.htaccess',
@@ -68,7 +76,8 @@ const apacheSpaFallback = {
         'RewriteRule ^data/ - [F,L]',
         'RewriteCond %{REQUEST_FILENAME} -f',
         'RewriteRule ^ - [L]',
-        'RewriteRule ^ metadata.php [L]'
+        'RewriteRule ^ metadata.php [L]',
+        ...(extraLine ? [extraLine] : [])
       ].join('\n')
     })
   }
