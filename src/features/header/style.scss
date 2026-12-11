@@ -31,6 +31,8 @@
         background: color.$desk;
         border-radius: size.$text;
         box-shadow: 0 0 size.$glow size.$glow color.$desk;
+        position: relative;
+        z-index: layer.$normal;
       }
     }
 
@@ -103,6 +105,8 @@
       color: color.$pencil;
       font-weight: normal;
       line-height: 1;
+      position: relative;
+      z-index: layer.$toolbar;
     }
 
     &-rating {

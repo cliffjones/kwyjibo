@@ -45,7 +45,7 @@
       top: 50%;
       transform: translateY(-50%);
       width: 0.75em;
-      z-index: 1;
+      z-index: layer.$menu;
     }
   }
 
