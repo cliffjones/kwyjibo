@@ -4,6 +4,18 @@ declare(strict_types=1);
 const MOSAIC_GRID_SIZE = 25;
 const MOSAIC_TILE_CODE_LENGTH = 8;
 
+// Builds the absolute preview image URL for the current request.
+function previewImageUrl(): string {
+  $forwardedProtocol = explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')[0];
+  $scheme = trim(strtolower($forwardedProtocol));
+  if ($scheme !== 'http' && $scheme !== 'https') {
+    $scheme = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http';
+  }
+  $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+  $directory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+  return "{$scheme}://{$host}" . rtrim($directory, '/') . '/preview.png';
+}
+
 // Returns the application shell with route-specific page metadata.
 function sendAppShell(string $baseDirectory, array $metadata, string $path): never {
   $index = file_get_contents($baseDirectory . '/index.html');
@@ -14,9 +26,11 @@ function sendAppShell(string $baseDirectory, array $metadata, string $path): nev
 
   $title = resolveTitle($metadata, $path);
   $escapedTitle = htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+  $escapedPreviewImage = htmlspecialchars(previewImageUrl(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
   $tags = implode('', [
     '<title>', $escapedTitle, '</title>',
     '<meta property="og:title" content="', $escapedTitle, '" />',
+    '<meta property="og:image" content="', $escapedPreviewImage, '" />',
   ]);
 
   $document = preg_replace('/<title>.*?<\/title>/is', $tags, $index, 1, $count);
