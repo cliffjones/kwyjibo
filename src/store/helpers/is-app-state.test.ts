@@ -26,6 +26,7 @@ describe('isAppState', () => {
     remainingIds: [1],
     currentId: 1,
     history: [],
+    scrollPositions: {},
   });
 
   it('accepts a valid persisted app state', () => {
@@ -37,6 +38,7 @@ describe('isAppState', () => {
     const state = createState();
     expect(isAppState({ ...state, sourcePath: 42 })).toBe(false);
     expect(isAppState({ ...state, customData: 7 })).toBe(false);
+    expect(isAppState({ ...state, scrollPositions: undefined })).toBe(false);
     expect(isAppState({ ...state, remainingIds: [2] })).toBe(false);
     expect(isAppState({ ...state, currentId: null, remainingIds: [] })).toBe(true);
     expect(isAppState({ ...state, currentId: 2 })).toBe(false);

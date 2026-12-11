@@ -34,13 +34,11 @@ export const isAppState = (value: unknown): value is AppState => {
     return false;
   }
 
-  // @todo Require scrollPositions once states saved before scroll tracking no longer need support.
   if (
-    state.scrollPositions != null &&
-    (!isPlainObject(state.scrollPositions) ||
-      !Object.values(state.scrollPositions).every(
-        (position) => typeof position === 'number' && Number.isFinite(position) && position >= 0 && position <= 100,
-      ))
+    !isPlainObject(state.scrollPositions) ||
+    !Object.values(state.scrollPositions).every(
+      (position) => typeof position === 'number' && Number.isFinite(position) && position >= 0 && position <= 100,
+    )
   ) {
     return false;
   }

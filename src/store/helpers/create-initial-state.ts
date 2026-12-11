@@ -101,5 +101,6 @@ export const createInitialState = (
     remainingIds: ids,
     currentId: ids[0] ?? null,
     history,
+    scrollPositions: {},
   };
 };

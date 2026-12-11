@@ -65,7 +65,7 @@ describe('useScrollPosition', () => {
     scrollY = 1200;
     fireEvent.scroll(window);
     fireEvent(window, new Event('pagehide'));
-    expect(store.getState().kwyjibo.scrollPositions?.['/science']).toBe((1200 / 4500) * 100);
+    expect(store.getState().kwyjibo.scrollPositions['/science']).toBe((1200 / 4500) * 100);
     expect(JSON.parse(window.localStorage.getItem(getStorageKey('/science')) ?? '{}').scrollPositions['/science']).toBe(
       (1200 / 4500) * 100,
     );
@@ -96,7 +96,7 @@ describe('useScrollPosition', () => {
     scrollY = 600;
     fireEvent.scroll(window);
     fireEvent(window, new Event('pagehide'));
-    expect(store.getState().kwyjibo.scrollPositions?.['/science']).toBe(0);
+    expect(store.getState().kwyjibo.scrollPositions['/science']).toBe(0);
     hook.unmount();
 
     documentHeight = 10800;
@@ -151,7 +151,7 @@ describe('useScrollPosition', () => {
     hook.rerender({ path: '/science', initializing: false });
 
     expect(scrollY).toBe(0);
-    expect(store.getState().kwyjibo.scrollPositions?.['/science']).toBe(0);
+    expect(store.getState().kwyjibo.scrollPositions['/science']).toBe(0);
 
     notifyResize?.();
     expect(scrollY).toBe(0);

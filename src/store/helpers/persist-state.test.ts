@@ -51,6 +51,7 @@ describe('persistState', () => {
     remainingIds: [1],
     currentId: 1,
     history: [],
+    scrollPositions: {},
   });
 
   beforeEach(() => {
@@ -63,6 +64,15 @@ describe('persistState', () => {
 
     expect(JSON.parse(window.localStorage.getItem(getStorageKey('/science')) ?? 'null')).toEqual(createState());
   });
+
+  it.each(['/science/h', '/science/m', '/science/m:00123456', '/h/science'])(
+    'does not store path-specific state for section path %s',
+    (sourcePath) => {
+      persistState({ ...createState(), sourcePath });
+
+      expect(window.localStorage.length).toBe(0);
+    },
+  );
 
   it('swallows browser storage errors', () => {
     const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {

@@ -45,6 +45,7 @@ const createState = () => ({
   remainingIds: [1],
   currentId: 1,
   history: [],
+  scrollPositions: {},
 });
 
 describe('loadPersistedState', () => {
@@ -63,11 +64,14 @@ describe('loadPersistedState', () => {
     expect(loadPersistedState('/science')).toEqual(state);
   });
 
-  it('loads newer route state without a legacy theme', () => {
-    const { lightMode: _, ...state } = createState();
-    window.localStorage.setItem(getStorageKey('/science'), JSON.stringify(state));
-    expect(loadPersistedState('/science')).toEqual(state);
-  });
+  it.each(['/science/h', '/science/m', '/science/m:00123456', '/h/science'])(
+    'does not load path-specific state for section path %s',
+    (sourcePath) => {
+      window.localStorage.setItem(getStorageKey(sourcePath), JSON.stringify({ ...createState(), sourcePath }));
+
+      expect(loadPersistedState(sourcePath)).toBeNull();
+    },
+  );
 
   it('ignores invalid payloads', () => {
     window.localStorage.setItem(getStorageKey('/science'), '{bad json');

@@ -147,7 +147,6 @@ export const createAppReducer = (initialState: AppState) => {
         if (!Number.isFinite(percentage) || percentage < 0 || percentage > 100) {
           return;
         }
-        state.scrollPositions ??= {};
         state.scrollPositions[path] = percentage;
       })
 

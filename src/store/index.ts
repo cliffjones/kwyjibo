@@ -27,23 +27,19 @@ export const createAppStore = (
   tokens = loadTokens(),
 ) => {
   const savedState = loadPersistedState(sourcePath);
-  // @todo Remove route-scoped lightMode migration once legacy saved states are no longer supported.
-  let legacyLightMode: unknown;
   let restoredState: AppState | null = null;
   if (savedState && getStorageKey(savedState.sourcePath) === getStorageKey(sourcePath)) {
-    const { lightMode, ...savedAppState } = savedState;
-    legacyLightMode = lightMode;
     restoredState = {
-      ...savedAppState,
+      ...savedState,
       sourcePath,
-      deckConfig: normalizeDeckConfig(savedAppState.deckConfig),
+      deckConfig: normalizeDeckConfig(savedState.deckConfig),
     };
     if (restoredState.initializing && restoredState.deckConfig.locked) {
       restoredState.selectedTopics = getTopicKeys(restoredState.items);
     }
   }
   const globalLightMode = loadLightMode();
-  const initialLightMode = globalLightMode ?? (typeof legacyLightMode === 'boolean' ? legacyLightMode : false);
+  const initialLightMode = globalLightMode ?? false;
   const loadedData: [DeckConfig, ...TaskItem[]] | null =
     deckConfig !== undefined && items !== undefined ? [deckConfig, ...items] : null;
   const initialState =
@@ -66,15 +62,9 @@ export const createAppStore = (
     void store.dispatch(reset(sourcePath));
   }
 
-  // @todo: Remove this fallback once route-scoped lightMode migration is no longer needed.
-  let pendingLegacyMigration = globalLightMode === undefined && typeof legacyLightMode === 'boolean';
-  if (saveLightMode(initialLightMode, initialState.deckConfig)) {
-    pendingLegacyMigration = false;
-  }
+  saveLightMode(initialLightMode, initialState.deckConfig);
   const persistAppState = () => {
-    const state = store.getState();
-    const persistedState = pendingLegacyMigration ? { ...state.kwyjibo, lightMode: state.lightMode } : state.kwyjibo;
-    persistState(persistedState);
+    persistState(store.getState().kwyjibo);
   };
   persistAppState();
   saveMosaic(store.getState().mosaic, store.getState().kwyjibo.deckConfig);
@@ -93,11 +83,9 @@ export const createAppStore = (
   let previousStreakEnd = store.getState().streakEnd;
   store.subscribe(() => {
     const lightMode = store.getState().lightMode;
-    if (lightMode !== previousLightMode || pendingLegacyMigration) {
+    if (lightMode !== previousLightMode) {
       previousLightMode = lightMode;
-      if (saveLightMode(lightMode, store.getState().kwyjibo.deckConfig)) {
-        pendingLegacyMigration = false;
-      }
+      saveLightMode(lightMode, store.getState().kwyjibo.deckConfig);
     }
     persistAppState();
     const { pointBalance, streakStart, streakEnd } = store.getState();

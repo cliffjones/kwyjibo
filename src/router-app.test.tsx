@@ -140,7 +140,7 @@ describe('RouterApp', () => {
 
   it.each([
     ['/science/m:old/h', '/science/h', '/science', 'Help'],
-    ['/science/h/m', '/science/m', '/science/m', 'Your Mosaic'],
+    ['/science/h/m', '/science/m', '/science', 'Your Mosaic'],
     ['/science/h/m/h', '/science/h', '/science', 'Help'],
   ])('normalizes conflicting section routes, keeping the last section', async (path, normalized, dataPath, heading) => {
     mockedUseLocation.mockReturnValue({ pathname: path } as ReturnType<typeof useLocation>);

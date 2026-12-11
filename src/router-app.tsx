@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Provider } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { App } from './app';
-import { DEFAULT_LANG, HELP_PATH, LANG, PLACEHOLDER_PATTERN, RTL_LANGS } from './constants';
+import { DEFAULT_LANG, LANG, PLACEHOLDER_PATTERN, RTL_LANGS } from './constants';
 import { K_DELIMS } from './helpers/constants';
+import { getSectionType } from './helpers/get-section-path';
 import { loadItems } from './helpers/load-items';
 import { normalizeDeckPath } from './helpers/normalize-deck-path';
 import { normalizeSectionPath } from './helpers/normalize-section-path';
@@ -22,7 +23,7 @@ export const RouterApp = () => {
   const dataPath =
     sectionPath
       .split('/')
-      .filter((segment) => segment !== HELP_PATH)
+      .filter((segment) => !getSectionType(segment))
       .join('/') || '/';
   const [routeLoad, setRouteLoad] = useState<RouteLoad | null>(null);
   const pendingLoad = useRef<{ key: string; promise: Promise<[DeckConfig, ...TaskItem[]]> } | null>(null);

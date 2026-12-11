@@ -33,7 +33,6 @@ export const getCachedDecks = (): CachedDeck[] => {
       if (!isAppState(state)) {
         continue;
       }
-
       const path = normalizeDeckPath(state.sourcePath);
       decks.push({ path, title: state.deckConfig.title?.trim() || undefined });
     }

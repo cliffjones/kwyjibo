@@ -12,7 +12,7 @@ export const useScrollPosition = (path: string, initializing: boolean) => {
   const resetScroll = useRef(false);
 
   useLayoutEffect(() => {
-    const savedPercentage = store.getState().kwyjibo.scrollPositions?.[path] ?? 0;
+    const savedPercentage = store.getState().kwyjibo.scrollPositions[path] ?? 0;
     const previousRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
     let expectedScroll: number | null = null;
