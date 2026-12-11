@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'நிறத் தேர்வுகள்:',
   eraserMessage: 'ஒரு ஓட்டை நீக்கு',
   languageMessage: 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்',
+  navigationMessage: 'ஏற்ற ஒரு Deck-ஐத் தேர்ந்தெடுக்கவும்',
   lightModeMessage: '{இருண்ட|ஒளி} முறைக்கு மாறு',
   helpMessage: 'இது எவ்வாறு செயல்படுகிறது?',
   helpHeading: 'உதவி',

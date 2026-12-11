@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Možnosti farieb:',
   eraserMessage: 'Odstrániť dlaždicu',
   languageMessage: 'Vyberte jazyk',
+  navigationMessage: 'Vyberte balíček na načítanie',
   lightModeMessage: 'Prepnúť na {tmavý|svetlý} režim',
   helpMessage: 'Ako to funguje?',
   helpHeading: 'Pomocník',

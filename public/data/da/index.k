@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Farvevalg:',
   eraserMessage: 'Fjern en flise',
   languageMessage: 'Vælg sprog',
+  navigationMessage: 'Vælg en kortbunke, der skal indlæses',
   lightModeMessage: 'Skift til {mørk|lys} tilstand',
   helpMessage: 'Hvordan fungerer det?',
   helpHeading: 'Hjælp',

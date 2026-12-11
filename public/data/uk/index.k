@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Варіанти кольорів:',
   eraserMessage: 'Видалити плитку',
   languageMessage: 'Виберіть мову',
+  navigationMessage: 'Виберіть колоду для завантаження',
   lightModeMessage: 'Перемкнути на {темний|світлий} режим',
   helpMessage: 'Як це працює?',
   helpHeading: 'Допомога',

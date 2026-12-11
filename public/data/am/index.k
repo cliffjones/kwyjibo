@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'የቀለም አማራጮች፡',
   eraserMessage: 'አንድ ሰቆች ያስወግዱ',
   languageMessage: 'ቋንቋዎን ይምረጡ',
+  navigationMessage: 'የሚጫኑትን የካርድ ጥቅል ይምረጡ',
   lightModeMessage: 'ወደ {ጨለማ|ብርሃን} ሁነታ ቀይር',
   helpMessage: 'ይህ እንዴት ይሰራል?',
   helpHeading: 'እርዳታ',

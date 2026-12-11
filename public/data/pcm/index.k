@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Color dem wey you fit choose:',
   eraserMessage: 'Comot one tile',
   languageMessage: 'Pick the language wey you want',
+  navigationMessage: 'Choose deck wey you wan load',
   lightModeMessage: 'Change go {dak|lait} mode',
   helpMessage: 'How dis tin dey work?',
   helpHeading: 'How E Dey Work',

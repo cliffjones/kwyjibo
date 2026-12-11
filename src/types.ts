@@ -6,6 +6,7 @@ export type DeckConfig = {
   helpHeading?: string;
   helpCloseHint?: string;
   help?: string;
+  navigationMessage?: string;
   homeMessage?: string;
   mosaicHint?: string;
   streakHint?: string;

@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Chaguo za rangi:',
   eraserMessage: 'Ondoa kigae',
   languageMessage: 'Chagua lugha',
+  navigationMessage: 'Chagua deki ya kupakia',
   lightModeMessage: 'Badili hadi hali ya {giza|mwanga}',
   helpMessage: 'Hii inafanyaje kazi?',
   helpHeading: 'Msaada',

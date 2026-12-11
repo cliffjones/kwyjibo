@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Spalvų parinktys:',
   eraserMessage: 'Pašalinti plytelę',
   languageMessage: 'Pasirinkite kalbą',
+  navigationMessage: 'Pasirinkite įkeliamą kaladę',
   lightModeMessage: 'Perjungti į {tamsų|šviesų} režimą',
   helpMessage: 'Kaip tai veikia?',
   helpHeading: 'Pagalba',

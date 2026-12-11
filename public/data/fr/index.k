@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Options de couleur :',
   eraserMessage: 'Retirer une tuile',
   languageMessage: 'Choisissez votre langue',
+  navigationMessage: 'Choisissez un paquet à charger',
   lightModeMessage: 'Passer en mode {sombre|clair}',
   helpMessage: 'Comment ça marche ?',
   helpHeading: 'Aide',

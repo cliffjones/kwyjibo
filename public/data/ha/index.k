@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Zaɓuɓɓukan launi:',
   eraserMessage: 'Cire fale-falen waya',
   languageMessage: 'Zaɓi yare',
+  navigationMessage: 'Zaɓi tarin kati don lodawa',
   lightModeMessage: 'Canja zuwa yanayin {duhu|haske}',
   helpMessage: 'Yaya wannan yake aiki?',
   helpHeading: 'Taimako',

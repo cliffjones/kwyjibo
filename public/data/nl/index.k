@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Kleuropties:',
   eraserMessage: 'Een tegel verwijderen',
   languageMessage: 'Kies je taal',
+  navigationMessage: 'Kies een stapel om te laden',
   lightModeMessage: 'Overschakelen naar de {donkere|lichte} modus',
   helpMessage: 'Hoe werkt dit?',
   helpHeading: 'Hulp',

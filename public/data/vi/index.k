@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Tùy chọn màu:',
   eraserMessage: 'Xóa một ô',
   languageMessage: 'Chọn ngôn ngữ',
+  navigationMessage: 'Chọn bộ bài để tải',
   lightModeMessage: 'Chuyển sang chế độ {tối|sáng}',
   helpMessage: 'Cái này hoạt động như thế nào?',
   helpHeading: 'Trợ giúp',

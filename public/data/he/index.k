@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'אפשרויות צבע:',
   eraserMessage: 'הסר אריח',
   languageMessage: 'בחרו שפה',
+  navigationMessage: 'בחר חבילה לטעינה',
   lightModeMessage: 'מעבר למצב {כהה|בהיר}',
   helpMessage: 'איך זה עובד?',
   helpHeading: 'עזרה',

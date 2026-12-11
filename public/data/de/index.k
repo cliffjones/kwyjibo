@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Farbauswahl:',
   eraserMessage: 'Eine Kachel entfernen',
   languageMessage: 'Sprache auswählen',
+  navigationMessage: 'Wähle ein Deck zum Laden',
   lightModeMessage: 'Zum {dunklen|hellen} Modus wechseln',
   helpMessage: 'Wie funktioniert das?',
   helpHeading: 'Hilfe',

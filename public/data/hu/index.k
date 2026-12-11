@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Színbeállítások:',
   eraserMessage: 'Csempe eltávolítása',
   languageMessage: 'Válasszon nyelvet',
+  navigationMessage: 'Válasszon betöltendő paklit',
   lightModeMessage: 'Váltás {sötét|világos} módra',
   helpMessage: 'Hogyan működik ez?',
   helpHeading: 'Súgó',

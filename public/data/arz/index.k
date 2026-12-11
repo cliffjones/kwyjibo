@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'اختيارات الألوان:',
   eraserMessage: 'شيل بلاطة',
   languageMessage: 'اختار لغتك',
+  navigationMessage: 'اختار رزمة عشان تحملها',
   lightModeMessage: 'حوّل للوضع {الداكن|الفاتح}',
   helpMessage: 'ده بيشتغل إزاي؟',
   helpHeading: 'المساعدة',

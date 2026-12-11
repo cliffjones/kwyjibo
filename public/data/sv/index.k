@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Färgalternativ:',
   eraserMessage: 'Ta bort en bricka',
   languageMessage: 'Välj språk',
+  navigationMessage: 'Välj en kortlek att läsa in',
   lightModeMessage: 'Byt till {mörkt|ljust} läge',
   helpMessage: 'Hur fungerar det här?',
   helpHeading: 'Hjälp',

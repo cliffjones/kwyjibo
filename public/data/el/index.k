@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Επιλογές χρωμάτων:',
   eraserMessage: 'Αφαίρεση πλακιδίου',
   languageMessage: 'Επιλέξτε γλώσσα',
+  navigationMessage: 'Επιλέξτε μια τράπουλα για φόρτωση',
   lightModeMessage: 'Εναλλαγή σε {σκοτεινή|φωτεινή} λειτουργία',
   helpMessage: 'Πώς λειτουργεί αυτό;',
   helpHeading: 'Βοήθεια',

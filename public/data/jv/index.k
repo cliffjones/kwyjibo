@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Pilihan warna:',
   eraserMessage: 'Busak ubin',
   languageMessage: 'Pilih basa sampeyan',
+  navigationMessage: 'Pilih dek kanggo dimuat',
   lightModeMessage: 'Ganti menyang mode {peteng|padhang}',
   helpMessage: 'Kepiye carane iki bisa digunakake?',
   helpHeading: 'Pitulung',

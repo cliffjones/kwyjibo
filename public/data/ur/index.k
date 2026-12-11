@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'رنگ کے اختیارات:',
   eraserMessage: 'ایک ٹائل ہٹائیں',
   languageMessage: 'اپنی زبان منتخب کریں',
+  navigationMessage: 'لوڈ کرنے کے لیے ڈیک منتخب کریں',
   lightModeMessage: '{گہرے|ہلکے} موڈ پر جائیں',
   helpMessage: 'یہ کیسے کام کرتا ہے؟',
   helpHeading: 'مدد',

@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Opcje kolorów:',
   eraserMessage: 'Usuń kafelek',
   languageMessage: 'Wybierz język',
+  navigationMessage: 'Wybierz talię do wczytania',
   lightModeMessage: 'Przełącz na tryb {ciemny|jasny}',
   helpMessage: 'Jak to działa?',
   helpHeading: 'Pomoc',

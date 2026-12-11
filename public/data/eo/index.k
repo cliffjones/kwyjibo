@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Koloraj opcioj:',
   eraserMessage: 'Forigi kahelon',
   languageMessage: 'Elektu vian lingvon',
+  navigationMessage: 'Elektu ŝarĝotan aron',
   lightModeMessage: 'Ŝanĝi al {Malhela|Hela} reĝimo',
   helpMessage: 'Kiel ĉi tio funkcias?',
   helpHeading: 'Helpo',

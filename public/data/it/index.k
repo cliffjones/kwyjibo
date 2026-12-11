@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Opzioni colore:',
   eraserMessage: 'Rimuovi una tessera',
   languageMessage: 'Scegli la tua lingua',
+  navigationMessage: 'Scegli un mazzo da caricare',
   lightModeMessage: 'Passa alla modalità {scura|chiara}',
   helpMessage: 'Come funziona?',
   helpHeading: 'Aiuto',

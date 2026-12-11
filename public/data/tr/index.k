@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Renk seçenekleri:',
   eraserMessage: 'Bir taşı kaldır',
   languageMessage: 'Dilinizi seçin',
+  navigationMessage: 'Yüklenecek desteyi seçin',
   lightModeMessage: '{Koyu|Açık} moda geç',
   helpMessage: 'Bu nasıl çalışır?',
   helpHeading: 'Yardım',

@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Opções de cor:',
   eraserMessage: 'Remover uma peça',
   languageMessage: 'Escolha o seu idioma',
+  navigationMessage: 'Escolha um baralho para carregar',
   lightModeMessage: 'Mudar para o modo {escuro|claro}',
   helpMessage: 'Como isto funciona?',
   helpHeading: 'Ajuda',

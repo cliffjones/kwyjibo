@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Opciones de color:',
   eraserMessage: 'Quitar una baldosa',
   languageMessage: 'Elige tu idioma',
+  navigationMessage: 'Elige un mazo para cargar',
   lightModeMessage: 'Cambiar al modo {oscuro|claro}',
   helpMessage: '¿Cómo funciona esto?',
   helpHeading: 'Ayuda',

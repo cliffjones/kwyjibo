@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'રંગના વિકલ્પો:',
   eraserMessage: 'એક ટાઇલ દૂર કરો',
   languageMessage: 'તમારી ભાષા પસંદ કરો',
+  navigationMessage: 'લોડ કરવા માટે ડેક પસંદ કરો',
   lightModeMessage: '{ઘેરા|પ્રકાશ} મોડ પર બદલો',
   helpMessage: 'આ કેવી રીતે કામ કરે છે?',
   helpHeading: 'મદદ',

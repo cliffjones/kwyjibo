@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Fargevalg:',
   eraserMessage: 'Fjern en brikke',
   languageMessage: 'Velg språk',
+  navigationMessage: 'Velg en kortstokk som skal lastes',
   lightModeMessage: 'Bytt til {mørk|lys} modus',
   helpMessage: 'Hvordan fungerer dette?',
   helpHeading: 'Hjelp',

@@ -17,6 +17,7 @@ describe('Selector', () => {
     expect(selector).toHaveValue('es');
     expect(selector).toHaveAttribute('name', 'language');
     expect(selector).toHaveClass('selector', 'selector--compact', 'selector--outlined');
+    expect(selector.parentElement?.querySelector('svg')).toBeInTheDocument();
 
     fireEvent.change(selector, { target: { value: 'fr' } });
     expect(onChange).toHaveBeenCalledTimes(1);

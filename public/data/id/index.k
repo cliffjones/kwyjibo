@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Pilihan warna:',
   eraserMessage: 'Hapus satu ubin',
   languageMessage: 'Pilih bahasa Anda',
+  navigationMessage: 'Pilih dek untuk dimuat',
   lightModeMessage: 'Beralih ke mode {gelap|terang}',
   helpMessage: 'Bagaimana cara kerjanya?',
   helpHeading: 'Bantuan',

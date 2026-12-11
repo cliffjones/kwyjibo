@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Опције боја:',
   eraserMessage: 'Уклони плочицу',
   languageMessage: 'Изаберите језик',
+  navigationMessage: 'Изаберите шпил за учитавање',
   lightModeMessage: 'Пребаци на {тамни|светли} режим',
   helpMessage: 'Како ово функционише?',
   helpHeading: 'Помоћ',

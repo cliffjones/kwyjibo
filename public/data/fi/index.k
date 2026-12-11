@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Värivaihtoehdot:',
   eraserMessage: 'Poista laatta',
   languageMessage: 'Valitse kieli',
+  navigationMessage: 'Valitse ladattava pakka',
   lightModeMessage: 'Vaihda {tummaan|vaaleaan} tilaan',
   helpMessage: 'Miten tämä toimii?',
   helpHeading: 'Ohje',

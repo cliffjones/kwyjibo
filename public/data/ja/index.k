@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: '色のオプション：',
   eraserMessage: 'タイルを削除',
   languageMessage: '言語を選択',
+  navigationMessage: '読み込むデッキを選択',
   lightModeMessage: '{ダーク|ライト}モードに切り替え',
   helpMessage: 'これはどのように機能しますか？',
   helpHeading: 'ヘルプ',

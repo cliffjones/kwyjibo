@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'ตัวเลือกสี:',
   eraserMessage: 'ลบกระเบื้องหนึ่งแผ่น',
   languageMessage: 'เลือกภาษา',
+  navigationMessage: 'เลือกเด็คที่จะโหลด',
   lightModeMessage: 'เปลี่ยนเป็นโหมด{มืด|สว่าง}',
   helpMessage: 'สิ่งนี้ทำงานอย่างไร?',
   helpHeading: 'ความช่วยเหลือ',

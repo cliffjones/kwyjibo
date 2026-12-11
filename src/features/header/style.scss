@@ -25,10 +25,18 @@
     top: 0;
     z-index: layer.$header;
 
-    svg {
-      background: color.$desk;
-      border-radius: size.$text;
-      box-shadow: 0 0 size.$glow color.$desk;
+    .box,
+    .button {
+      & > svg {
+        background: color.$desk;
+        border-radius: size.$text;
+        box-shadow: 0 0 size.$glow size.$glow color.$desk;
+      }
+    }
+
+    .selector,
+    .selector-input {
+      box-shadow: 0 0 size.$glow size.$glow color.$desk;
     }
   }
 

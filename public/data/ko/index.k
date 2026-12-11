@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: '색상 옵션:',
   eraserMessage: '타일 제거',
   languageMessage: '언어 선택',
+  navigationMessage: '불러올 덱 선택',
   lightModeMessage: '{어두운|밝은} 모드로 전환',
   helpMessage: '이것은 어떻게 작동하나요?',
   helpHeading: '도움말',

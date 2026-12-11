@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'রঙের বিকল্প:',
   eraserMessage: 'একটি টাইল সরান',
   languageMessage: 'আপনার ভাষা বেছে নিন',
+  navigationMessage: 'লোড করার জন্য একটি ডেক বেছে নিন',
   lightModeMessage: '{গাঢ়|হালকা} মোডে যান',
   helpMessage: 'এটি কীভাবে কাজ করে?',
   helpHeading: 'সাহায্য',

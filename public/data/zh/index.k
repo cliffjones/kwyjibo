@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: '颜色选项：',
   eraserMessage: '移除一个拼块',
   languageMessage: '选择语言',
+  navigationMessage: '选择要加载的牌组',
   lightModeMessage: '切换到{深色|浅色}模式',
   helpMessage: '这是怎么工作的？',
   helpHeading: '帮助',

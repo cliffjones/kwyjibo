@@ -57,7 +57,7 @@ export const Selector = ({
 
   if (icon) {
     return (
-      <span className="selector-menu">
+      <span className="selector-trigger">
         <Button
           variant="text"
           onClick={handleOpen}
@@ -69,34 +69,40 @@ export const Selector = ({
           <Icon name={icon} />
         </Button>
         {isOpen ? (
-          <select
-            ref={selectorRef}
-            className={getClassString('selector', `menu ${variant ?? ''}`)}
-            autoFocus
-            onChange={handleChange}
-            onBlur={handleBlur}
-            title={title}
-            aria-label={ariaLabel ?? title}
-            {...props}
-          >
-            {children}
-          </select>
+          <span className="selector-control selector-control--menu">
+            <select
+              ref={selectorRef}
+              className={getClassString('selector', `menu ${variant ?? ''}`)}
+              autoFocus
+              onChange={handleChange}
+              onBlur={handleBlur}
+              title={title}
+              aria-label={ariaLabel ?? title}
+              {...props}
+            >
+              {children}
+            </select>
+            <Icon name="point-down" />
+          </span>
         ) : null}
       </span>
     );
   }
 
   return (
-    <select
-      ref={selectorRef}
-      className={getClassString('selector', variant)}
-      onChange={handleChange}
-      onBlur={handleBlur}
-      title={title}
-      aria-label={ariaLabel ?? title}
-      {...props}
-    >
-      {children}
-    </select>
+    <span className="selector-control">
+      <select
+        ref={selectorRef}
+        className={getClassString('selector', variant)}
+        onChange={handleChange}
+        onBlur={handleBlur}
+        title={title}
+        aria-label={ariaLabel ?? title}
+        {...props}
+      >
+        {children}
+      </select>
+      <Icon name="point-down" />
+    </span>
   );
 };

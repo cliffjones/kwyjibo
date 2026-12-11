@@ -4,51 +4,80 @@
 @use '../../style/space';
 
 .selector {
-  background: color.$input;
+  appearance: none;
+  background-color: color.$input;
   border: 0;
   border-radius: size.$input-corner;
   color: color.$ink;
   cursor: pointer;
   font: inherit;
+  max-width: min(200px, calc(100vw - space.$biggest - space.$bigger));
   min-height: size.$text;
   outline: size.$border solid color.$pencil;
-  padding: 0 space.$smaller;
+  padding: 0 1.25rem 0 space.$smaller;
 
   &:focus {
     outline-width: size.$focus;
   }
 
-  &--menu {
-    position: absolute;
-    right: 0;
-    top: 0;
-    z-index: layer.$menu;
-  }
-
-  &-menu {
+  &-trigger {
     display: inline-block;
     position: relative;
   }
 
-  &-input {
-    margin: 0;
-    max-width: min(200px, calc(100vw - space.$biggest));
+  &-control {
+    display: inline-block;
+    position: relative;
 
     &--menu {
       position: absolute;
       right: 0;
       top: 0;
-      width: min(200px, calc(100vw - space.$biggest));
       z-index: layer.$menu;
     }
 
-    > .selector {
+    > .icon {
+      color: color.$pencil;
+      height: 0.75em;
+      pointer-events: none;
+      position: absolute;
+      right: space.$smaller;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.75em;
+      z-index: 1;
+    }
+  }
+
+  &-input {
+    margin: 0;
+    width: min(200px, calc(100vw - space.$biggest));
+
+    &--menu {
+      position: absolute;
+      right: 0;
+      top: 0;
+      z-index: layer.$menu;
+    }
+
+    .selector-control {
+      display: block;
+      width: 100%;
+    }
+
+    .selector {
+      box-sizing: border-box;
+      max-width: none;
       width: 100%;
     }
 
     > datalist {
-      max-block-size: 50vh;
       overflow-y: auto;
     }
   }
+}
+
+input.selector[list]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0;
 }

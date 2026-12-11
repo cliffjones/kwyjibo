@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'రంగు ఎంపికలు:',
   eraserMessage: 'ఒక టైల్‌ను తొలగించండి',
   languageMessage: 'మీ భాషను ఎంచుకోండి',
+  navigationMessage: 'లోడ్ చేయడానికి డెక్ ఎంచుకోండి',
   lightModeMessage: '{డార్క్|లైట్} మోడ్‌కు మార్చండి',
   helpMessage: 'ఇది ఎలా పని చేస్తుంది?',
   helpHeading: 'సహాయం',

@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Àwọn àṣàyàn àwọ̀:',
   eraserMessage: 'Yọ táìlì kan kúrò',
   languageMessage: 'Yan èdè rẹ',
+  navigationMessage: 'Yan àpótí kaadi láti kojọpọ',
   lightModeMessage: 'Yí padà sí ipò {dúdú|ìmọ́lẹ̀}',
   helpMessage: 'Báwo ni èyí ṣe ń ṣiṣẹ́?',
   helpHeading: 'Ìrànlọ́wọ́',

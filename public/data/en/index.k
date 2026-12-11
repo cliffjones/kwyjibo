@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Color options:',
   eraserMessage: 'Remove a tile',
   languageMessage: 'Choose your language',
+  navigationMessage: 'Choose a deck to load',
   lightModeMessage: 'Switch to {dark|light} mode',
   helpMessage: 'How does this work?',
   helpHeading: 'Help',

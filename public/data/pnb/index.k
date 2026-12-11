@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'رنگاں دے اختیار:',
   eraserMessage: 'اک ٹائل ہٹاؤ',
   languageMessage: 'اپنی زبان چنو',
+  navigationMessage: 'لوڈ کرنے لئی ڈیک چݨو',
   lightModeMessage: '{ڈارک|لائٹ} موڈ وچ جاؤ',
   helpMessage: 'ایہ کیویں کم کردا اے؟',
   helpHeading: 'مدد',

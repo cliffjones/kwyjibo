@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Mga pagpipilian sa kulay:',
   eraserMessage: 'Alisin ang tile',
   languageMessage: 'Piliin ang iyong wika',
+  navigationMessage: 'Pumili ng deck na ilo-load',
   lightModeMessage: 'Lumipat sa {madilim|maliwanag} na mode',
   helpMessage: 'Paano ito gumagana?',
   helpHeading: 'Tulong',

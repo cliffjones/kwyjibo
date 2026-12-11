@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'ಬಣ್ಣದ ಆಯ್ಕೆಗಳು:',
   eraserMessage: 'ಒಂದು ಟೈಲ್ ತೆಗೆದುಹಾಕಿ',
   languageMessage: 'ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+  navigationMessage: 'ಲೋಡ್ ಮಾಡಲು ಡೆಕ್ ಆಯ್ಕೆಮಾಡಿ',
   lightModeMessage: '{ಗಾಢ|ತಿಳಿ} ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ',
   helpMessage: 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?',
   helpHeading: 'ಸಹಾಯ',

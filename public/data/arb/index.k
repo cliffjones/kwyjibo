@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'خيارات الألوان:',
   eraserMessage: 'إزالة بلاطة',
   languageMessage: 'اختر لغتك',
+  navigationMessage: 'اختر حزمة لتحميلها',
   lightModeMessage: 'التبديل إلى الوضع {الداكن|الفاتح}',
   helpMessage: 'كيف يعمل هذا؟',
   helpHeading: 'المساعدة',

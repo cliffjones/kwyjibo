@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Opțiuni de culoare:',
   eraserMessage: 'Elimină o piesă',
   languageMessage: 'Alegeți limba',
+  navigationMessage: 'Alegeți un pachet de încărcat',
   lightModeMessage: 'Schimbați la modul {întunecat|luminos}',
   helpMessage: 'Cum funcționează?',
   helpHeading: 'Ajutor',

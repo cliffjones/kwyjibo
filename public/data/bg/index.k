@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'Цветови опции:',
   eraserMessage: 'Премахни плочка',
   languageMessage: 'Изберете език',
+  navigationMessage: 'Изберете тесте за зареждане',
   lightModeMessage: 'Превключване към {тъмен|светъл} режим',
   helpMessage: 'Как работи това?',
   helpHeading: 'Помощ',

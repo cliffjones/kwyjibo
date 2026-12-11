@@ -10,6 +10,7 @@
   mosaicOptionsPrompt: 'گزینه‌های رنگ:',
   eraserMessage: 'حذف یک کاشی',
   languageMessage: 'زبان خود را انتخاب کنید',
+  navigationMessage: 'یک دسته برای بارگیری انتخاب کنید',
   lightModeMessage: 'تغییر به حالت {تیره|روشن}',
   helpMessage: 'این چگونه کار می‌کند؟',
   helpHeading: 'راهنما',

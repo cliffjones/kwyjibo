@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type FormEvent, type InputHTMLAttributes } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type InputHTMLAttributes } from 'react';
 import { Button } from '../button';
 import { getClassString } from '../get-class-string';
 import { Icon } from '../icon';
@@ -47,14 +47,59 @@ export const SelectorInput = ({
     }
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit: NonNullable<ComponentProps<'form'>['onSubmit']> = (event) => {
     event.preventDefault();
     select(value);
   };
 
+  const selector = (
+    <form className={getClassString('selector-input', icon ? 'menu' : undefined)} onSubmit={submit}>
+      <span className="selector-control">
+        <input
+          {...props}
+          ref={inputRef}
+          className={getClassString('selector', icon ? `menu ${variant ?? ''}` : variant)}
+          list={listId}
+          title={title}
+          aria-label={ariaLabel ?? title}
+          autoComplete="off"
+          autoFocus={Boolean(icon)}
+          value={props.value === undefined ? value : props.value}
+          onChange={(event) => {
+            props.onChange?.(event);
+            const nextValue = event.currentTarget.value;
+            setValue(nextValue);
+            if (!nextValue && typeof event.currentTarget.showPicker === 'function') {
+              event.currentTarget.showPicker();
+            }
+            const selectedOption =
+              nextValue === ''
+                ? undefined
+                : options.find((option) => option.label === nextValue || option.value === nextValue);
+            if (selectedOption) {
+              select(selectedOption.value, true);
+            }
+          }}
+          onBlur={(event) => {
+            onBlur?.(event);
+            if (icon) {
+              setIsOpen(false);
+            }
+          }}
+        />
+        <Icon name="point-down" />
+      </span>
+      <datalist id={listId}>
+        {options.map(({ label, value: optionValue }) => (
+          <option key={optionValue} value={label} />
+        ))}
+      </datalist>
+    </form>
+  );
+
   if (icon) {
     return (
-      <span className="selector-menu">
+      <span className="selector-trigger">
         <Button
           variant="text"
           onClick={() => setIsOpen(true)}
@@ -65,78 +110,10 @@ export const SelectorInput = ({
         >
           <Icon name={icon} />
         </Button>
-        {isOpen ? (
-          <form className="selector-input selector-input--menu" onSubmit={submit}>
-            <input
-              {...props}
-              ref={inputRef}
-              className={getClassString('selector', `menu ${variant ?? ''}`)}
-              list={listId}
-              title={title}
-              aria-label={ariaLabel ?? title}
-              autoComplete="off"
-              autoFocus
-              value={props.value === undefined ? value : props.value}
-              onChange={(event) => {
-                props.onChange?.(event);
-                const nextValue = event.currentTarget.value;
-                setValue(nextValue);
-                const selectedOption = options.find(
-                  (option) => option.label === nextValue || option.value === nextValue,
-                );
-                if (selectedOption) {
-                  select(selectedOption.value, true);
-                }
-              }}
-              onBlur={(event) => {
-                onBlur?.(event);
-                setIsOpen(false);
-              }}
-            />
-            <datalist id={listId}>
-              {options.map(({ label, value: optionValue }) => (
-                <option key={optionValue} value={label} />
-              ))}
-            </datalist>
-          </form>
-        ) : null}
+        {isOpen ? selector : null}
       </span>
     );
   }
 
-  return (
-    <form className="selector-input" onSubmit={submit}>
-      <input
-        {...props}
-        ref={inputRef}
-        className={getClassString('selector', variant)}
-        list={listId}
-        title={title}
-        aria-label={ariaLabel ?? title}
-        autoComplete="off"
-        autoFocus={Boolean(icon)}
-        value={props.value === undefined ? value : props.value}
-        onChange={(event) => {
-          props.onChange?.(event);
-          const nextValue = event.currentTarget.value;
-          setValue(nextValue);
-          const selectedOption = options.find((option) => option.label === nextValue || option.value === nextValue);
-          if (selectedOption) {
-            select(selectedOption.value, true);
-          }
-        }}
-        onBlur={(event) => {
-          onBlur?.(event);
-          if (icon) {
-            setIsOpen(false);
-          }
-        }}
-      />
-      <datalist id={listId}>
-        {options.map(({ label, value: optionValue }) => (
-          <option key={optionValue} value={label} />
-        ))}
-      </datalist>
-    </form>
-  );
+  return selector;
 };
