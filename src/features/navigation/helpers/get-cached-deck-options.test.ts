@@ -6,6 +6,21 @@ vi.mock('./get-cached-decks', () => ({
 }));
 
 describe('getCachedDeckOptions', () => {
+  it('includes the default deck when it is not cached', () => {
+    vi.mocked(getCachedDecks).mockReturnValue([{ path: '/alpha', title: 'First deck' }]);
+
+    expect(getCachedDeckOptions()).toEqual([
+      { value: '', label: '(Kwyjibo)' },
+      { value: 'alpha', label: 'alpha (First deck)' },
+    ]);
+  });
+
+  it('includes only the default deck when no decks are cached', () => {
+    vi.mocked(getCachedDecks).mockReturnValue([]);
+
+    expect(getCachedDeckOptions()).toEqual([{ value: '', label: '(Kwyjibo)' }]);
+  });
+
   it('uses slashless paths with optional titles and puts home first', () => {
     vi.mocked(getCachedDecks).mockReturnValue([
       { path: '/zeta', title: 'Zeta' },

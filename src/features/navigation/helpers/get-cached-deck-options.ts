@@ -2,8 +2,11 @@ import type { SelectorOption } from '../../../ui/selector/types';
 import { getCachedDecks } from './get-cached-decks';
 
 // Compiles a list of selector options for all cached decks.
-export const getCachedDeckOptions = (): SelectorOption[] =>
-  getCachedDecks()
+export const getCachedDeckOptions = (): SelectorOption[] => {
+  const cachedDecks = getCachedDecks();
+  const decks = cachedDecks.some(({ path }) => !path.slice(1)) ? cachedDecks : [{ path: '/' }, ...cachedDecks];
+
+  return decks
     .map(({ path, title }) => {
       const value = path.slice(1);
       const distinctTitle =
@@ -22,3 +25,4 @@ export const getCachedDeckOptions = (): SelectorOption[] =>
       }
       return left.value.localeCompare(right.value, undefined, { sensitivity: 'base' });
     });
+};
