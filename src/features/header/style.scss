@@ -10,7 +10,6 @@
   gap: space.$mid;
 
   &-core {
-    -webkit-text-stroke: size.$stroke color.$desk;
     background: linear-gradient(
       to bottom,
       color.$desk 0%,
@@ -19,21 +18,18 @@
     );
     height: size.$header;
     left: 0;
-    paint-order: stroke fill;
     position: fixed;
     right: 0;
     top: 0;
     z-index: layer.$header;
 
-    .box,
-    .button {
-      & > svg {
-        background: color.$desk;
-        border-radius: size.$text;
-        box-shadow: 0 0 size.$glow size.$glow color.$desk;
-        position: relative;
-        z-index: layer.$normal;
-      }
+    .button,
+    .header-toolbar-group-unit {
+      background: color.$desk;
+      border-radius: size.$text;
+      box-shadow: 0 0 size.$glow size.$glow color.$desk;
+      position: relative;
+      z-index: layer.$normal;
     }
 
     .selector,
@@ -43,10 +39,12 @@
   }
 
   &-title {
+    -webkit-text-stroke: size.$stroke color.$desk;
     font-size: size.$title;
     letter-spacing: 0.05em;
     line-height: 1;
     margin: 0;
+    paint-order: stroke fill;
     text-align: center;
 
     &--active {
