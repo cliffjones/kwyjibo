@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
-import { ALTERNATION_PATTERN, HELP_PATH, MOSAIC_PATH, PLACEHOLDER_PATTERN } from '../../constants';
+import { ACTIVITY_PATH, ALTERNATION_PATTERN, HELP_PATH, MOSAIC_PATH, PLACEHOLDER_PATTERN } from '../../constants';
 import { DECK_MODES } from '../../helpers/constants';
 import { getField } from '../../helpers/get-field';
 import { getPageTitle } from '../../helpers/get-page-title';
@@ -16,6 +16,7 @@ import { IconName } from '../../ui/icon/types';
 import { Link } from '../../ui/link';
 import { pathIncludes } from '../../utils/path-includes';
 import { showHelp } from '../help/helpers/show-help';
+import { showActivity } from '../history/helpers/show-activity';
 import { Localization } from '../localization';
 import { showMosaic } from '../mosaic/helpers/show-mosaic';
 import { Navigation } from '../navigation';
@@ -46,8 +47,9 @@ export const Header = ({
   const streakLength = useSelector(selectStreakLength);
 
   const mosaicMode = pathIncludes(path, MOSAIC_PATH);
+  const activityMode = pathIncludes(path, ACTIVITY_PATH);
   const helpMode = pathIncludes(path, HELP_PATH);
-  const isActive = !initializing && !mosaicMode && !helpMode && remainingIds.length > 0;
+  const isActive = !initializing && !mosaicMode && !activityMode && !helpMode && remainingIds.length > 0;
 
   useEffect(() => {
     document.documentElement.dataset.theme = lightMode ? 'light' : 'dark';
@@ -85,29 +87,24 @@ export const Header = ({
           <div className="header-toolbar-group">
             <Button
               variant="text"
-              onClick={() => showMosaic(path, navigate)}
               title={getField(deckConfig, 'mosaicHint')}
+              onClick={() => showMosaic(path, navigate)}
             >
               <Icon name="tile" />
               <span className="header-toolbar-text">{Math.floor(pointBalance).toLocaleString()}</span>
             </Button>
           </div>
 
-          {streakLength > 1 ? (
-            <div className="header-toolbar-group">
-              <Box
-                aria-label={`${getField(deckConfig, 'streakHint')}: ${streakLength.toLocaleString()}`}
-                className="header-toolbar-group-unit"
-                role="img"
-                title={getField(deckConfig, 'streakHint')}
-              >
-                <Box variant="inline icon">
-                  <Icon name="flame" />
-                </Box>
-                <span className="header-toolbar-text">{streakLength.toLocaleString()}</span>
-              </Box>
-            </div>
-          ) : null}
+          <div className="header-toolbar-group">
+            <Button
+              variant="text"
+              title={getField(deckConfig, 'streakHint')}
+              onClick={() => showActivity(path, navigate)}
+            >
+              <Icon name="flame" />
+              <span className="header-toolbar-text">{streakLength.toLocaleString()}</span>
+            </Button>
+          </div>
         </div>
 
         <div className="header-toolbar header-toolbar--right" dir="ltr">
@@ -152,7 +149,7 @@ export const Header = ({
         </div>
       </div>
 
-      {!mosaicMode && !helpMode ? (
+      {!mosaicMode && !activityMode && !helpMode ? (
         <>
           {deckConfig.title ? <p className="header-title header-title--secondary">{deckConfig.title}</p> : null}
 

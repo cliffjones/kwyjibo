@@ -1,10 +1,11 @@
 import { Suspense, lazy, useState, type ChangeEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { HELP_PATH, MOSAIC_PATH } from './constants';
+import { ACTIVITY_PATH, HELP_PATH, MOSAIC_PATH } from './constants';
 import { Footer } from './features/footer';
 import { Header } from './features/header';
 import { hideHelp } from './features/help/helpers/hide-help';
+import { hideActivity } from './features/history/helpers/hide-activity';
 import { Mosaic } from './features/mosaic';
 import { copyMosaicUrl } from './features/mosaic/helpers/copy-mosaic-url';
 import { decodeMosaic } from './features/mosaic/helpers/decode-mosaic';
@@ -45,7 +46,6 @@ export const App = ({ path }: { path: string }) => {
   const remainingIds = useSelector((state: RootState) => state.kwyjibo.remainingIds);
   const currentId = useSelector((state: RootState) => state.kwyjibo.currentId);
   const currentItem = useSelector((state: RootState) => state.kwyjibo.items.find(({ id }) => id === currentId));
-  const history = useSelector((state: RootState) => state.kwyjibo.history);
   const pointBalance = useSelector((state: RootState) => state.pointBalance);
   const mosaicTiles = useSelector((state: RootState) => state.mosaic.tiles);
 
@@ -61,6 +61,7 @@ export const App = ({ path }: { path: string }) => {
     .find((segment) => segment.startsWith(`${MOSAIC_PATH}${K_DELIMS.namespace}`))
     ?.slice(`${MOSAIC_PATH}${K_DELIMS.namespace}`.length);
   const sharedMosaicCode = mosaicCode && decodeMosaic(mosaicCode) ? mosaicCode : undefined;
+  const activityMode = pathIncludes(path, ACTIVITY_PATH);
   const helpMode = pathIncludes(path, HELP_PATH);
 
   const handleRating = (rating: number, time: number, response?: string, link?: string, itemId?: number) => {
@@ -102,7 +103,7 @@ export const App = ({ path }: { path: string }) => {
         ratingAnimationKey={ratingAnimationKey}
       />
 
-      <div className="app-content" hidden={mosaicMode || helpMode}>
+      <div className="app-content" hidden={mosaicMode || activityMode || helpMode}>
         <>
           {initializing ? (
             <>
@@ -111,11 +112,9 @@ export const App = ({ path }: { path: string }) => {
                 handleTextChange={({ target: { value } }) => dispatch(setCustomData(value))}
               />
 
-              {history.length ? (
-                <Suspense fallback={null}>
-                  <History />
-                </Suspense>
-              ) : null}
+              <Suspense fallback={null}>
+                <History />
+              </Suspense>
             </>
           ) : (
             <>
@@ -232,6 +231,24 @@ export const App = ({ path }: { path: string }) => {
             <Mosaic editable={mosaicEditable} />
           </Card>
         </>
+      ) : null}
+
+      {activityMode ? (
+        <Suspense fallback={null}>
+          <History
+            activity
+            showEmpty
+            rightToolbar={
+              <Button
+                variant="text"
+                title={getField(deckConfig, 'closeHint')}
+                onClick={() => hideActivity(path, navigate)}
+              >
+                <Icon name="x" />
+              </Button>
+            }
+          />
+        </Suspense>
       ) : null}
 
       {helpMode ? (

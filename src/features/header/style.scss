@@ -23,8 +23,7 @@
     top: 0;
     z-index: layer.$header;
 
-    .button,
-    .header-toolbar-group-unit {
+    .button {
       background: color.$desk;
       border-radius: size.$text;
       box-shadow: 0 0 size.$glow size.$glow color.$desk;
@@ -92,11 +91,6 @@
     &-group {
       display: flex;
       gap: space.$mid;
-
-      &-unit {
-        display: flex;
-        gap: space.$smaller;
-      }
     }
 
     &-text {

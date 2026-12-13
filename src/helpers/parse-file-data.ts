@@ -13,15 +13,64 @@ import { trimDataText } from './trim-data-text';
 
 const deckFields = {
   strings: [
-    'language', 'languageMessage', 'lightModeMessage', 'helpMessage', 'helpHeading', 'helpCloseHint', 'help',
-    'homeMessage', 'mosaicHint', 'streakHint', 'mosaicHeading', 'sharedMosaicHeading', 'mosaicShareHint',
-    'mosaicCloseHint', 'mosaicIntro', 'mosaicOptionsPrompt', 'eraserMessage', 'title', 'heading',
-    'cardsLoadedMessage', 'cardsRemainingMessage', 'intro', 'preloadedDataHeading', 'customDataHeading',
-    'customDataPlaceholder', 'searchLabel', 'startButton', 'historyHeading', 'revealButton', 'continueButton',
-    'resetButton', 'resetConfirmation', 'yesButton', 'noButton', 'ratingPrompt', 'ratingLabel1', 'ratingLabel2',
-    'ratingLabel3', 'ratingLabel4', 'ratingLabel5', 'binaryRatingLabel', 'ratingMessage', 'lastRatingMessage',
-    'seconds', 'minutes', 'hours', 'days', 'noCardsMessage', 'resultsMessage', 'binaryResultsMessage', 'byline',
-    'donationMessage', 'unableToSaveAppStateMessage', 'clipboardUnavailableMessage', 'mosaicUrlCopiedMessage', 'mode',
+    'language',
+    'languageMessage',
+    'lightModeMessage',
+    'helpMessage',
+    'helpHeading',
+    'helpCloseHint',
+    'help',
+    'homeMessage',
+    'mosaicHint',
+    'streakHint',
+    'mosaicHeading',
+    'sharedMosaicHeading',
+    'mosaicShareHint',
+    'mosaicCloseHint',
+    'mosaicIntro',
+    'mosaicOptionsPrompt',
+    'eraserMessage',
+    'title',
+    'heading',
+    'cardsLoadedMessage',
+    'cardsRemainingMessage',
+    'intro',
+    'preloadedDataHeading',
+    'customDataHeading',
+    'customDataPlaceholder',
+    'searchLabel',
+    'startButton',
+    'historyHeading',
+    'actionsLabel',
+    'revealButton',
+    'continueButton',
+    'resetButton',
+    'resetConfirmation',
+    'yesButton',
+    'noButton',
+    'ratingPrompt',
+    'ratingLabel1',
+    'ratingLabel2',
+    'ratingLabel3',
+    'ratingLabel4',
+    'ratingLabel5',
+    'binaryRatingLabel',
+    'ratingMessage',
+    'lastRatingMessage',
+    'seconds',
+    'minutes',
+    'hours',
+    'days',
+    'noCardsMessage',
+    'resultsMessage',
+    'binaryResultsMessage',
+    'closeHint',
+    'byline',
+    'donationMessage',
+    'unableToSaveAppStateMessage',
+    'clipboardUnavailableMessage',
+    'mosaicUrlCopiedMessage',
+    'mode',
   ],
   booleans: ['binary', 'ordered', 'locked'],
 } satisfies { strings: (keyof DeckConfig)[]; booleans: (keyof DeckConfig)[] };
@@ -68,7 +117,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
             const parsedResponse = coerceConfig(response, responseFields);
             return {
               ...parsedResponse,
-              value: parsedResponse.value ?? (parsedResponse.link ? 5 : (index ? 1 : 5)),
+              value: parsedResponse.value ?? (parsedResponse.link ? 5 : index ? 1 : 5),
               order: parsedResponse.order ?? 0,
             };
           }),
@@ -141,7 +190,9 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
     const taskOrder =
       orderNum ??
       (!isResult && deckConfig.ordered === true
-        ? deckConfig.mode === DECK_MODES.game && taskIndex === 1 ? -1 : taskIndex
+        ? deckConfig.mode === DECK_MODES.game && taskIndex === 1
+          ? -1
+          : taskIndex
         : undefined);
     const orderObject = taskOrder == null ? {} : { order: taskOrder };
 
@@ -180,10 +231,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
         const link = responseLine.config?.link;
         return {
           text: responseLine.content,
-          value:
-            configuredValue == null
-              ? (link ? 5 : (index ? 1 : 5))
-              : Math.min(5, Math.max(1, configuredValue)),
+          value: configuredValue == null ? (link ? 5 : index ? 1 : 5) : Math.min(5, Math.max(1, configuredValue)),
           order: responseLine.config?.order ?? 0,
           ...(link == null ? {} : { link }),
         };

@@ -77,9 +77,11 @@ describe('App', () => {
 
   it('uses converted deck and line config values when starting a session', () => {
     const store = createAppStore('/coerced-config');
-    store.dispatch(setCustomData(
-      '{binary: "false", ordered: "true", startButton: 123}\n\n# Topic\n\n{default: 20} Count?\nAmount: {}',
-    ));
+    store.dispatch(
+      setCustomData(
+        '{binary: "false", ordered: "true", startButton: 123}\n\n# Topic\n\n{default: 20} Count?\nAmount: {}',
+      ),
+    );
     renderApp('/coerced-config', store);
 
     fireEvent.click(screen.getByRole('button', { name: LANG.startButton }));
@@ -484,17 +486,37 @@ describe('App', () => {
     try {
       const store = createAppStore('/topicless-game', { mode: 'game', locked: true }, [
         {
-          id: 0, type: ITEM_TYPES.choice, topic: '', task: 'First', key: 'start',
-          solution: '', responses: [{ text: 'Go', value: 5, order: 0, link: 'next' }], rating: 0,
+          id: 0,
+          type: ITEM_TYPES.choice,
+          topic: '',
+          task: 'First',
+          key: 'start',
+          solution: '',
+          responses: [{ text: 'Go', value: 5, order: 0, link: 'next' }],
+          rating: 0,
         },
-        { id: 1, type: ITEM_TYPES.simple, topic: '', task: 'Second', key: 'next', solution: '', responses: [], rating: 0 },
+        {
+          id: 1,
+          type: ITEM_TYPES.simple,
+          topic: '',
+          task: 'Second',
+          key: 'next',
+          solution: '',
+          responses: [],
+          rating: 0,
+        },
         { id: 2, type: ITEM_TYPES.simple, topic: '', task: 'Third', solution: '', responses: [], rating: 0 },
       ]);
       store.dispatch(startDeck());
       renderApp('/topicless-game', store);
 
       expect(screen.getByText('First')).toBeVisible();
-      expect(store.getState().kwyjibo.items.filter(({ order }) => order === -1).map(({ task }) => task)).toEqual(['First']);
+      expect(
+        store
+          .getState()
+          .kwyjibo.items.filter(({ order }) => order === -1)
+          .map(({ task }) => task),
+      ).toEqual(['First']);
       fireEvent.click(screen.getByRole('button', { name: 'Go' }));
       expect(screen.getByText('Second')).toBeVisible();
     } finally {
@@ -506,12 +528,14 @@ describe('App', () => {
     const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0);
     try {
       const store = createAppStore('/multiple-games', { mode: 'game' });
-      store.dispatch(setCustomData(
-        '# Alpha\n\n{key:start} Alpha start\n{link:next} Alpha next\n{link:end} Alpha end\n\n' +
-        '{key:next} Alpha destination\n\n' +
-        '# Zulu\n\n{key:start} Zulu start\n{link:next} Zulu next\n{link:end} Zulu end\n\n' +
-        '{key:next} Zulu destination',
-      ));
+      store.dispatch(
+        setCustomData(
+          '# Alpha\n\n{key:start} Alpha start\n{link:next} Alpha next\n{link:end} Alpha end\n\n' +
+            '{key:next} Alpha destination\n\n' +
+            '# Zulu\n\n{key:start} Zulu start\n{link:next} Zulu next\n{link:end} Zulu end\n\n' +
+            '{key:next} Zulu destination',
+        ),
+      );
       renderApp('/multiple-games', store);
 
       fireEvent.click(screen.getByRole('button', { name: LANG.startButton }));
@@ -757,6 +781,24 @@ describe('App', () => {
     expect(screen.queryByRole('heading', { name: LANG.helpHeading })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: LANG.mosaicCloseHint }));
     expect(screen.getByRole('main')).toHaveAttribute('data-path', '/science');
+    expect(screen.getByRole('heading', { name: LANG.heading })).toBeVisible();
+  });
+
+  it('shows activity in isolation and closes back to the deck', async () => {
+    const store = createAppStore('/activity-mode', {
+      streakHint: 'Open activity',
+      closeHint: 'Close activity',
+      historyHeading: 'Your history',
+    });
+    renderApp('/activity-mode', store);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open activity' }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/activity-mode/a');
+    expect(await screen.findByRole('heading', { name: 'Your history' })).toBeVisible();
+    expect(screen.queryByRole('heading', { name: LANG.heading })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close activity' }));
+    expect(screen.getByRole('main')).toHaveAttribute('data-path', '/activity-mode');
     expect(screen.getByRole('heading', { name: LANG.heading })).toBeVisible();
   });
 

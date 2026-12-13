@@ -4,6 +4,7 @@ import { ITEM_TYPES } from '../../helpers/constants';
 import { createAppStore } from '../../store';
 import { respond, setLightMode } from '../../store/actions';
 import type { TaskItem } from '../../types';
+import { formatDay } from './helpers/format-day';
 import { formatTime } from './helpers/format-time';
 import { History } from './index';
 import type { GraphData, GraphOptions } from './types';
@@ -74,6 +75,10 @@ describe('History', () => {
     },
   ];
 
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
   it('plots ratings and formats the chart labels and tooltips', () => {
     const store = createAppStore('/history-chart', {}, items);
     store.dispatch(respond({ rating: 4 }));
@@ -119,5 +124,36 @@ describe('History', () => {
     );
 
     expect(container.querySelector('.card')).not.toBeInTheDocument();
+  });
+
+  it('includes history from every stored path', () => {
+    const scienceStore = createAppStore('/activity-science', {}, items);
+    scienceStore.dispatch(respond({ rating: 4 }));
+    const mathStore = createAppStore('/activity-math', {}, items);
+    mathStore.dispatch(respond({ rating: 5 }));
+
+    render(
+      <Provider store={mathStore}>
+        <History activity />
+      </Provider>,
+    );
+
+    const points = JSON.parse(screen.getByTestId('history-chart').textContent ?? '[]');
+    expect(points).toHaveLength(1);
+    expect(points[0].y).toBe(2);
+    expect(screen.getByTestId('history-tooltip-label')).toHaveTextContent('Daily Actions: 2');
+    expect(screen.getByTestId('history-local-time')).toHaveTextContent(formatDay(points[0].x, true));
+  });
+
+  it('renders an empty isolated activity card when requested', () => {
+    const store = createAppStore('/empty-activity');
+    render(
+      <Provider store={store}>
+        <History activity showEmpty />
+      </Provider>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Your Activity' })).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Your Activity' })).not.toBeInTheDocument();
   });
 });

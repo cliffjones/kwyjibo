@@ -28,6 +28,7 @@ export type DeckConfig = {
   searchLabel?: string;
   startButton?: string;
   historyHeading?: string;
+  actionsLabel?: string;
   revealButton?: string;
   continueButton?: string;
   resetButton?: string;
@@ -50,6 +51,7 @@ export type DeckConfig = {
   noCardsMessage?: string;
   resultsMessage?: string;
   binaryResultsMessage?: string;
+  closeHint?: string;
   byline?: string;
   donationMessage?: string;
   unableToSaveAppStateMessage?: string;

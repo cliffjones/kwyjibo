@@ -1,6 +1,7 @@
 export const DEFAULT_PATH = 'home';
 export const FILE_EXTENSION = 'k';
 export const MOSAIC_PATH = 'm';
+export const ACTIVITY_PATH = 'a';
 export const HELP_PATH = 'h';
 export const SCROLL_RESTORE_THRESHOLD = 800;
 
@@ -54,6 +55,7 @@ export const LANG = {
   searchLabel: 'Search:',
   startButton: 'Start',
   historyHeading: 'Your Activity',
+  actionsLabel: 'Daily Actions',
   revealButton: 'Reveal',
   continueButton: 'Continue',
   resetButton: 'Reset',
@@ -76,6 +78,7 @@ export const LANG = {
   hours: '{hour|hours}',
   minutes: '{minute|minutes}',
   seconds: '{second|seconds}',
+  closeHint: 'Close this card',
   byline: 'By {}',
   donationMessage: 'Donate on Ko-fi',
   unableToSaveAppStateMessage: 'Unable to save app state.',

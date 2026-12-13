@@ -1,4 +1,5 @@
 import { Chart, Legend, LineController, LineElement, LinearScale, PointElement, Tooltip } from 'chart.js';
+import type { ReactNode } from 'react';
 import { Line } from 'react-chartjs-2';
 import { useSelector } from 'react-redux';
 import { getField } from '../../helpers/get-field';
@@ -6,27 +7,38 @@ import type { RootState } from '../../store';
 import { DARK_MODE, LIGHT_MODE } from '../../style/constants';
 import { Card } from '../../ui/card';
 import { CHART_HEIGHT, CHART_HEIGHT_INCREMENT, GRID_ALPHA, MAX_TIME_LABELS } from './constants';
+import { formatDay } from './helpers/format-day';
 import { formatTime } from './helpers/format-time';
+import { getActivityGraphData } from './helpers/get-activity-graph-data';
 import { getGraphData } from './helpers/get-graph-data';
+import { loadActivityHistory } from './helpers/load-activity-history';
 import { tooltipLabelFromContext } from './helpers/tooltip-label-from-context';
 import './style.scss';
 import type { GraphOptions } from './types';
 
 Chart.register(LineController, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
-export const History = () => {
+export const History = ({
+  activity = false,
+  showEmpty = false,
+  rightToolbar,
+}: { activity?: boolean; showEmpty?: boolean; rightToolbar?: ReactNode } = {}) => {
   const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const history = useSelector((state: RootState) => state.kwyjibo.history);
+  const sourcePath = useSelector((state: RootState) => state.kwyjibo.sourcePath);
   const lightMode = useSelector((state: RootState) => state.lightMode);
+  const chartHistory = activity ? loadActivityHistory(sourcePath, history) : history;
 
-  if (!history.length) {
+  if (!chartHistory.length && !showEmpty) {
     return null;
   }
 
   const textColor = lightMode ? LIGHT_MODE.pencil : DARK_MODE.pencil;
   const lineColor = lightMode ? LIGHT_MODE.ink : DARK_MODE.ink;
 
-  const data = getGraphData(history, lineColor);
+  const data = activity
+    ? getActivityGraphData(chartHistory, lineColor, getField(deckConfig, 'actionsLabel'))
+    : getGraphData(chartHistory, lineColor);
 
   const options: GraphOptions = {
     animation: false,
@@ -46,7 +58,7 @@ export const History = () => {
       },
       tooltip: {
         callbacks: {
-          title: (items) => formatTime(items[0]?.parsed.x),
+          title: (items) => activity ? formatDay(items[0]?.parsed.x) : formatTime(items[0]?.parsed.x),
           label: tooltipLabelFromContext,
         },
       },
@@ -57,12 +69,13 @@ export const History = () => {
         ticks: {
           color: textColor,
           maxTicksLimit: MAX_TIME_LABELS,
-          callback: (value) => formatTime(value, true),
+          callback: (value) => activity ? formatDay(value, true) : formatTime(value, true),
         },
         grid: { color: `${textColor}${GRID_ALPHA}` },
       },
       y: {
-        ticks: { color: textColor },
+        ...(activity ? { beginAtZero: true } : {}),
+        ticks: { color: textColor, ...(activity ? { precision: 0 } : {}) },
         grid: { color: `${textColor}${GRID_ALPHA}` },
       },
     },
@@ -72,15 +85,17 @@ export const History = () => {
   const legendSize = new Set(data.datasets.map((dataset) => dataset.label)).size;
 
   return (
-    <Card heading={getField(deckConfig, 'historyHeading')}>
-      <div
-        className="history-chart"
-        style={{ height: CHART_HEIGHT + CHART_HEIGHT_INCREMENT * legendSize }}
-        role="img"
-        aria-label={getField(deckConfig, 'historyHeading')}
-      >
-        <Line data={data} options={options} />
-      </div>
+    <Card heading={getField(deckConfig, 'historyHeading')} rightToolbar={rightToolbar}>
+      {chartHistory.length ? (
+        <div
+          className="history-chart"
+          style={{ height: CHART_HEIGHT + CHART_HEIGHT_INCREMENT * legendSize }}
+          role="img"
+          aria-label={getField(deckConfig, 'historyHeading')}
+        >
+          <Line data={data} options={options} />
+        </div>
+      ) : null}
     </Card>
   );
 };

@@ -1,8 +1,9 @@
-import { HELP_PATH, MOSAIC_PATH } from '../constants';
+import { ACTIVITY_PATH, HELP_PATH, MOSAIC_PATH } from '../constants';
 import { K_DELIMS } from './constants';
 
 const sectionPaths = [
   { path: HELP_PATH, namespaced: false },
+  { path: ACTIVITY_PATH, namespaced: false },
   { path: MOSAIC_PATH, namespaced: true },
 ] as const;
 
