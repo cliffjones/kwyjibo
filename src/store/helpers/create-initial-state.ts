@@ -1,4 +1,4 @@
-import { DECK_MODES } from '../../helpers/constants';
+import { DECK_MODES, ITEM_TYPES } from '../../helpers/constants';
 import { createTaskItem } from '../../helpers/create-task-item';
 import { normalizeDeckConfig } from '../../helpers/normalize-deck-config';
 import { orderDeckItems } from '../../helpers/order-deck-items';
@@ -8,6 +8,7 @@ import type { AppState } from '../types';
 import { getTopicKey, getTopicKeys } from './get-topic-key';
 import { sortItems } from './sort-items';
 import { sortItemsByOrder } from './sort-items-by-order';
+import { sortResultItems } from './sort-result-items';
 
 // Creates the initial app state, optionally using a set of loaded items and custom data.
 export const createInitialState = (
@@ -26,7 +27,7 @@ export const createInitialState = (
 ): AppState => {
   const normalizedConfig = normalizeDeckConfig({ ...deckConfig });
   const shuffled = normalizedConfig.mode === DECK_MODES.shuffle || normalizedConfig.mode === DECK_MODES.quiz;
-  const items: TaskItem[] = loadedItems.map((item) => ({
+  const allItems: TaskItem[] = loadedItems.map((item) => ({
     ...item,
     rating: shuffled && item.order != null ? item.order / Number.MAX_SAFE_INTEGER : item.rating,
   }));
@@ -38,15 +39,20 @@ export const createInitialState = (
     customDeckConfig = customConfig;
 
     // Assign custom card IDs after the loaded cards so both sets can share a single state.
-    items.push(...customItems.map((item, index) => createTaskItem(item, items.length + index, shuffled)));
+    allItems.push(...customItems.map((item, index) => createTaskItem(item, allItems.length + index, shuffled)));
   }
 
   const finalConfig = normalizeDeckConfig({ ...deckConfig, ...customDeckConfig });
   if (finalConfig.mode === DECK_MODES.game) {
     const gameTopic = (item: TaskItem) => item.topic ? getTopicKey(item) : undefined;
     // Loaded cards may already have been sorted; do not identify their first cards again.
-    const seenTopics = new Set(gameOrderInitialized ? loadedItems.map(gameTopic) : []);
-    items.forEach((item, index) => {
+    const seenTopics = new Set(
+      gameOrderInitialized ? loadedItems.filter(({ type }) => type !== ITEM_TYPES.result).map(gameTopic) : [],
+    );
+    allItems.forEach((item, index) => {
+      if (item.type === ITEM_TYPES.result) {
+        return;
+      }
       if (gameOrderInitialized && index < loadedItems.length) {
         return;
       }
@@ -57,9 +63,9 @@ export const createInitialState = (
       }
     });
   }
-  const orderedItems = [...orderDeckItems(finalConfig, items)];
-  items.length = 0;
-  items.push(...orderedItems);
+  const orderedItems = [...orderDeckItems(finalConfig, allItems)];
+  const resultItems = sortResultItems(orderedItems.filter(({ type }) => type === ITEM_TYPES.result));
+  const items = orderedItems.filter(({ type }) => type !== ITEM_TYPES.result);
   const finalShuffled = finalConfig.mode === DECK_MODES.shuffle || finalConfig.mode === DECK_MODES.quiz;
   if (finalShuffled) {
     items.forEach((item) => {
@@ -90,6 +96,7 @@ export const createInitialState = (
   return {
     deckConfig: finalConfig,
     items,
+    resultItems,
     customData,
     resolvedCustomData,
     initializing,

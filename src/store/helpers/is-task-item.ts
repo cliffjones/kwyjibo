@@ -39,6 +39,13 @@ export const isTaskItem = (value: unknown): value is TaskItem => {
     return false;
   }
 
+  if (
+    value.score != null &&
+    (typeof value.score !== 'number' || !Number.isFinite(value.score) || value.score < 0 || value.score > 100)
+  ) {
+    return false;
+  }
+
   if (typeof value.rating !== 'number' || value.rating < 0 || value.rating > 5) {
     return false;
   }

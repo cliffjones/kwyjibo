@@ -4,6 +4,7 @@ export type AppState = {
   sourcePath: string;
   deckConfig: DeckConfig;
   items: TaskItem[];
+  resultItems?: TaskItem[];
   customData: string;
   resolvedCustomData?: string;
   initializing: boolean;

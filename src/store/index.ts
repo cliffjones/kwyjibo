@@ -31,6 +31,7 @@ export const createAppStore = (
   if (savedState && getStorageKey(savedState.sourcePath) === getStorageKey(sourcePath)) {
     restoredState = {
       ...savedState,
+      resultItems: savedState.resultItems ?? [],
       sourcePath,
       deckConfig: normalizeDeckConfig(savedState.deckConfig),
     };

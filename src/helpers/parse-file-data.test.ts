@@ -84,6 +84,24 @@ describe('parseFileData', () => {
     expect(createTaskItem(jsonInput, 0)).toMatchObject({ type: 'input', solution: 'Amount:', default: '20' });
   });
 
+  it('parses result types and scores from line and JSON configs', () => {
+    const [, lineResult] = parseFileData('{type: result, score: 75} Great work!');
+    expect(lineResult).toMatchObject({ task: 'Great work!', type: 'result', score: 75 });
+
+    const [, jsonResult] = parseFileData('[{}, {task:"Try again", type:"result", score:0}]');
+    expect(jsonResult).toMatchObject({ task: 'Try again', type: 'result', score: 0 });
+  });
+
+  it('does not include result items in ordered task numbering', () => {
+    const [, first, result, second] = parseFileData(
+      '{ordered:true, mode:game}\n\nFirst\n\n{type:result, score:50} Ending\n\nSecond',
+    );
+
+    expect(first.order).toBe(-1);
+    expect(result.order).toBeUndefined();
+    expect(second.order).toBe(2);
+  });
+
   it('parses task keys and linked response values', () => {
     expect(
       parseFileData(

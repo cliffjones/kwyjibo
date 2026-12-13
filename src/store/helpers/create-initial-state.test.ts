@@ -42,6 +42,46 @@ describe('createInitialState', () => {
     expect(state.currentId).toBe(0);
   });
 
+  it('keeps result items out of the card rotation and sorts them by descending score', () => {
+    const createItem = (id: number, task: string, score?: number) => ({
+      id,
+      type: 'result',
+      topic: '',
+      task,
+      solution: '',
+      responses: [],
+      rating: 0,
+      ...(score == null ? {} : { score }),
+    });
+    const state = createInitialState('/results', {}, [
+      {
+        ...createItem(-1, 'Question'),
+        type: 'simple',
+      },
+      createItem(0, 'Medium', 50),
+      createItem(1, 'Unset'),
+      createItem(2, 'High', 100),
+    ]);
+
+    expect(state.items.map(({ task }) => task)).toEqual(['Question']);
+    expect(state.remainingIds).toEqual([0]);
+    expect(state.resultItems?.map(({ task }) => task)).toEqual(['High', 'Medium', 'Unset']);
+  });
+
+  it('randomizes result items with equal scores', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValueOnce(0.75).mockReturnValueOnce(0.25);
+    try {
+      const state = createInitialState('/results', {}, [
+        { id: 0, type: 'result', topic: '', task: 'First', solution: '', responses: [], rating: 0, score: 50 },
+        { id: 1, type: 'result', topic: '', task: 'Second', solution: '', responses: [], rating: 0, score: 50 },
+      ]);
+
+      expect(state.resultItems?.map(({ task }) => task)).toEqual(['Second', 'First']);
+    } finally {
+      random.mockRestore();
+    }
+  });
+
   it('merges custom deck data when the app is no longer initializing', () => {
     const parsedCustomData = [
       { title: 'Custom deck' },
@@ -82,6 +122,21 @@ describe('createInitialState', () => {
       { task: 'Zebra', order: -1 },
     ]);
     expect(['Next topic', 'Zebra']).toContain(state.items[state.currentId ?? -1]?.task);
+  });
+
+  it('does not let a result item affect game card ordering', () => {
+    const state = createInitialState(
+      '/game', { mode: 'game', ordered: false }, [], '', false, 1, 0, 0, undefined,
+      [
+        {},
+        { type: 'result', topic: 'Story', task: 'Ending' },
+        { topic: 'Story', task: 'First card' },
+      ],
+    );
+
+    expect(state.items[0]).toMatchObject({ task: 'First card', order: -1 });
+    expect(state.resultItems?.[0].task).toBe('Ending');
+    expect(state.resultItems?.[0].order).toBeUndefined();
   });
 
   it.each([false, true])('defaults only the first topicless game card when ordered is %s', (ordered) => {

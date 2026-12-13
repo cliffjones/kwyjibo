@@ -29,5 +29,16 @@ export const isLineConfig = (value: unknown): value is LineConfig => {
     return false;
   }
 
+  if (value.type != null && typeof value.type !== 'string') {
+    return false;
+  }
+
+  if (
+    value.score != null &&
+    (typeof value.score !== 'number' || !Number.isFinite(value.score) || value.score < 0 || value.score > 100)
+  ) {
+    return false;
+  }
+
   return true;
 };

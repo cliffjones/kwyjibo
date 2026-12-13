@@ -19,8 +19,8 @@ export const extractLineConfig = (text: string): { config: LineConfig | null; co
   const parsedConfig = parseJson(text.slice(0, suffixPosition + 1));
   const config = isPlainObject(parsedConfig)
     ? coerceConfig(parsedConfig, {
-        strings: ['key', 'default'],
-        numbers: ['order'],
+        strings: ['key', 'default', 'type'],
+        numbers: ['order', 'score'],
         booleans: ['left', 'right', 'start', 'end'],
       })
     : parsedConfig;

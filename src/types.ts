@@ -76,6 +76,7 @@ export type TaskData = {
   order?: number;
   key?: string;
   default?: string;
+  score?: number;
   topic?: string;
   topicOrder?: number;
 };
@@ -89,6 +90,7 @@ export type TaskItem = {
   order?: number;
   key?: string;
   default?: string;
+  score?: number;
   topic: string;
   topicOrder?: number;
   rating: number;

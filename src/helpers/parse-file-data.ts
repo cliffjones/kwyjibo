@@ -2,7 +2,7 @@ import type { DeckConfig, ResponseData, TaskData } from '../types';
 import { extractLineConfig } from '../ui/content/helpers/extract-line-config';
 import { coerceConfig } from '../utils/coerce-config';
 import { isPlainObject } from '../utils/is-plain-object';
-import { DECK_MODES, K_DELIMS } from './constants';
+import { DECK_MODES, ITEM_TYPES, K_DELIMS } from './constants';
 import { extractResponseConfig } from './extract-response-config';
 import { isDeckConfig } from './is-deck-config';
 import { isTaskData } from './is-task-data';
@@ -28,7 +28,7 @@ const deckFields = {
 
 const taskFields = {
   strings: ['task', 'type', 'solution', 'key', 'default', 'topic'],
-  numbers: ['order', 'topicOrder'],
+  numbers: ['order', 'topicOrder', 'score'],
 } satisfies { strings: (keyof TaskData)[]; numbers: (keyof TaskData)[] };
 
 const responseFields = {
@@ -125,13 +125,22 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
     const key = firstLine.config?.key;
     const defaultValue = firstLine.config?.default;
     const orderNum = firstLine.config?.order;
+    const type = firstLine.config?.type;
+    const score = firstLine.config?.score;
+    const isResult = type === ITEM_TYPES.result;
+    const itemConfig = {
+      ...(key == null ? {} : { key }),
+      ...(defaultValue == null ? {} : { default: defaultValue }),
+      ...(type == null ? {} : { type }),
+      ...(score == null ? {} : { score }),
+    };
     const isTopic = block.length === 1 && firstLine.content.startsWith(K_DELIMS.topic);
-    if (!isTopic && deckConfig.ordered === true) {
+    if (!isTopic && !isResult && deckConfig.ordered === true) {
       taskIndex++;
     }
     const taskOrder =
       orderNum ??
-      (deckConfig.ordered === true
+      (!isResult && deckConfig.ordered === true
         ? deckConfig.mode === DECK_MODES.game && taskIndex === 1 ? -1 : taskIndex
         : undefined);
     const orderObject = taskOrder == null ? {} : { order: taskOrder };
@@ -147,8 +156,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
         items.push({
           topic,
           ...(topicOrder == null ? {} : { topicOrder }),
-          ...(key == null ? {} : { key }),
-          ...(defaultValue == null ? {} : { default: defaultValue }),
+          ...itemConfig,
           task,
           solution: '',
           ...orderObject,
@@ -159,8 +167,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
       items.push({
         topic,
         ...(topicOrder == null ? {} : { topicOrder }),
-        ...(key == null ? {} : { key }),
-        ...(defaultValue == null ? {} : { default: defaultValue }),
+        ...itemConfig,
         task,
         solution: block[1],
         ...orderObject,
@@ -184,8 +191,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
       items.push({
         topic,
         ...(topicOrder == null ? {} : { topicOrder }),
-        ...(key == null ? {} : { key }),
-        ...(defaultValue == null ? {} : { default: defaultValue }),
+        ...itemConfig,
         task,
         responses,
         ...orderObject,

@@ -22,6 +22,10 @@ export const isAppState = (value: unknown): value is AppState => {
     return false;
   }
 
+  if (state.resultItems != null && (!Array.isArray(state.resultItems) || !state.resultItems.every(isTaskItem))) {
+    return false;
+  }
+
   if (!Array.isArray(state.history) || !state.history.every(isHistoryItem)) {
     return false;
   }

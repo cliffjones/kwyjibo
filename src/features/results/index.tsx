@@ -6,18 +6,23 @@ import { ButtonSet } from '../../ui/button/button-set';
 import { Card } from '../../ui/card';
 import { Content } from '../../ui/content';
 import { Icon } from '../../ui/icon';
+import { getAccuracy } from './helpers/get-accuracy';
 import { getResults } from './helpers/get-results';
 
 export const Results = ({ endTime, handleReset }: { endTime: number; handleReset: () => void }) => {
   const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const itemCount = useSelector((state: RootState) => state.kwyjibo.items.length);
+  const resultItems = useSelector((state: RootState) => state.kwyjibo.resultItems ?? []);
   const ratingTotal = useSelector((state: RootState) => state.kwyjibo.ratingTotal);
   const ratingCount = useSelector((state: RootState) => state.kwyjibo.ratingCount);
   const startTime = useSelector((state: RootState) => state.kwyjibo.startTime);
+  const accuracy = getAccuracy(ratingTotal, ratingCount);
+  const resultItem = resultItems.find(({ score }) => (score ?? 0) <= accuracy);
+  const content = resultItem?.task ?? getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, deckConfig);
 
   return (
     <Card>
-      <Content text={getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, deckConfig)} variant="fill" />
+      <Content text={content} variant="fill" />
       <ButtonSet>
         <Button onClick={handleReset}>
           <Icon name="reset" />

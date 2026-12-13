@@ -2,13 +2,7 @@ import { ALTERNATION_PATTERN, PLACEHOLDER_PATTERN } from '../../../constants';
 import { formatDuration } from '../../../helpers/format-duration';
 import { getField } from '../../../helpers/get-field';
 import type { DeckConfig } from '../../../types';
-
-const getAccuracy = (total: number, count: number): number => {
-  if (count <= 0) {
-    return 0;
-  }
-  return Math.round((total / count / 4) * 100);
-};
+import { getAccuracy } from './get-accuracy';
 
 export const getResults = (
   itemCount: number,

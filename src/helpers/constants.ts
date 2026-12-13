@@ -15,6 +15,7 @@ export const ITEM_TYPES = {
   flash: 'flash',
   choice: 'choice',
   input: 'input',
+  result: 'result',
 };
 export const DEFAULT_ITEM_TYPE = ITEM_TYPES.simple;
 

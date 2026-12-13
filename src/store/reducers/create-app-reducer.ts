@@ -162,7 +162,7 @@ export const createAppReducer = (initialState: AppState) => {
         const nextState = createInitialState(
           state.sourcePath,
           state.deckConfig,
-          selectedItems,
+          [...selectedItems, ...(state.resultItems ?? [])],
           customDataForStart,
           false,
           Date.now(),

@@ -19,6 +19,13 @@ export const isTaskData = (value: unknown): value is TaskData => {
     return false;
   }
 
+  if (
+    value.score != null &&
+    (typeof value.score !== 'number' || !Number.isFinite(value.score) || value.score < 0 || value.score > 100)
+  ) {
+    return false;
+  }
+
   if (value.topicOrder != null && typeof value.topicOrder !== 'number') {
     return false;
   }

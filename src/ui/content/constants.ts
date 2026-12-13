@@ -1,7 +1,7 @@
 import type { LineConfig } from './types';
 
 export const LINE_CONFIG_KEYS = [
-  'left', 'right', 'start', 'end', 'order', 'key', 'default',
+  'left', 'right', 'start', 'end', 'order', 'key', 'default', 'type', 'score',
 ] satisfies (keyof LineConfig)[] as string[];
 
 export const CONTENT_DELIMS = {

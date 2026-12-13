@@ -6,6 +6,8 @@ export type LineConfig = {
   order?: number;
   key?: string;
   default?: string;
+  type?: string;
+  score?: number;
 };
 
 type TextToken = {
