@@ -180,7 +180,7 @@ describe('Header', () => {
     expect(screen.getByRole('button', { name: 'Open mosaic' })).toBeInTheDocument();
     expect(screen.getByTitle('Use Light theme')).toBeInTheDocument();
     expect(screen.getByTitle('Open mosaic')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Activity streak: 4' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Activity streak' })).toBeInTheDocument();
     expect(screen.getByTitle('Custom rating: 100%')).toBeInTheDocument();
     expect(screen.getByTitle('Restart deck')).toBeInTheDocument();
   });

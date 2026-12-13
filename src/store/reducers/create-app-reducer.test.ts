@@ -4,6 +4,21 @@ import { createInitialState } from '../helpers/create-initial-state';
 import { createAppReducer } from './create-app-reducer';
 
 describe('createAppReducer', () => {
+  it('counts selected response links', () => {
+    const choice = {
+      ...item,
+      type: ITEM_TYPES.choice,
+      responses: [{ text: 'Continue', value: 5, order: 0 }],
+    };
+    const initial = createInitialState('/links', {}, [choice], '', false, 1);
+    const reducer = createAppReducer(initial);
+
+    const once = reducer(initial, respond({ rating: 4, link: 'ending' }));
+    const twice = reducer(once, respond({ rating: 4, link: 'ending' }));
+
+    expect(twice.responseLinkCounts).toEqual({ ending: 2 });
+  });
+
   const item = {
     id: 0,
     type: ITEM_TYPES.flash,

@@ -26,6 +26,11 @@ export const createAppReducer = (initialState: AppState) => {
         const { rating, response, link } = action.payload;
         const currentItem = state.items.find(({ id }) => id === currentId);
 
+        if (link) {
+          state.responseLinkCounts ??= {};
+          state.responseLinkCounts[link] = (state.responseLinkCounts[link] ?? 0) + 1;
+        }
+
         if (currentItem && state.deckConfig.mode !== DECK_MODES.book && state.deckConfig.mode !== DECK_MODES.game) {
           state.history.push({
             time: Date.now(),
@@ -81,7 +86,7 @@ export const createAppReducer = (initialState: AppState) => {
           return;
         }
 
-        if (link != null) {
+        if (link) {
           const linkedItem = state.items.find(
             (candidate) => state.remainingIds.includes(candidate.id) && candidate.key === link,
           );

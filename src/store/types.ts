@@ -11,6 +11,7 @@ export type AppState = {
   startTime: number;
   ratingTotal: number;
   ratingCount: number;
+  responseLinkCounts?: Record<string, number>;
   selectedTopics: string[];
   remainingIds: number[];
   currentId: number | null;

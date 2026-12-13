@@ -55,4 +55,101 @@ describe('Results', () => {
     expect(screen.queryByText(/accuracy/)).not.toBeInTheDocument();
     expect(screen.queryByText(/cards/)).not.toBeInTheDocument();
   });
+
+  it('prefers a result whose key matches the most-used response link', () => {
+    const item = {
+      id: 0,
+      type: 'choice',
+      topic: '',
+      task: 'Choose',
+      solution: '',
+      responses: [],
+      rating: 0,
+    };
+    const scoreResult = { ...item, id: 1, type: 'result', task: 'Score result', score: 0 };
+    const linkedResult = { ...item, id: 2, type: 'result', task: 'Linked result', key: 'ending' };
+    const store = createAppStore('/linked-results', {}, [item, scoreResult, linkedResult]);
+    store.dispatch(respond({ rating: 5, link: 'ending' }));
+
+    render(
+      <Provider store={store}>
+        <Results endTime={0} handleReset={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByText('Linked result')).toBeVisible();
+    expect(screen.queryByText('Score result')).not.toBeInTheDocument();
+  });
+
+  it('falls back to score selection when the most-used link has no result match', () => {
+    const item = {
+      id: 0,
+      type: 'choice',
+      topic: '',
+      task: 'Choose',
+      solution: '',
+      responses: [],
+      rating: 0,
+    };
+    const scoreResult = { ...item, id: 1, type: 'result', task: 'Score result', score: 0 };
+    const store = createAppStore('/missing-linked-results', {}, [item, scoreResult]);
+    store.dispatch(respond({ rating: 5, link: 'missing' }));
+
+    render(
+      <Provider store={store}>
+        <Results endTime={0} handleReset={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByText('Score result')).toBeVisible();
+  });
+
+  it('uses a keyless result when linked response counts are tied', () => {
+    const item = {
+      id: 0,
+      type: 'choice',
+      topic: '',
+      task: 'Choose',
+      solution: '',
+      responses: [],
+      rating: 0,
+    };
+    const coolResult = { ...item, id: 1, type: 'result', task: 'Cool', key: 'cool' };
+    const uncoolResult = { ...item, id: 2, type: 'result', task: 'Uncool', key: 'uncool' };
+    const fallbackResult = { ...item, id: 3, type: 'result', task: 'Undetermined' };
+    const store = createAppStore('/tied-results', {}, [item, coolResult, uncoolResult, fallbackResult]);
+    store.dispatch(respond({ rating: 4, link: 'cool' }));
+    store.dispatch(respond({ rating: 4, link: 'uncool' }));
+
+    render(
+      <Provider store={store}>
+        <Results endTime={0} handleReset={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByText('Undetermined')).toBeVisible();
+  });
+
+  it('uses a keyless result when no linked responses were selected', () => {
+    const item = {
+      id: 0,
+      type: 'choice',
+      topic: '',
+      task: 'Choose',
+      solution: '',
+      responses: [],
+      rating: 0,
+    };
+    const linkedResult = { ...item, id: 1, type: 'result', task: 'Linked', key: 'cool' };
+    const fallbackResult = { ...item, id: 2, type: 'result', task: 'Undetermined' };
+    const store = createAppStore('/no-linked-results', {}, [item, linkedResult, fallbackResult]);
+
+    render(
+      <Provider store={store}>
+        <Results endTime={0} handleReset={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByText('Undetermined')).toBeVisible();
+  });
 });

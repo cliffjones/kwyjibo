@@ -63,6 +63,18 @@ export const isAppState = (value: unknown): value is AppState => {
     return false;
   }
 
+  if (
+    state.responseLinkCounts != null &&
+    (
+      !isPlainObject(state.responseLinkCounts) ||
+      !Object.values(state.responseLinkCounts).every(
+        (count) => typeof count === 'number' && Number.isInteger(count) && count >= 0,
+      )
+    )
+  ) {
+    return false;
+  }
+
   if (!Array.isArray(state.selectedTopics) || !state.selectedTopics.every((topic) => typeof topic === 'string')) {
     return false;
   }
