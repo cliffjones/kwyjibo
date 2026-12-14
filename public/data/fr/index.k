@@ -20,7 +20,7 @@
   title: 'En français',
   heading: 'Sur quoi voulez-vous travailler aujourd’hui ?',
   cardsLoadedMessage: '{} {carte chargée|cartes chargées}.',
-  cardsRemainingMessage: 'Il reste {} carte(s) sur {}.',
+  cardsRemainingMessage: '{} sur {} {carte restante|cartes restantes}.',
   preloadedDataHeading: 'Cartes préchargées :',
   customDataHeading: 'Données personnalisées des cartes :',
   customDataPlaceholder:

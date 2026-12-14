@@ -11,7 +11,7 @@ import { formatDay } from './helpers/format-day';
 import { formatTime } from './helpers/format-time';
 import { getActivityGraphData } from './helpers/get-activity-graph-data';
 import { getGraphData } from './helpers/get-graph-data';
-import { loadActivityHistory } from './helpers/load-activity-history';
+import { selectActivityHistory } from '../../store/selectors/select-activity-history';
 import { tooltipLabelFromContext } from './helpers/tooltip-label-from-context';
 import './style.scss';
 import type { GraphOptions } from './types';
@@ -25,9 +25,9 @@ export const History = ({
 }: { activity?: boolean; showEmpty?: boolean; rightToolbar?: ReactNode } = {}) => {
   const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const history = useSelector((state: RootState) => state.kwyjibo.history);
-  const sourcePath = useSelector((state: RootState) => state.kwyjibo.sourcePath);
   const lightMode = useSelector((state: RootState) => state.lightMode);
-  const chartHistory = activity ? loadActivityHistory(sourcePath, history) : history;
+  const activityHistory = useSelector(selectActivityHistory);
+  const chartHistory = activity ? activityHistory : history;
 
   if (!chartHistory.length && !showEmpty) {
     return null;

@@ -4,7 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router';
 import { LANG } from '../../constants';
 import { ITEM_TYPES } from '../../helpers/constants';
 import { createAppStore } from '../../store';
-import { startDeck } from '../../store/actions';
+import { respond, startDeck } from '../../store/actions';
 import { STORAGE_KEY } from '../../store/constants';
 import type { TaskItem } from '../../types';
 import { DAY_IN_MS } from '../../utils/constants';
@@ -167,6 +167,7 @@ describe('Header', () => {
       items,
     );
     store.dispatch(startDeck());
+    store.dispatch(respond({ rating: 4 }));
 
     render(
       <MemoryRouter basename="/k" initialEntries={['/k/custom-header']}>
@@ -203,6 +204,8 @@ describe('Header', () => {
   });
 
   it('opens activity by replacing other section path segments', () => {
+    const activityStore = createAppStore('/activity-history', {}, items);
+    activityStore.dispatch(respond({ rating: 4 }));
     const store = createAppStore('/science');
     render(
       <MemoryRouter basename="/k" initialEntries={['/k/science/h/dev/m?mode=quick#cards']}>

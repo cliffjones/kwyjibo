@@ -1,4 +1,3 @@
-import { ALTERNATION_PATTERN } from '../constants';
 import { DeckConfig } from '../types';
 import { getField } from './get-field';
 
@@ -23,20 +22,16 @@ export const formatDuration = (ms: number, deckConfig: DeckConfig = {}): string 
 
   const parts: string[] = [];
   if (days) {
-    parts.push(`${days} ${getField(deckConfig, 'days').replace(ALTERNATION_PATTERN, days === 1 ? '$1' : '$2')}`);
+    parts.push(`${days} ${getField(deckConfig, 'days', [days === 1])}`);
   }
   if (hours) {
-    parts.push(`${hours} ${getField(deckConfig, 'hours').replace(ALTERNATION_PATTERN, hours === 1 ? '$1' : '$2')}`);
+    parts.push(`${hours} ${getField(deckConfig, 'hours', [hours === 1])}`);
   }
   if (minutes) {
-    parts.push(
-      `${minutes} ${getField(deckConfig, 'minutes').replace(ALTERNATION_PATTERN, minutes === 1 ? '$1' : '$2')}`,
-    );
+    parts.push(`${minutes} ${getField(deckConfig, 'minutes', [minutes === 1])}`);
   }
   if (seconds || !parts.length) {
-    parts.push(
-      `${seconds} ${getField(deckConfig, 'seconds').replace(ALTERNATION_PATTERN, seconds === 1 ? '$1' : '$2')}`,
-    );
+    parts.push(`${seconds} ${getField(deckConfig, 'seconds', [seconds === 1])}`);
   }
 
   return parts.join(', ');

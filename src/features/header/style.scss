@@ -102,7 +102,8 @@
     }
 
     &-rating {
-      animation: header-toolbar-rating 2s ease-out forwards;
+      animation: header-toolbar-rating 3s ease-out forwards;
+      box-shadow: 0 0 size.$glow size.$glow color.$desk;
       height: size.$text;
       width: size.$text;
 
@@ -132,7 +133,7 @@
 
 @keyframes header-toolbar-rating {
   0%,
-  75% {
+  85% {
     height: size.$text;
     margin: 0;
     opacity: 1;

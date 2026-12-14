@@ -1,7 +1,7 @@
-import { parseJson } from '../../../helpers/parse-json';
-import { STORAGE_KEY } from '../../../store/constants';
-import { isAppState } from '../../../store/helpers/is-app-state';
-import type { HistoryItem } from '../../../types';
+import { parseJson } from '../../helpers/parse-json';
+import type { HistoryItem } from '../../types';
+import { STORAGE_KEY } from '../constants';
+import { isAppState } from './is-app-state';
 
 export const loadActivityHistory = (
   currentPath: string,

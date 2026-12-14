@@ -785,6 +785,16 @@ describe('App', () => {
   });
 
   it('shows activity in isolation and closes back to the deck', async () => {
+    const otherStore = createAppStore('/other-activity', {}, [{
+      id: 0,
+      type: ITEM_TYPES.simple,
+      topic: '',
+      task: 'Do it',
+      solution: '',
+      responses: [],
+      rating: 0,
+    }]);
+    otherStore.dispatch(respond({ rating: 4 }));
     const store = createAppStore('/activity-mode', {
       streakHint: 'Open activity',
       closeHint: 'Close activity',

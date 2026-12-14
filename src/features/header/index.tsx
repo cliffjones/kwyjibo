@@ -1,13 +1,14 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
-import { ACTIVITY_PATH, ALTERNATION_PATTERN, HELP_PATH, MOSAIC_PATH, PLACEHOLDER_PATTERN } from '../../constants';
+import { ACTIVITY_PATH, HELP_PATH, MOSAIC_PATH } from '../../constants';
 import { DECK_MODES } from '../../helpers/constants';
 import { getField } from '../../helpers/get-field';
 import { getPageTitle } from '../../helpers/get-page-title';
 import type { AppDispatch, RootState } from '../../store';
 import { setLightMode } from '../../store/actions';
 import { selectStreakLength } from '../../store/selectors/select-streak-length';
+import { selectActivityHistoryLength } from '../../store/selectors/select-activity-history';
 import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';
 import { Icon } from '../../ui/icon';
@@ -44,6 +45,7 @@ export const Header = ({
   const itemCount = useSelector((state: RootState) => state.kwyjibo.items.length);
   const remainingIds = useSelector((state: RootState) => state.kwyjibo.remainingIds);
   const pointBalance = useSelector((state: RootState) => state.pointBalance);
+  const historyLength = useSelector(selectActivityHistoryLength);
   const streakLength = useSelector(selectStreakLength);
 
   const mosaicMode = pathIncludes(path, MOSAIC_PATH);
@@ -62,14 +64,9 @@ export const Header = ({
   const ratingFace = lastRating ? faceNumberToName(lastRating) : '';
   let remainingMessage;
   if (remainingIds.length === itemCount) {
-    remainingMessage = getField(deckConfig, 'cardsLoadedMessage')
-      .replace(PLACEHOLDER_PATTERN, itemCount.toString())
-      .replace(ALTERNATION_PATTERN, itemCount === 1 ? '$1' : '$2');
+    remainingMessage = getField(deckConfig, 'cardsLoadedMessage', [itemCount, itemCount === 1]);
   } else {
-    remainingMessage = getField(deckConfig, 'cardsRemainingMessage')
-      .replace(PLACEHOLDER_PATTERN, remainingIds.length.toString())
-      .replace(PLACEHOLDER_PATTERN, itemCount.toString())
-      .replace(ALTERNATION_PATTERN, itemCount === 1 ? '$1' : '$2');
+    remainingMessage = getField(deckConfig, 'cardsRemainingMessage', [remainingIds.length, itemCount, itemCount === 1]);
   }
 
   return (
@@ -95,16 +92,18 @@ export const Header = ({
             </Button>
           </div>
 
-          <div className="header-toolbar-group">
-            <Button
-              variant="text"
-              title={getField(deckConfig, 'streakHint')}
-              onClick={() => showActivity(path, navigate)}
-            >
-              <Icon name="flame" />
-              <span className="header-toolbar-text">{streakLength.toLocaleString()}</span>
-            </Button>
-          </div>
+          {historyLength > 0 && (
+            <div className="header-toolbar-group">
+              <Button
+                variant="text"
+                title={getField(deckConfig, 'streakHint')}
+                onClick={() => showActivity(path, navigate)}
+              >
+                <Icon name="flame" />
+                <span className="header-toolbar-text">{streakLength.toLocaleString()}</span>
+              </Button>
+            </div>
+          )}
         </div>
 
         <div className="header-toolbar header-toolbar--right" dir="ltr">
@@ -129,7 +128,7 @@ export const Header = ({
             <Button
               variant="text"
               onClick={() => dispatch(setLightMode(!lightMode))}
-              title={getField(deckConfig, 'lightModeMessage').replace(ALTERNATION_PATTERN, lightMode ? '$1' : '$2')}
+              title={getField(deckConfig, 'lightModeMessage', [lightMode])}
             >
               <Icon name={lightMode ? 'moon' : 'sun'} />
             </Button>
