@@ -9,7 +9,7 @@ import './style.scss';
 export const Footer = () => {
   const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
 
-  const footerContent = getField(deckConfig, 'byline', ['[Cliff Jones Jr.‎](/)']);
+  const footerContent = getField(deckConfig, 'byline', ['[Cliff Jones Jr.‎](https://cliffjonesjr.com/)']);
 
   return (
     <footer className="footer">

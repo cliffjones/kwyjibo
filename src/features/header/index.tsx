@@ -73,7 +73,7 @@ export const Header = ({
     <header className="header">
       <div className="header-core">
         <h1 className={`header-title${isActive ? ' header-title--active' : ''}`} aria-label="Kwyjibo" dir="ltr">
-          <Link href={`/k/${deckConfig.language ?? ''}`} title={getField(deckConfig, 'homeMessage')}>
+          <Link href={`/${deckConfig.language ?? ''}`} title={getField(deckConfig, 'homeMessage')}>
             <span className="header-title-part">Kwy</span>
             <span className="header-title-part">ji</span>
             <span className="header-title-part">bo</span>

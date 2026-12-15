@@ -11,7 +11,8 @@ type Manifest = {
 const manifest: Manifest = JSON.parse(manifestText);
 
 describe('web app manifest', () => {
-  it.each(['/', '/k/'])('keeps the app identity and scope within deployment base %s', (base) => {
+  it('keeps the app identity and scope at the domain root', () => {
+    const base = '/';
     const manifestUrl = new URL(`${base}manifest.webmanifest`, 'https://example.com');
     const startUrl = new URL(manifest.start_url, manifestUrl);
     const id = manifest.id === undefined ? startUrl : new URL(manifest.id, startUrl.origin);

@@ -15,7 +15,7 @@ Run `npm run dev` for local development, `npm test` for tests, and `npm run lint
 
 ## Deploying to Apache
 
-Set the `homepage` field in `package.json` to the public URL where the app will be hosted. Vite uses its pathname as the build base, including when the app is hosted in a subdirectory.
+Set the `homepage` field in `package.json` to the canonical public URL. Vite uses its pathname as the build base. The Apache build redirects alternate hostnames to that canonical URL.
 
 Run `npm run build`, then upload the contents of `dist/` to the matching Apache directory. The build generates an `.htaccess` file that serves existing files directly and falls back to `metadata.php` for navigation paths, including paths that match directory names. Within `data/`, only existing public `.k` files at the root or in a namespace folder are served. Missing public `.k` files return an empty 204 response, and directory listings and other files are denied. Apache must have `mod_rewrite` enabled and allow `Options` and rewrite overrides for that directory.
 

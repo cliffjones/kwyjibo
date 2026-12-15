@@ -50,6 +50,9 @@ function sectionType(string $segment): ?string {
   if ($segment === 'h') {
     return 'h';
   }
+  if ($segment === 'a') {
+    return 'a';
+  }
   if ($segment === 'm' || str_starts_with($segment, 'm:')) {
     return 'm';
   }
@@ -174,6 +177,10 @@ function resolveTitle(array $metadata, string $path): string {
   $config = routeConfig($metadata, $dataSegments);
   if ($section === 'h') {
     $heading = is_string($config['helpHeading'] ?? null) ? $config['helpHeading'] : 'Help';
+    return "Kwyjibo: {$heading}";
+  }
+  if ($section === 'a') {
+    $heading = is_string($config['historyHeading'] ?? null) ? $config['historyHeading'] : 'Your Activity';
     return "Kwyjibo: {$heading}";
   }
   if ($section === 'm') {

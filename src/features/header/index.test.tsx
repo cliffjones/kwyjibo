@@ -37,7 +37,7 @@ describe('Header', () => {
   ])('shows the latest rating in %s mode only when allowed', (mode, visible) => {
     const store = createAppStore('/rating', { mode });
     render(
-      <MemoryRouter basename="/k" initialEntries={['/k/rating']}>
+      <MemoryRouter basename="/" initialEntries={['/rating']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} lastRating={3} />
         </Provider>
@@ -53,7 +53,7 @@ describe('Header', () => {
     const confirmReset = vi.fn();
 
     render(
-      <MemoryRouter basename="/k" initialEntries={['/k/test']}>
+      <MemoryRouter basename="/" initialEntries={['/test']}>
         <Provider store={store}>
           <Header confirmReset={confirmReset} confirmingReset={false} />
         </Provider>
@@ -68,7 +68,7 @@ describe('Header', () => {
   it('updates the document title from the configured title and resets it when absent', () => {
     const store = createAppStore('/title', { title: 'Science' });
     const { unmount } = render(
-      <MemoryRouter basename="/k" initialEntries={['/k/title']}>
+      <MemoryRouter basename="/" initialEntries={['/title']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
         </Provider>
@@ -80,7 +80,7 @@ describe('Header', () => {
 
     const storeWithoutTitle = createAppStore('/title-without-config');
     render(
-      <MemoryRouter basename="/k" initialEntries={['/k/title-without-config']}>
+      <MemoryRouter basename="/" initialEntries={['/title-without-config']}>
         <Provider store={storeWithoutTitle}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
         </Provider>
@@ -91,10 +91,10 @@ describe('Header', () => {
   });
 
   it.each([
-    ['/k/en/h', 'Aide'],
-    ['/k/en/m', 'Votre mosaïque'],
-    ['/k/en/m:invalid', 'Votre mosaïque'],
-    ['/k/en/m:00123456', 'Mosaïque partagée'],
+    ['/en/h', 'Aide'],
+    ['/en/m', 'Votre mosaïque'],
+    ['/en/m:invalid', 'Votre mosaïque'],
+    ['/en/m:00123456', 'Mosaïque partagée'],
   ])('uses the localized displayed heading for section route %s', (path, expectedTitle) => {
     const store = createAppStore('/en', {
       helpHeading: 'Aide',
@@ -102,7 +102,7 @@ describe('Header', () => {
       sharedMosaicHeading: 'Mosaïque partagée',
     });
     render(
-      <MemoryRouter basename="/k" initialEntries={[path]}>
+      <MemoryRouter basename="/" initialEntries={[path]}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
         </Provider>
@@ -116,7 +116,7 @@ describe('Header', () => {
     const store = createAppStore('/test');
 
     const { unmount } = render(
-      <MemoryRouter basename="/k" initialEntries={['/k/test']}>
+      <MemoryRouter basename="/" initialEntries={['/test']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
         </Provider>
@@ -134,7 +134,7 @@ describe('Header', () => {
 
     unmount();
     render(
-      <MemoryRouter basename="/k" initialEntries={['/k/test']}>
+      <MemoryRouter basename="/" initialEntries={['/test']}>
         <Provider store={restoredStore}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
         </Provider>
@@ -171,7 +171,7 @@ describe('Header', () => {
     store.dispatch(respond({ rating: 4 }));
 
     render(
-      <MemoryRouter basename="/k" initialEntries={['/k/custom-header']}>
+      <MemoryRouter basename="/" initialEntries={['/custom-header']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} lastRating={5} />
         </Provider>
@@ -191,7 +191,7 @@ describe('Header', () => {
     const store = createAppStore('/science');
 
     render(
-      <MemoryRouter basename="/k" initialEntries={['/k/science/m:old/dev/m?mode=quick#cards']}>
+      <MemoryRouter basename="/" initialEntries={['/science/m:old/dev/m?mode=quick#cards']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
           <CurrentPath />
@@ -209,7 +209,7 @@ describe('Header', () => {
     activityStore.dispatch(respond({ rating: 4 }));
     const store = createAppStore('/science');
     render(
-      <MemoryRouter basename="/k" initialEntries={['/k/science/h/dev/m?mode=quick#cards']}>
+      <MemoryRouter basename="/" initialEntries={['/science/h/dev/m?mode=quick#cards']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
           <CurrentPath />
@@ -226,7 +226,7 @@ describe('Header', () => {
     const store = createAppStore('/es', { language: 'es' }, items);
 
     render(
-      <MemoryRouter basename="/k" initialEntries={['/k/es']}>
+      <MemoryRouter basename="/" initialEntries={['/es']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
           <CurrentPath />
@@ -264,7 +264,7 @@ describe('Header', () => {
     createAppStore('/de:grammar', {});
     const store = createAppStore('/current', { title: 'Current deck' });
     const { container } = render(
-      <MemoryRouter basename="/k" initialEntries={['/k/current']}>
+      <MemoryRouter basename="/" initialEntries={['/current']}>
         <Provider store={store}>
           <Header confirmReset={vi.fn()} confirmingReset={false} />
           <CurrentPath />
@@ -287,7 +287,7 @@ describe('Header', () => {
     expect(options.every((option) => !option.hasAttribute('label'))).toBe(true);
 
     fireEvent.change(screen.getByRole('combobox', { name: 'Choose a deck to load' }), {
-      target: { value: '/k/ES:Grammar.K' },
+      target: { value: '/ES:Grammar.K' },
     });
     fireEvent.submit(screen.getByRole('combobox', { name: 'Choose a deck to load' }).closest('form')!);
 

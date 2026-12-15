@@ -50,7 +50,7 @@ const AppAtCurrentPath = () => {
 
 const renderApp = (path: string, store: ReturnType<typeof createAppStore>) =>
   render(
-    <MemoryRouter basename="/k" initialEntries={[`/k${path}`]}>
+    <MemoryRouter basename="/" initialEntries={[path]}>
       <Provider store={store}>
         <AppAtCurrentPath />
       </Provider>
