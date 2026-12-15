@@ -1,0 +1,7 @@
+@use '../../style/space';
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: space.$mid;
+}

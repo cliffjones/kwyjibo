@@ -108,7 +108,9 @@ export const Header = ({
 
         <div className="header-toolbar header-toolbar--right" dir="ltr">
           <div className="header-toolbar-group">
-            {(deckConfig.mode === DECK_MODES.shuffle || deckConfig.mode === DECK_MODES.list) &&
+            {(deckConfig.mode === DECK_MODES.shuffle ||
+              deckConfig.mode === DECK_MODES.list ||
+              deckConfig.mode === DECK_MODES.hunt) &&
             lastRating &&
             ratingFace ? (
               <Box

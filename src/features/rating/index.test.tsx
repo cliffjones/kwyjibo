@@ -28,6 +28,17 @@ describe('Rating', () => {
     expect(screen.getByRole('button', { name: 'Custom five' })).toBeInTheDocument();
   });
 
+  it('uses the hunt prompt in hunt mode', () => {
+    const store = createAppStore('/hunt-rating', { mode: 'hunt' });
+    render(
+      <Provider store={store}>
+        <Rating handleRating={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByText('Is this what you’re looking for?')).toBeInTheDocument();
+  });
+
   it.each([
     ['No.', 1],
     ['Not really.', 2],

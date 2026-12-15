@@ -28,6 +28,7 @@ describe('Header', () => {
   it.each([
     ['shuffle', true],
     ['list', true],
+    ['hunt', true],
     ['quiz', false],
     ['game', false],
     ['book', false],

@@ -20,6 +20,7 @@ describe('Task', () => {
   it.each([
     ['shuffle', true],
     ['list', true],
+    ['hunt', true],
     ['quiz', false],
     ['game', false],
     ['book', false],
@@ -42,6 +43,7 @@ describe('Task', () => {
     ['book', true],
     ['list', true],
     ['shuffle', true],
+    ['hunt', true],
     ['quiz', true],
   ])('shows the topic on a card in %s mode only when allowed', (mode, visible) => {
     const store = createAppStore(`/topic-${mode}`, { mode });

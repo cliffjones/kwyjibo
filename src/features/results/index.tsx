@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux';
+import { DECK_MODES } from '../../helpers/constants';
 import { getField } from '../../helpers/get-field';
 import type { RootState } from '../../store';
 import { Button } from '../../ui/button';
@@ -8,10 +9,12 @@ import { Content } from '../../ui/content';
 import { Icon } from '../../ui/icon';
 import { getAccuracy } from './helpers/get-accuracy';
 import { getResults } from './helpers/get-results';
+import './style.scss';
 
 export const Results = ({ endTime, handleReset }: { endTime: number; handleReset: () => void }) => {
   const deckConfig = useSelector((state: RootState) => state.kwyjibo.deckConfig);
   const itemCount = useSelector((state: RootState) => state.kwyjibo.items.length);
+  const items = useSelector((state: RootState) => state.kwyjibo.items);
   const resultItems = useSelector((state: RootState) => state.kwyjibo.resultItems ?? []);
   const ratingTotal = useSelector((state: RootState) => state.kwyjibo.ratingTotal);
   const ratingCount = useSelector((state: RootState) => state.kwyjibo.ratingCount);
@@ -27,11 +30,41 @@ export const Results = ({ endTime, handleReset }: { endTime: number; handleReset
   const resultItem =
     (mostUsedLink == null ? undefined : resultItems.find(({ key }) => key === mostUsedLink)) ??
     fallbackResults.find(({ score }) => (score ?? 0) <= accuracy);
+  const huntResults = items.filter(({ rating }) => rating === 5);
   const content = resultItem?.task ?? getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, deckConfig);
+  const reset = (
+    <Card>
+      <ButtonSet>
+        <Button onClick={handleReset}>
+          <Icon name="reset" />
+          {getField(deckConfig, 'resetButton')}
+        </Button>
+      </ButtonSet>
+    </Card>
+  );
+
+  if (deckConfig.mode === DECK_MODES.hunt && huntResults.length) {
+    return (
+      <div className="results">
+        <Card>
+          <Content text={getField(deckConfig, 'huntResultsMessage')} variant="fill" />
+        </Card>
+        {huntResults.map(({ id, task }) => (
+          <Card key={id}>
+            <Content text={task} variant="fill" />
+          </Card>
+        ))}
+        {reset}
+      </div>
+    );
+  }
 
   return (
     <Card>
-      <Content text={content} variant="fill" />
+      <Content
+        text={deckConfig.mode === DECK_MODES.hunt ? getField(deckConfig, 'huntNoResultsMessage') : content}
+        variant="fill"
+      />
       <ButtonSet>
         <Button onClick={handleReset}>
           <Icon name="reset" />

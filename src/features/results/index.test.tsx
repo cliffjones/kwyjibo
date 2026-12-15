@@ -152,4 +152,68 @@ describe('Results', () => {
 
     expect(screen.getByText('Undetermined')).toBeVisible();
   });
+
+  it('lists only five-rated cards for a completed hunt', () => {
+    const item = {
+      id: 0,
+      type: 'simple',
+      topic: '',
+      task: 'Discarded result',
+      solution: '',
+      responses: [],
+      rating: 0,
+    };
+    const store = createAppStore('/hunt-results', { mode: 'hunt' }, [
+      item,
+      { ...item, id: 1, task: 'Found one' },
+      { ...item, id: 2, task: 'Found two' },
+    ]);
+    store.dispatch(respond({ itemId: 1, rating: 5 }));
+    store.dispatch(respond({ itemId: 2, rating: 5 }));
+    store.dispatch(respond({ itemId: 0, rating: 1 }));
+
+    render(
+      <Provider store={store}>
+        <Results endTime={0} handleReset={vi.fn()} />
+      </Provider>,
+    );
+
+    const heading = screen.getByText(/Your hunt yielded the following results:/);
+    expect(heading.closest('.card')).toBeVisible();
+    expect(screen.getByText('Found one')).toBeVisible();
+    expect(screen.getByText('Found two')).toBeVisible();
+    expect(screen.queryByText('Discarded result')).not.toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.getByText('Found one').closest('.card')).not.toBe(heading.closest('.card'));
+    expect(screen.getByRole('button', { name: 'Reset' }).closest('.card')).not.toBe(
+      screen.getByText('Found two').closest('.card'),
+    );
+  });
+
+  it('shows the configured no-results message for an empty completed hunt', () => {
+    const store = createAppStore(
+      '/empty-hunt-results',
+      { mode: 'hunt', huntNoResultsMessage: 'Nothing matched your hunt.' },
+      [{
+        id: 0,
+        type: 'simple',
+        topic: '',
+        task: 'Not a match',
+        solution: '',
+        responses: [],
+        rating: 0,
+      }],
+    );
+    store.dispatch(respond({ rating: 1 }));
+
+    render(
+      <Provider store={store}>
+        <Results endTime={0} handleReset={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByText('Nothing matched your hunt.')).toBeVisible();
+    expect(screen.queryByText(/Your hunt yielded the following results/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  });
 });

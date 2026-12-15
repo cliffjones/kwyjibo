@@ -44,7 +44,7 @@ export const createAppReducer = (initialState: AppState) => {
 
         if (currentIndex !== -1) {
           if (currentItem) {
-            if (rating > 4) {
+            if (rating > 4 && state.deckConfig.mode !== DECK_MODES.hunt) {
               // Remove the current task from rotation if the user reports mastery.
               currentItem.rating = 0;
             } else {
@@ -74,11 +74,26 @@ export const createAppReducer = (initialState: AppState) => {
         }
 
         const itemIsMastered =
-          currentIndex !== -1 && !isGameChoice && (rating > 4 || state.deckConfig.mode === DECK_MODES.quiz);
+          currentIndex !== -1 &&
+          !isGameChoice &&
+          (
+            state.deckConfig.mode === DECK_MODES.hunt
+              ? rating === 1
+              : rating > 4 || state.deckConfig.mode === DECK_MODES.quiz
+          );
         const itemIsLast = currentIndex === state.remainingIds.length - 1;
 
         if (itemIsMastered) {
           state.remainingIds.splice(currentIndex, 1);
+        }
+
+        if (
+          state.deckConfig.mode === DECK_MODES.hunt &&
+          state.remainingIds.every((id) => state.items.find(({ id: itemId }) => itemId === id)?.rating === 5)
+        ) {
+          state.remainingIds = [];
+          state.currentId = null;
+          return;
         }
 
         if (state.remainingIds.length === 0) {

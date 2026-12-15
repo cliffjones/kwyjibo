@@ -73,6 +73,25 @@ describe('createAppReducer', () => {
     expect(rated.history).toHaveLength(1);
   });
 
+  it('completes hunt cards on rating 1 and ends when all remaining cards are rated 5', () => {
+    const second = { ...item, id: 1, task: 'Second?' };
+    const third = { ...item, id: 2, task: 'Third?' };
+    const initial = createInitialState('/hunt', { mode: 'hunt' }, [item, second, third], '', false, 1);
+    const reducer = createAppReducer(initial);
+
+    const found = reducer(initial, respond({ itemId: 0, rating: 5 }));
+    const rejected = reducer(found, respond({ itemId: 1, rating: 1 }));
+    const ended = reducer(rejected, respond({ itemId: 2, rating: 5 }));
+
+    expect(found.remainingIds).toEqual([0, 1, 2]);
+    expect(found.items[0].rating).toBe(5);
+    expect(rejected.remainingIds).toEqual([0, 2]);
+    expect(ended.remainingIds).toEqual([]);
+    expect(ended.currentId).toBeNull();
+    expect(ended.items.filter(({ rating }) => rating === 5).map(({ task }) => task))
+      .toEqual(['Question?', 'Third?']);
+  });
+
   it('removes the final quiz-mode item on a successful rating', () => {
     const initial = createInitialState('/science', { mode: 'quiz' }, [item], '', false, 1);
     const reducer = createAppReducer(initial);

@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux';
+import { DECK_MODES } from '../../helpers/constants';
 import { getField } from '../../helpers/get-field';
 import type { RootState } from '../../store';
 import { Button } from '../../ui/button';
@@ -29,7 +30,7 @@ export const Rating = ({
 
   return (
     <div className="rating">
-      <span>{getField(deckConfig, 'ratingPrompt')}</span>
+      <span>{getField(deckConfig, deckConfig.mode === DECK_MODES.hunt ? 'huntRatingPrompt' : 'ratingPrompt')}</span>
       <ButtonSet>
         <Button variant="rating no" onClick={() => handleRating(1)} title={getField(deckConfig, 'ratingLabel1')}>
           <Icon name={RATING_ICONS[0]} />

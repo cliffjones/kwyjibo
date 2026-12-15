@@ -35,7 +35,8 @@ export const Task = ({
   const [inputValue, setInputValue] = useState(item.default ?? '');
   const taskLabelId = useId();
   const validRating = item.rating >= 1 && item.rating < 5 ? item.rating : 0;
-  const showRating = validRating && (deckConfig.mode === DECK_MODES.shuffle || deckConfig.mode === DECK_MODES.list);
+  const showRating = validRating &&
+    (deckConfig.mode === DECK_MODES.shuffle || deckConfig.mode === DECK_MODES.list || deckConfig.mode === DECK_MODES.hunt);
   const sortedResponses = sortResponses(item.responses);
   const choiceSolution = item.responses.find(({ value }) => value === 5)?.text;
   const deferredChoiceModes = [DECK_MODES.shuffle, DECK_MODES.list, DECK_MODES.book, DECK_MODES.game];

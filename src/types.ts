@@ -41,6 +41,7 @@ export type DeckConfig = {
   ratingLabel3?: string;
   ratingLabel4?: string;
   ratingLabel5?: string;
+  huntRatingPrompt?: string;
   binaryRatingLabel?: string;
   ratingMessage?: string;
   lastRatingMessage?: string;
@@ -51,6 +52,8 @@ export type DeckConfig = {
   noCardsMessage?: string;
   resultsMessage?: string;
   binaryResultsMessage?: string;
+  huntResultsMessage?: string;
+  huntNoResultsMessage?: string;
   closeHint?: string;
   byline?: string;
   donationMessage?: string;
