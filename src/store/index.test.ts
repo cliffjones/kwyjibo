@@ -123,11 +123,11 @@ describe('app store', () => {
 
       store.dispatch(respond({ rating: 4 }));
 
-      expect(store.getState().pointBalance).toBe(0.4);
+      expect(store.getState().pointBalance).toBe(0.5);
       expect(store.getState().streakStart).toBe(Date.now());
       expect(store.getState().streakEnd).toBe(Date.now());
       expect(JSON.parse(window.localStorage.getItem('kwyjibo') ?? '{}')).toMatchObject({
-        pointBalance: 0.4,
+        pointBalance: 0.5,
         streakStart: Date.now(),
         streakEnd: Date.now(),
       });
@@ -136,12 +136,12 @@ describe('app store', () => {
       vi.setSystemTime(new Date('2024-01-03T00:00:00.001Z'));
       store.dispatch(respond({ rating: 1 }));
 
-      expect(store.getState().pointBalance).toBe(0.5);
+      expect(store.getState().pointBalance).toBe(1);
       expect(store.getState().streakStart).toBe(Date.now());
       expect(store.getState().streakEnd).toBe(Date.now());
       expect(store.getState().streakStart).not.toBe(streakStart);
       expect(createAppStore('/math').getState()).toMatchObject({
-        pointBalance: 0.5,
+        pointBalance: 1,
         streakStart: Date.now(),
         streakEnd: Date.now(),
       });

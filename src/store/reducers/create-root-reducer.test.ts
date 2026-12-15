@@ -1,5 +1,6 @@
 import { ITEM_TYPES } from '../../helpers/constants';
 import { respond, setMosaicTile } from '../actions';
+import { TILES_PER_ACTION } from '../constants';
 import { createInitialState } from '../helpers/create-initial-state';
 import { createRootReducer } from './create-root-reducer';
 
@@ -34,7 +35,7 @@ describe('createRootReducer', () => {
 
     expect(rated.tokens).toEqual(['token']);
     expect(rated.kwyjibo.history).toHaveLength(1);
-    expect(rated.pointBalance).toBe(0.4);
+    expect(rated.pointBalance).toBe(TILES_PER_ACTION);
     expect(rated.streakStart).toBe(Date.now());
     expect(rated.streakEnd).toBe(Date.now());
     expect(reducer(rated, respond({ rating: 6 }))).toEqual(rated);

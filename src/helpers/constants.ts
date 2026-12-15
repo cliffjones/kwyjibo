@@ -25,6 +25,7 @@ export const DECK_MODES = {
   list: 'list',
   table: 'table',
   search: 'search',
+  hunt: 'hunt',
   book: 'book',
   game: 'game',
 };

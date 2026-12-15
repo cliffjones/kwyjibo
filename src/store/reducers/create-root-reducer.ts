@@ -30,19 +30,14 @@ export const createRootReducer = (
     if (state && setMosaicTile.match(action) && state.pointBalance < 1) {
       return state;
     }
-    const nextState = combinedReducer(state, action);
     if (
       respond.match(action) &&
       state != null &&
       (state.kwyjibo.currentId == null || !isValidRating(action.payload.rating))
     ) {
-      return {
-        ...nextState,
-        pointBalance: state.pointBalance,
-        streakStart: state.streakStart,
-        streakEnd: state.streakEnd,
-      };
+      return state;
     }
+    const nextState = combinedReducer(state, action);
     if (respond.match(action) && state != null && isValidRating(action.payload.rating)) {
       const now = Date.now();
       return {

@@ -1,12 +1,13 @@
 import { respond, setMosaicTile } from '../actions';
+import { TILES_PER_ACTION } from '../constants';
 import { createTilesEarnedReducer } from './create-tiles-earned-reducer';
 
 describe('createTilesEarnedReducer', () => {
   const reducer = createTilesEarnedReducer(0);
 
-  it('awards points for valid ratings and ignores invalid ratings', () => {
-    expect(reducer(0, respond({ rating: 5 }))).toBe(0.5);
-    expect(reducer(0.5, respond({ rating: 0 }))).toBe(0.5);
+  it('awards the same number of tiles for every response', () => {
+    expect(reducer(0, respond({ rating: 5 }))).toBe(TILES_PER_ACTION);
+    expect(reducer(TILES_PER_ACTION, respond({ rating: 1 }))).toBe(TILES_PER_ACTION * 2);
   });
 
   it('spends a point for mosaic tiles only when one is available', () => {
