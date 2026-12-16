@@ -48,6 +48,7 @@
   noCardsMessage: 'لم يتم اختيار أي بطاقات.',
   resultsMessage: "أكملت {} {بطاقة|بطاقات} بدقة {}٪ خلال {}.",
   binaryResultsMessage: 'أتممت {} {بطاقة|بطاقات} خلال {}.',
+  bookResultsMessage: 'لقد أنجزت حوالي {} {صفحة|صفحات} خلال {}.',
   huntResultsMessage: 'أسفر بحثك عن النتائج التالية:',
   huntNoResultsMessage: 'لم يسفر بحثك عن أي نتائج.',
   days: '{يوم|أيام}',

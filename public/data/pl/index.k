@@ -48,6 +48,7 @@
   noCardsMessage: 'Nie wybrano żadnych fiszek.',
   resultsMessage: "Ukończono {} {kartę|karty} z dokładnością {}% w czasie {}.",
   binaryResultsMessage: 'Ukończono {} {kartę|karty} w {}.',
+  bookResultsMessage: 'Ukończyłeś około {} {strony|stron} w {}.',
   huntResultsMessage: 'Twoje poszukiwania przyniosły następujące wyniki:',
   huntNoResultsMessage: 'Twoje poszukiwania nie przyniosły wyników.',
   days: '{dzień|dni}',

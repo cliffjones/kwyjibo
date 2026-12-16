@@ -65,6 +65,7 @@ const deckFields = {
     'noCardsMessage',
     'resultsMessage',
     'binaryResultsMessage',
+    'bookResultsMessage',
     'huntResultsMessage',
     'huntNoResultsMessage',
     'closeHint',
@@ -134,7 +135,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
 
   // If the data starts with a JSON object, parse that separately.
   if (newData.startsWith('{')) {
-    const closingPos = /\}(?:[ \t]*)(?=\r?$)/m.exec(newData)?.index ?? -1;
+    const closingPos = /\}(?:[ \t]*)(?=$)/m.exec(newData)?.index ?? -1;
     if (closingPos > 0) {
       const parsedObject = parseJson(newData.slice(0, closingPos + 1));
       if (isPlainObject(parsedObject)) {
@@ -173,7 +174,10 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
   let taskIndex = 0;
   blocks.forEach((block) => {
     const firstLine = extractLineConfig(block[0]);
-    const task = firstLine.content;
+    const layoutConfig = ['left', 'right', 'start', 'end']
+      .filter((key) => firstLine.config?.[key as keyof typeof firstLine.config] === true)
+      .join(', ');
+    const task = layoutConfig ? `{${layoutConfig}} ${firstLine.content}` : firstLine.content;
     const key = firstLine.config?.key;
     const defaultValue = firstLine.config?.default;
     const orderNum = firstLine.config?.order;

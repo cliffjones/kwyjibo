@@ -48,6 +48,7 @@
   noCardsMessage: 'مفيش كروت متحددة.',
   resultsMessage: "خلصت {} {كارت|كروت} بدقة {}٪ في {}.",
   binaryResultsMessage: 'خلصت {} {كارت|كروت} في {}.',
+  bookResultsMessage: 'خلصت حوالي {} {صفحة|صفحات} في {}.',
   huntResultsMessage: 'البحث بتاعك طلع بالنتايج دي:',
   huntNoResultsMessage: 'البحث بتاعك مطلعش أي نتايج.',
   days: '{يوم|أيام}',

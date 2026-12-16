@@ -48,6 +48,7 @@
   noCardsMessage: 'Keine Karten ausgewählt.',
   resultsMessage: "Du hast {} {Karte|Karten} mit {} % Genauigkeit in {} abgeschlossen.",
   binaryResultsMessage: 'Du hast {} {Karte|Karten} in {} abgeschlossen.',
+  bookResultsMessage: 'Du hast ungefähr {} {Seite|Seiten} in {} abgeschlossen.',
   huntResultsMessage: 'Deine Suche hat folgende Ergebnisse ergeben:',
   huntNoResultsMessage: 'Deine Suche hat keine Ergebnisse ergeben.',
   days: '{Tag|Tage}',

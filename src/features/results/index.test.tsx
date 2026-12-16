@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
+import { CHARS_PER_PAGE } from '../../constants';
 import { createAppStore } from '../../store';
 import { respond } from '../../store/actions';
 import { Results } from './index';
@@ -194,15 +195,17 @@ describe('Results', () => {
     const store = createAppStore(
       '/empty-hunt-results',
       { mode: 'hunt', huntNoResultsMessage: 'Nothing matched your hunt.' },
-      [{
-        id: 0,
-        type: 'simple',
-        topic: '',
-        task: 'Not a match',
-        solution: '',
-        responses: [],
-        rating: 0,
-      }],
+      [
+        {
+          id: 0,
+          type: 'simple',
+          topic: '',
+          task: 'Not a match',
+          solution: '',
+          responses: [],
+          rating: 0,
+        },
+      ],
     );
     store.dispatch(respond({ rating: 1 }));
 
@@ -215,5 +218,71 @@ describe('Results', () => {
     expect(screen.getByText('Nothing matched your hunt.')).toBeVisible();
     expect(screen.queryByText(/Your hunt yielded the following results/)).not.toBeInTheDocument();
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  });
+
+  it('counts pages only from completed task text in book mode', () => {
+    const store = createAppStore('/book-page-results', { mode: 'book' }, [
+      {
+        id: 0,
+        type: 'simple',
+        topic: '',
+        task: 'a'.repeat(CHARS_PER_PAGE / 2),
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: 'simple',
+        topic: '',
+        task: 'b'.repeat(CHARS_PER_PAGE),
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(respond({ rating: 5 }));
+    store.dispatch(respond({ rating: 5 }));
+    expect(store.getState().kwyjibo.completedCharCount).toBe(CHARS_PER_PAGE * 1.5);
+
+    render(
+      <Provider store={store}>
+        <Results endTime={0} handleReset={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByText('You completed around 2 pages over 0 seconds.')).toBeVisible();
+  });
+
+  it('does not count uncompleted task text in book mode', () => {
+    const store = createAppStore('/unfinished-book-results', { mode: 'book' }, [
+      {
+        id: 0,
+        type: 'simple',
+        topic: '',
+        task: 'a'.repeat(600),
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+      {
+        id: 1,
+        type: 'simple',
+        topic: '',
+        task: 'b'.repeat(600),
+        solution: '',
+        responses: [],
+        rating: 0,
+      },
+    ]);
+    store.dispatch(respond({ itemId: 0, rating: 5 }));
+
+    render(
+      <Provider store={store}>
+        <Results endTime={0} handleReset={vi.fn()} />
+      </Provider>,
+    );
+
+    expect(screen.getByText('You completed around 1 page over 0 seconds.')).toBeVisible();
   });
 });

@@ -48,6 +48,7 @@
   noCardsMessage: 'Chưa chọn thẻ nào.',
   resultsMessage: "Bạn đã hoàn thành {} {thẻ|thẻ} với độ chính xác {}% trong {}.",
   binaryResultsMessage: 'Bạn đã hoàn thành {} {thẻ|thẻ} trong {}.',
+  bookResultsMessage: 'Bạn đã hoàn thành khoảng {} {trang|trang} trong {}.',
   huntResultsMessage: 'Cuộc tìm kiếm của bạn cho ra các kết quả sau:',
   huntNoResultsMessage: 'Cuộc tìm kiếm của bạn không có kết quả.',
   days: 'ngày',

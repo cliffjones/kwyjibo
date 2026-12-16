@@ -48,6 +48,7 @@
   noCardsMessage: 'ไม่ได้เลือกการ์ดไว้',
   resultsMessage: "คุณทำการ์ดเสร็จ {} {ใบ|ใบ} ด้วยความแม่นยำ {}% ในเวลา {}",
   binaryResultsMessage: 'คุณทำการ์ดเสร็จ {} {ใบ|ใบ} ใน {}.',
+  bookResultsMessage: 'คุณทำได้ประมาณ {} {หน้า|หน้า} ในเวลา {}',
   huntResultsMessage: 'การค้นหาของคุณให้ผลลัพธ์ดังนี้:',
   huntNoResultsMessage: 'การค้นหาของคุณไม่พบผลลัพธ์',
   days: 'วัน',

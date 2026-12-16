@@ -48,6 +48,7 @@
   noCardsMessage: 'Ora ana kertu sing dipilih.',
   resultsMessage: "Sampeyan wis ngrampungake {} {kertu|kertu} kanthi akurasi {}% sajrone {}.",
   binaryResultsMessage: 'Sampeyan ngrampungake {} {kertu|kertu} sajrone {}.',
+  bookResultsMessage: 'Sampeyan ngrampungake kira-kira {} {kaca|kaca} sajrone {}.',
   huntResultsMessage: 'Panelusuran sampeyan ngasilake iki:',
   huntNoResultsMessage: 'Panelusuran sampeyan ora ngasilake apa-apa.',
   days: '{dina|dina}',

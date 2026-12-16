@@ -48,6 +48,7 @@
   noCardsMessage: 'לא נבחרו כרטיסיות.',
   resultsMessage: "השלמתם {} {כרטיסייה|כרטיסיות} בדיוק של {}% במשך {}.",
   binaryResultsMessage: 'השלמת {} {כרטיס|כרטיסים} תוך {}.',
+  bookResultsMessage: 'השלמת כ-{} {עמוד|עמודים} תוך {}.',
   huntResultsMessage: 'החיפוש שלך הניב את התוצאות הבאות:',
   huntNoResultsMessage: 'החיפוש שלך לא הניב תוצאות.',
   days: '{יום|ימים}',

@@ -20,6 +20,7 @@ export const Results = ({ endTime, handleReset }: { endTime: number; handleReset
   const ratingCount = useSelector((state: RootState) => state.kwyjibo.ratingCount);
   const responseLinkCounts = useSelector((state: RootState) => state.kwyjibo.responseLinkCounts ?? {});
   const startTime = useSelector((state: RootState) => state.kwyjibo.startTime);
+  const completedCharCount = useSelector((state: RootState) => state.kwyjibo.completedCharCount ?? 0);
   const accuracy = getAccuracy(ratingTotal, ratingCount);
   const highestLinkCount = Math.max(0, ...Object.values(responseLinkCounts));
   const mostUsedLinks = Object.entries(responseLinkCounts)
@@ -31,7 +32,8 @@ export const Results = ({ endTime, handleReset }: { endTime: number; handleReset
     (mostUsedLink == null ? undefined : resultItems.find(({ key }) => key === mostUsedLink)) ??
     fallbackResults.find(({ score }) => (score ?? 0) <= accuracy);
   const huntResults = items.filter(({ rating }) => rating === 5);
-  const content = resultItem?.task ?? getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, deckConfig);
+  const content = resultItem?.task ??
+    getResults(itemCount, ratingTotal, ratingCount, startTime, endTime, deckConfig, completedCharCount);
   const reset = (
     <Card>
       <ButtonSet>

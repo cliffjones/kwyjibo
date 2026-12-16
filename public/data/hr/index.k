@@ -48,6 +48,7 @@
   noCardsMessage: 'Nije odabrana nijedna kartica.',
   resultsMessage: "Dovršili ste {} {karticu|kartice} s {}% točnosti za {}.",
   binaryResultsMessage: 'Dovršili ste {} {karticu|kartice} za {}.',
+  bookResultsMessage: 'Dovršili ste otprilike {} {stranicu|stranica} za {}.',
   huntResultsMessage: 'Vaša potraga dala je sljedeće rezultate:',
   huntNoResultsMessage: 'Vaša potraga nije dala rezultate.',
   days: '{dan|dana}',

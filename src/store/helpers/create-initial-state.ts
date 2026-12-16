@@ -103,6 +103,7 @@ export const createInitialState = (
     startTime,
     ratingTotal,
     ratingCount,
+    completedCharCount: 0,
     responseLinkCounts: {},
     sourcePath,
     selectedTopics: getTopicKeys(items),

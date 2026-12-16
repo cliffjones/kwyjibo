@@ -455,7 +455,7 @@ describe('App', () => {
     expect(screen.queryByText('Second task.')).not.toBeInTheDocument();
     expect(store.getState().kwyjibo.currentId).toBeNull();
     expect(store.getState().kwyjibo.remainingIds).toEqual([]);
-    expect(screen.getByText(/You completed/)).toBeVisible();
+    expect(screen.getByText(/You completed around 1 page over/)).toBeVisible();
   });
 
   it('revisits a previous game choice through a response link', () => {
@@ -477,7 +477,7 @@ describe('App', () => {
     expect(screen.getByText('The end.')).toBeVisible();
     expect(store.getState().kwyjibo.remainingIds).toHaveLength(3);
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
-    expect(screen.getByText(/You completed/)).toBeVisible();
+    expect(screen.getByText(/You completed around 1 page over/)).toBeVisible();
     expect(store.getState().kwyjibo.currentId).toBeNull();
   });
 

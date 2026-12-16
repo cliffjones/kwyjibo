@@ -1,4 +1,5 @@
 import { ITEM_TYPES } from '../../helpers/constants';
+import { countTextCharacters } from '../../utils/count-text-characters';
 import { reset, respond, selectTopics, setCustomData, setScrollPosition, startDeck } from '../actions';
 import { createInitialState } from '../helpers/create-initial-state';
 import { createAppReducer } from './create-app-reducer';
@@ -88,8 +89,7 @@ describe('createAppReducer', () => {
     expect(rejected.remainingIds).toEqual([0, 2]);
     expect(ended.remainingIds).toEqual([]);
     expect(ended.currentId).toBeNull();
-    expect(ended.items.filter(({ rating }) => rating === 5).map(({ task }) => task))
-      .toEqual(['Question?', 'Third?']);
+    expect(ended.items.filter(({ rating }) => rating === 5).map(({ task }) => task)).toEqual(['Question?', 'Third?']);
   });
 
   it('removes the final quiz-mode item on a successful rating', () => {
@@ -112,6 +112,7 @@ describe('createAppReducer', () => {
 
     const rated = reducer(initial, respond({ itemId: 1, rating: 5 }));
     expect(rated.remainingIds).toEqual([0]);
+    expect(rated.completedCharCount).toBe(countTextCharacters(second.task));
   });
 
   it.each(['book', 'game'])('does not add history in %s mode and preserves previous entries', (mode) => {
@@ -172,7 +173,12 @@ describe('createAppReducer', () => {
   });
 
   it('can link a single game choice back to itself', () => {
-    const choice = { ...item, type: ITEM_TYPES.choice, key: 'start', responses: [{ text: 'Again', value: 5, order: 0 }] };
+    const choice = {
+      ...item,
+      type: ITEM_TYPES.choice,
+      key: 'start',
+      responses: [{ text: 'Again', value: 5, order: 0 }],
+    };
     const initial = createInitialState('/game', { mode: 'game' }, [choice], '', false, 1);
 
     const rated = createAppReducer(initial)(initial, respond({ rating: 5, response: 'Again', link: 'start' }));
@@ -197,18 +203,24 @@ describe('createAppReducer', () => {
   it('only assigns game defaults to new topics when custom cards are added', () => {
     const first = { ...item, topic: 'Story', task: 'Zebra', order: 5 };
     const initial = createInitialState('/game', { mode: 'game' }, [first]);
-    const started = createAppReducer(initial)(initial, startDeck({
-      customData: 'custom',
-      parsedCustomData: [
-        {},
-        { topic: 'Story', task: 'Apple' },
-        { topic: 'New', task: 'Zebra' },
-        { topic: 'New', task: 'Apple' },
-      ],
-    }));
+    const started = createAppReducer(initial)(
+      initial,
+      startDeck({
+        customData: 'custom',
+        parsedCustomData: [
+          {},
+          { topic: 'Story', task: 'Apple' },
+          { topic: 'New', task: 'Zebra' },
+          { topic: 'New', task: 'Apple' },
+        ],
+      }),
+    );
 
-    expect(started.items.map(({ task, topic, order }) => ({ task, topic, order }))
-      .sort((a, b) => a.topic.localeCompare(b.topic) || a.task.localeCompare(b.task))).toEqual([
+    expect(
+      started.items
+        .map(({ task, topic, order }) => ({ task, topic, order }))
+        .sort((a, b) => a.topic.localeCompare(b.topic) || a.task.localeCompare(b.task)),
+    ).toEqual([
       { task: 'Apple', topic: 'New', order: undefined },
       { task: 'Zebra', topic: 'New', order: -1 },
       { task: 'Apple', topic: 'Story', order: undefined },
@@ -221,10 +233,13 @@ describe('createAppReducer', () => {
       { ...item, topic: '', task: 'First', order: 5 },
       { ...item, id: 1, topic: '', task: 'Second' },
     ]);
-    const started = createAppReducer(initial)(initial, startDeck({
-      customData: 'custom',
-      parsedCustomData: [{}, { task: 'Custom' }],
-    }));
+    const started = createAppReducer(initial)(
+      initial,
+      startDeck({
+        customData: 'custom',
+        parsedCustomData: [{}, { task: 'Custom' }],
+      }),
+    );
 
     expect(Object.fromEntries(started.items.map(({ task, order }) => [task, order]))).toEqual({
       First: 5,
@@ -236,7 +251,12 @@ describe('createAppReducer', () => {
   it('preserves the game card order when advancing past the last card without a link', () => {
     const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0.99);
     try {
-      const first = { ...item, type: ITEM_TYPES.choice, task: 'First', responses: [{ text: 'Go', value: 5, order: 0 }] };
+      const first = {
+        ...item,
+        type: ITEM_TYPES.choice,
+        task: 'First',
+        responses: [{ text: 'Go', value: 5, order: 0 }],
+      };
       const second = { ...first, id: 1, task: 'Zulu' };
       const third = { ...first, id: 2, task: 'Alpha', key: 'last' };
       const initial = createInitialState('/game', { mode: 'game' }, [first, second, third], '', false, 1);
@@ -266,7 +286,10 @@ describe('createAppReducer', () => {
 
   it('still follows a game link into another topic when there is no local match', () => {
     const first = {
-      ...item, type: ITEM_TYPES.choice, topic: 'Alpha', order: -2,
+      ...item,
+      type: ITEM_TYPES.choice,
+      topic: 'Alpha',
+      order: -2,
       responses: [{ text: 'Go', value: 5, order: 0, link: 'next' }],
     };
     const second = { ...item, id: 1, topic: 'Beta', key: 'next', task: 'Destination' };

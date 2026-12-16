@@ -48,6 +48,7 @@
   noCardsMessage: 'No se han seleccionado tarjetas.',
   resultsMessage: "Has completado {} {tarjeta|tarjetas} con una precisión del {}% en {}.",
   binaryResultsMessage: 'Completaste {} {tarjeta|tarjetas} en {}.',
+  bookResultsMessage: 'Completaste alrededor de {} {página|páginas} en {}.',
   huntResultsMessage: 'Tu búsqueda dio los siguientes resultados:',
   huntNoResultsMessage: 'Tu búsqueda no dio ningún resultado.',
   days: '{día|días}',

@@ -48,6 +48,7 @@
   noCardsMessage: 'Картки не вибрано.',
   resultsMessage: "Ви завершили {} карток із точністю {}% за {}.",
   binaryResultsMessage: 'Ви завершили {} {картку|карток} за {}.',
+  bookResultsMessage: 'Ви завершили приблизно {} {сторінку|сторінок} за {}.',
   huntResultsMessage: 'Ваш пошук дав такі результати:',
   huntNoResultsMessage: 'Ваш пошук не дав результатів.',
   days: '{день|дні}',

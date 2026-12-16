@@ -52,6 +52,7 @@ export type DeckConfig = {
   noCardsMessage?: string;
   resultsMessage?: string;
   binaryResultsMessage?: string;
+  bookResultsMessage?: string;
   huntResultsMessage?: string;
   huntNoResultsMessage?: string;
   closeHint?: string;

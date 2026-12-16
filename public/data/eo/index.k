@@ -48,6 +48,7 @@
   noCardsMessage: 'Neniuj kartoj estas elektitaj.',
   resultsMessage: "Vi finis {} {karton|kartojn} kun {}% da ĝusteco en {}.",
   binaryResultsMessage: 'Vi finis {} {karton|kartojn} dum {}.',
+  bookResultsMessage: 'Vi finis proksimume {} {paĝon|paĝojn} dum {}.',
   huntResultsMessage: 'Via serĉo donis la jenajn rezultojn:',
   huntNoResultsMessage: 'Via serĉo donis neniun rezulton.',
   days: '{tago|tagoj}',

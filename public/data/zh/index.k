@@ -48,6 +48,7 @@
   noCardsMessage: '未选择卡片。',
   resultsMessage: "你完成了{}张卡片，准确率为{}%，用时{}。",
   binaryResultsMessage: '你完成了{}张卡片，用时{}。',
+  bookResultsMessage: '你在 {} 内完成了约 {} {页|页}。',
   huntResultsMessage: '你的搜索产生了以下结果：',
   huntNoResultsMessage: '你的搜索没有产生任何结果。',
   days: '{}天',

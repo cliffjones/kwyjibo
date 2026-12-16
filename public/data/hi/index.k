@@ -48,6 +48,7 @@
   noCardsMessage: 'कोई कार्ड नहीं चुना गया।',
   resultsMessage: "आपने {} {कार्ड|कार्ड} {}% सटीकता के साथ {} में पूरे किए।",
   binaryResultsMessage: '{} {कार्ड|कार्ड} {} में पूरे किए।',
+  bookResultsMessage: 'आपने लगभग {} {पृष्ठ|पृष्ठ} {} में पूरे किए।',
   huntResultsMessage: 'आपकी खोज से निम्नलिखित परिणाम मिले:',
   huntNoResultsMessage: 'आपकी खोज से कोई परिणाम नहीं मिला।',
   days: '{दिन|दिन}',

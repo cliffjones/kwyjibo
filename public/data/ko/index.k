@@ -48,6 +48,7 @@
   noCardsMessage: '선택된 카드가 없습니다.',
   resultsMessage: "{}개의 카드를 {}% 정확도로 {} 동안 완료했습니다.",
   binaryResultsMessage: '{}개의 카드를 {} 동안 완료했습니다.',
+  bookResultsMessage: '{} 동안 약 {} {페이지|페이지}를 완료했습니다.',
   huntResultsMessage: '검색 결과는 다음과 같습니다:',
   huntNoResultsMessage: '검색 결과가 없습니다.',
   days: '{일|일}',

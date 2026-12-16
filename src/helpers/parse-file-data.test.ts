@@ -137,6 +137,19 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('preserves content layout config while extracting task config', () => {
+    const [, task] = parseFileData('{start, order: 2, type: simple} First  Second');
+
+    expect(task).toEqual({
+      topic: '',
+      type: 'simple',
+      task: '{start} First  Second',
+      solution: '',
+      order: 2,
+    });
+    expect(createTaskItem(task, 0).task).toBe('{start} First  Second');
+  });
+
   it('fills omitted array response values and orders', () => {
     expect(
       parseFileData(

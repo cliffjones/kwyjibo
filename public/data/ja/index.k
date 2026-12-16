@@ -48,6 +48,7 @@
   noCardsMessage: 'カードが選択されていません。',
   resultsMessage: "{}件のカードを{}%の正答率で{}のうちに完了しました。",
   binaryResultsMessage: '{}件のカードを{}で完了しました。',
+  bookResultsMessage: '{} で約 {} {ページ|ページ} を完了しました。',
   huntResultsMessage: '検索結果は次のとおりです：',
   huntNoResultsMessage: '検索結果はありませんでした。',
   days: '日',

@@ -48,6 +48,7 @@
   noCardsMessage: 'Ingen kort er valgt.',
   resultsMessage: "Du fullførte {} {kort|kort} med {}% nøyaktighet på {}.",
   binaryResultsMessage: 'Du fullførte {} {kort|kort} på {}.',
+  bookResultsMessage: 'Du fullførte rundt {} {side|sider} på {}.',
   huntResultsMessage: 'Søket ditt ga følgende resultater:',
   huntNoResultsMessage: 'Søket ditt ga ingen resultater.',
   days: '{dag|dager}',

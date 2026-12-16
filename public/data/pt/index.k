@@ -48,6 +48,7 @@
   noCardsMessage: 'Nenhum cartão selecionado.',
   resultsMessage: "Você concluiu {} {cartão|cartões} com {}% de precisão em {}.",
   binaryResultsMessage: 'Você concluiu {} {cartão|cartões} em {}.',
+  bookResultsMessage: 'Você concluiu cerca de {} {página|páginas} em {}.',
   huntResultsMessage: 'Sua busca apresentou os seguintes resultados:',
   huntNoResultsMessage: 'Sua busca não apresentou resultados.',
   days: '{dia|dias}',

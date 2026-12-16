@@ -48,6 +48,7 @@
   noCardsMessage: 'Nie sú vybraté žiadne kartičky.',
   resultsMessage: "Dokončili ste {} {kartu|kariet} s presnosťou {} % za {}.",
   binaryResultsMessage: 'Dokončili ste {} {kartu|kariet} za {}.',
+  bookResultsMessage: 'Dokončili ste približne {} {stranu|strán} za {}.',
   huntResultsMessage: 'Vaše hľadanie prinieslo tieto výsledky:',
   huntNoResultsMessage: 'Vaše hľadanie neprinieslo žiadne výsledky.',
   days: '{deň|dní}',

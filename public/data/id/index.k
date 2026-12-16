@@ -48,6 +48,7 @@
   noCardsMessage: 'Tidak ada kartu yang dipilih.',
   resultsMessage: "Kamu menyelesaikan {} {kartu|kartu} dengan akurasi {}% dalam waktu {}.",
   binaryResultsMessage: 'Anda menyelesaikan {} {kartu|kartu} dalam {}.',
+  bookResultsMessage: 'Anda menyelesaikan sekitar {} {halaman|halaman} dalam {}.',
   huntResultsMessage: 'Pencarian Anda menghasilkan berikut ini:',
   huntNoResultsMessage: 'Pencarian Anda tidak menghasilkan apa pun.',
   days: 'hari',

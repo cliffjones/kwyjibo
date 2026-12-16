@@ -48,6 +48,7 @@
   noCardsMessage: 'Inga kort har valts.',
   resultsMessage: "Du slutförde {} {kort|kort} med {}% noggrannhet på {}.",
   binaryResultsMessage: 'Du slutförde {} {kort|kort} på {}.',
+  bookResultsMessage: 'Du slutförde ungefär {} {sida|sidor} på {}.',
   huntResultsMessage: 'Din sökning gav följande resultat:',
   huntNoResultsMessage: 'Din sökning gav inga resultat.',
   days: '{dag|dagar}',

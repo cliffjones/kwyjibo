@@ -48,6 +48,7 @@
   noCardsMessage: 'Hakuna kadi zilizochaguliwa.',
   resultsMessage: "Umekamilisha {kadi} {} kwa usahihi wa {}% kwa muda wa {}.",
   binaryResultsMessage: 'Umekamilisha {kadi} {} kwa muda wa {}.',
+  bookResultsMessage: 'Umemaliza takriban {} {ukurasa|kurasa} kwa {}.',
   huntResultsMessage: 'Utafutaji wako umeleta matokeo haya:',
   huntNoResultsMessage: 'Utafutaji wako haukuleta matokeo.',
   days: '{siku|siku}',

@@ -48,6 +48,7 @@
   noCardsMessage: 'Няма избрани карти.',
   resultsMessage: "Завършихте {} {карта|карти} с {}% точност за {}.",
   binaryResultsMessage: 'Завършихте {} {карта|карти} за {}.',
+  bookResultsMessage: 'Завършихте около {} {страница|страници} за {}.',
   huntResultsMessage: 'Търсенето ви даде следните резултати:',
   huntNoResultsMessage: 'Търсенето ви не даде резултати.',
   days: '{ден|дни}',

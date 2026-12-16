@@ -48,6 +48,7 @@
   noCardsMessage: 'ምንም ካርድ አልተመረጠም።',
   resultsMessage: "{} ካርዶችን በ{}% ትክክለኛነት በ{} ውስጥ አጠናቀዋል።",
   binaryResultsMessage: '{} {ካርድ|ካርዶች} በ{} ውስጥ አጠናቀዋል።',
+  bookResultsMessage: 'በግምት ስለ {} {ገጽ|ገጾች} በ{} ውስጥ አጠናቀዋል።',
   huntResultsMessage: 'ፍለጋዎ የሚከተሉትን ውጤቶች ሰጥቷል፦',
   huntNoResultsMessage: 'ፍለጋዎ ምንም ውጤት አልሰጠም።',
   days: '{ቀን|ቀናት}',

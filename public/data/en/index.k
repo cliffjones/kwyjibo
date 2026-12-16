@@ -48,6 +48,7 @@
   noCardsMessage: 'No cards selected.',
   resultsMessage: "You completed {} {card|cards} with {}% accuracy over {}.",
   binaryResultsMessage: 'You completed {} {card|cards} over {}.',
+  bookResultsMessage: 'You completed around {} {page|pages} over {}.',
   huntResultsMessage: 'Your hunt yielded the following results:',
   huntNoResultsMessage: 'Your hunt yielded no results.',
   days: '{day|days}',

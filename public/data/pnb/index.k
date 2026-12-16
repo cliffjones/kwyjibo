@@ -48,6 +48,7 @@
   noCardsMessage: 'کوئی کارڈ نہیں چُنیا گیا۔',
   resultsMessage: 'تسی {} {کارڈ|کارڈ} {}٪ درستگی نال {} وچ مکمل کیتے۔',
   binaryResultsMessage: 'تسی {} {کارڈ|کارڈ} {} وچ مکمل کیتے۔',
+  bookResultsMessage: 'تُسی {} وچ تقریباً {} {صفحہ|صفحے} مکمل کیتے۔',
   huntResultsMessage: 'تہاڈی تلاش دے ایہہ نتیجے نِکلے:',
   huntNoResultsMessage: 'تہاڈی تلاش دا کوئی نتیجہ نہیں نِکلیا۔',
   days: '{دن|دن}',

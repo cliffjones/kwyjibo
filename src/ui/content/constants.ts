@@ -20,8 +20,8 @@ export const CONTENT_LENGTH_CEILING = 150;
 export const CONTENT_SIZE_MIN = 1.2;
 export const CONTENT_SIZE_MAX = 2.4;
 
-export const CONTENT_LIST_ITEM_PATTERN = /^(?:\r?\n| {2,})?- ([^\r\n]*?)(?=(?: {2,}- )|(?: {2,}(?!-))|\r?\n|$)/;
+export const CONTENT_LIST_ITEM_PATTERN = /^(?:\n| {2,3})?- ([^\n]*?)(?=(?: {2,3}- )|(?: {2,3}(?!-))|\n|$)/;
 export const CONTENT_IMAGE_LINK_PATTERN =
-  /^\[!\[([^\]\r\n]*)\]\(([^\s)\r\n]+)\)\]\(([^\s)\r\n]+)(?:\s+"([^"\r\n]*)")?\)/;
-export const CONTENT_IMAGE_PATTERN = /^!\[([^\]\r\n]*)\]\(([^\s)\r\n]+)\)/;
-export const CONTENT_LINK_PATTERN = /^\[([^\]\r\n]*)\]\(([^\s)\r\n]+)(?:\s+"([^"\r\n]*)")?\)/;
+  /^\[!\[([^\]\n]*)\]\(([^\s)\n]+)\)\]\(([^\s)\n]+)(?:\s+"([^"\n]*)")?\)/;
+export const CONTENT_IMAGE_PATTERN = /^!\[([^\]\n]*)\]\(([^\s)\n]+)\)/;
+export const CONTENT_LINK_PATTERN = /^\[([^\]\n]*)\]\(([^\s)\n]+)(?:\s+"([^"\n]*)")?\)/;

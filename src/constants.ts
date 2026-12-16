@@ -4,6 +4,7 @@ export const MOSAIC_PATH = 'm';
 export const ACTIVITY_PATH = 'a';
 export const HELP_PATH = 'h';
 export const SCROLL_RESTORE_THRESHOLD = 800;
+export const CHARS_PER_PAGE = 1000;
 
 export const RTL_LANGS = ['arb', 'arz', 'fa', 'he', 'pnb', 'ur'];
 
@@ -75,6 +76,7 @@ export const LANG = {
   noCardsMessage: 'No cards selected.',
   resultsMessage: 'You completed {} {card|cards} with {}% accuracy over {}.',
   binaryResultsMessage: 'You completed {} {card|cards} over {}.',
+  bookResultsMessage: 'You completed around {} {page|pages} over {}.',
   huntResultsMessage: 'Your hunt yielded the following results:',
   huntNoResultsMessage: 'Your hunt yielded no results.',
   days: '{day|days}',

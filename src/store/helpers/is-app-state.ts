@@ -64,6 +64,17 @@ export const isAppState = (value: unknown): value is AppState => {
   }
 
   if (
+    state.completedCharCount != null &&
+    (
+      typeof state.completedCharCount !== 'number' ||
+      !Number.isInteger(state.completedCharCount) ||
+      state.completedCharCount < 0
+    )
+  ) {
+    return false;
+  }
+
+  if (
     state.responseLinkCounts != null &&
     (
       !isPlainObject(state.responseLinkCounts) ||

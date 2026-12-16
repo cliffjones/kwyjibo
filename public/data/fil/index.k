@@ -48,6 +48,7 @@
   noCardsMessage: 'Walang napiling card.',
   resultsMessage: 'Natapos mo ang {} {kard|mga kard} nang may {}% katumpakan sa loob ng {}.',
   binaryResultsMessage: 'Natapos mo ang {} {kard|mga kard} sa loob ng {}.',
+  bookResultsMessage: 'Nakumpleto ka ng humigit-kumulang {} {pahina|pahina} sa loob ng {}.',
   huntResultsMessage: 'Nagdulot ang paghahanap mo ng mga sumusunod na resulta:',
   huntNoResultsMessage: 'Walang resultang nahanap sa paghahanap mo.',
   days: '{araw|araw}',

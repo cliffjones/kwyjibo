@@ -48,6 +48,7 @@
   noCardsMessage: 'You no select any card.',
   resultsMessage: "You don finish {} {kaad|kaad dem}; {}% correct for {}.",
   binaryResultsMessage: 'You don finish {} {kaad|kaad dem} for {}.',
+  bookResultsMessage: 'You finish around {} {page|pages} for {}.',
   huntResultsMessage: 'Your hunt bring these results:',
   huntNoResultsMessage: 'Your hunt no bring any result.',
   days: '{de|de dem}',

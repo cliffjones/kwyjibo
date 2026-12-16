@@ -48,6 +48,7 @@
   noCardsMessage: 'Hiç kart seçilmedi.',
   resultsMessage: "{} {kartı|kartı} %{} doğrulukla {} sürede tamamladınız.",
   binaryResultsMessage: '{} {kart|kart} {} içinde tamamladınız.',
+  bookResultsMessage: '{} içinde yaklaşık {} {sayfa|sayfa} tamamladınız.',
   huntResultsMessage: 'Aramanız şu sonuçları verdi:',
   huntNoResultsMessage: 'Aramanız hiçbir sonuç vermedi.',
   days: '{gün|gün}',

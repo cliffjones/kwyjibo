@@ -48,6 +48,7 @@
   noCardsMessage: 'Nepasirinkta nė viena kortelė.',
   resultsMessage: "Užbaigėte {} {kortelę|korteles} {}% tikslumu per {}.",
   binaryResultsMessage: 'Atlikote {} {kortelę|korteles} per {}.',
+  bookResultsMessage: 'Per {} užbaigėte maždaug {} {puslapį|puslapių}.',
   huntResultsMessage: 'Jūsų paieška davė tokius rezultatus:',
   huntNoResultsMessage: 'Jūsų paieška nedavė rezultatų.',
   days: '{diena|dienos}',

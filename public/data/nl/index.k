@@ -48,6 +48,7 @@
   noCardsMessage: 'Geen kaarten geselecteerd.',
   resultsMessage: "Je hebt {} {kaart|kaarten} voltooid met {}% nauwkeurigheid in {}.",
   binaryResultsMessage: 'Je hebt {} {kaart|kaarten} voltooid in {}.',
+  bookResultsMessage: 'Je hebt ongeveer {} {pagina|pagina’s} voltooid in {}.',
   huntResultsMessage: 'Je zoektocht leverde de volgende resultaten op:',
   huntNoResultsMessage: 'Je zoektocht leverde geen resultaten op.',
   days: '{dag|dagen}',

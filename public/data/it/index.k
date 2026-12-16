@@ -48,6 +48,7 @@
   noCardsMessage: 'Nessuna scheda selezionata.',
   resultsMessage: "Hai completato {} {scheda|schede} con una precisione del {}% in {}.",
   binaryResultsMessage: 'Hai completato {} {scheda|schede} in {}.',
+  bookResultsMessage: 'Hai completato circa {} {pagina|pagine} in {}.',
   huntResultsMessage: 'La tua ricerca ha prodotto i seguenti risultati:',
   huntNoResultsMessage: 'La tua ricerca non ha prodotto risultati.',
   days: '{giorno|giorni}',

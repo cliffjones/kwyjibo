@@ -93,11 +93,15 @@ describe('tokenizeContent', () => {
     ]);
   });
 
-  it('continues consuming longer list separators', () => {
+  it('does not consume list separators longer than three spaces', () => {
     expect(tokenizeContent('Before    - alpha    - beta')).toEqual([
-      { type: 'text', text: 'Before' },
-      { type: 'list-item', text: 'alpha' },
-      { type: 'list-item', text: 'beta' },
+      { type: 'text', text: 'Before    - alpha    - beta' },
+    ]);
+  });
+
+  it('does not parse hyphen-space sequences within ordinary text as lists', () => {
+    expect(tokenizeContent('A rain- and sweat-soaked coat')).toEqual([
+      { type: 'text', text: 'A rain- and sweat-soaked coat' },
     ]);
   });
 

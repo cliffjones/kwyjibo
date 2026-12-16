@@ -3,11 +3,13 @@ import { LANG } from '../constants';
 import { showAlert } from '../ui/message/helpers/show-alert';
 import { FORBIDDEN_JSON_KEYS } from './constants';
 import type { JsonContext } from './types';
+import { normalizeText } from '../utils/normalize-text';
 
 const isLiteral = (text: string) =>
   /^(?:true|false|null|[+-]?(?:Infinity|NaN|0[xX][\da-fA-F]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?))$/.test(text);
 
 const normalizeBareValues = (text: string): string => {
+  text = normalizeText(text);
   const stack: JsonContext[] = [{ kind: 'root', expecting: 'value' }];
   let result = '';
   let index = 0;

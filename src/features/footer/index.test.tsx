@@ -14,6 +14,9 @@ describe('Footer', () => {
       </Provider>,
     );
 
-    expect(screen.getByRole('link', { name: 'Cliff Jones Jr.‎' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Cliff Jones Jr.‎' })).toHaveAttribute(
+      'href',
+      'https://cliffjonesjr.com/',
+    );
   });
 });

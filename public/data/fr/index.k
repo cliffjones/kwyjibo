@@ -48,6 +48,7 @@
   noCardsMessage: 'Aucune carte sélectionnée.',
   resultsMessage: "Vous avez terminé {} {carte|cartes} avec {} % de réussite en {}.",
   binaryResultsMessage: 'Vous avez terminé {} {carte|cartes} en {}.',
+  bookResultsMessage: 'Vous avez terminé environ {} {page|pages} en {}.',
   huntResultsMessage: 'Votre recherche a donné les résultats suivants :',
   huntNoResultsMessage: 'Votre recherche n’a donné aucun résultat.',
   days: '{jour|jours}',

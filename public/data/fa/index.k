@@ -48,6 +48,7 @@
   noCardsMessage: 'هیچ کارتی انتخاب نشده است.',
   resultsMessage: "{} {کارت} را با دقت {}٪ در مدت {} تکمیل کردید.",
   binaryResultsMessage: '{} {کارت} را در {} کامل کردید.',
+  bookResultsMessage: 'شما حدود {} {صفحه|صفحه} را در {} تکمیل کردید.',
   huntResultsMessage: 'جست‌وجوی شما این نتایج را به دست داد:',
   huntNoResultsMessage: 'جست‌وجوی شما نتیجه‌ای نداشت.',
   days: '{روز|روز}',

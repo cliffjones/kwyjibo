@@ -9,6 +9,7 @@ import { getTopicKey, getTopicKeys } from '../helpers/get-topic-key';
 import { isValidRating } from '../helpers/is-valid-rating';
 import { sortItems } from '../helpers/sort-items';
 import { sortItemsByOrder } from '../helpers/sort-items-by-order';
+import { countTextCharacters } from '../../utils/count-text-characters';
 import type { AppState } from '../types';
 
 // Creates a reducer for the app state, handling various actions triggered by the user.
@@ -68,6 +69,7 @@ export const createAppReducer = (initialState: AppState) => {
           !isGameChoice &&
           rating === 5
         ) {
+          state.completedCharCount = (state.completedCharCount ?? 0) + countTextCharacters(currentItem.task);
           state.remainingIds = [];
           state.currentId = null;
           return;
@@ -85,6 +87,8 @@ export const createAppReducer = (initialState: AppState) => {
 
         if (itemIsMastered) {
           state.remainingIds.splice(currentIndex, 1);
+          state.completedCharCount =
+            (state.completedCharCount ?? 0) + (currentItem ? countTextCharacters(currentItem.task) : 0);
         }
 
         if (

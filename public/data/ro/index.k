@@ -48,6 +48,7 @@
   noCardsMessage: 'Nu a fost selectat niciun cartonaș.',
   resultsMessage: "Ați finalizat {} {cartonaș|cartonașe} cu o precizie de {}% în {}.",
   binaryResultsMessage: 'Ai finalizat {} {cartonaș|cartonașe} în {}.',
+  bookResultsMessage: 'Ai finalizat aproximativ {} {pagină|pagini} în {}.',
   huntResultsMessage: 'Căutarea ta a dat următoarele rezultate:',
   huntNoResultsMessage: 'Căutarea ta nu a dat rezultate.',
   days: '{zi|zile}',

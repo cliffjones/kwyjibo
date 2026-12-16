@@ -48,6 +48,7 @@
   noCardsMessage: 'Kortteja ei ole valittu.',
   resultsMessage: "Suoritit {} {kortin|korttia} {}% tarkkuudella ajassa {}.",
   binaryResultsMessage: 'Suoritit {} {kortin|korttia} ajassa {}.',
+  bookResultsMessage: 'Suoritit noin {} {sivun|sivua} ajassa {}.',
   huntResultsMessage: 'Hakusi tuotti seuraavat tulokset:',
   huntNoResultsMessage: 'Hakusi ei tuottanut tuloksia.',
   days: '{päivä|päivää}',

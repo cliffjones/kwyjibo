@@ -48,6 +48,7 @@
   noCardsMessage: 'Ba a zaɓi kati ba.',
   resultsMessage: "Kun kammala {kati|katuna} {} da daidaito {}% cikin lokaci {}.",
   binaryResultsMessage: 'Kun kammala {kati|katuna} {} a cikin {}.',
+  bookResultsMessage: 'Kun kammala kusan {} {shafi|shafuka} a cikin {}.',
   huntResultsMessage: 'Bincikenka ya samar da sakamakon da ke gaba:',
   huntNoResultsMessage: 'Bincikenka bai samar da sakamako ba.',
   days: '{rana|ranaku}',

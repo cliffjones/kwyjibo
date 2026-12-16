@@ -48,6 +48,7 @@
   noCardsMessage: 'Nincs kiválasztott kártya.',
   resultsMessage: "{} {kártyát|kártyát} {}%-os pontossággal ennyi idő alatt fejeztél be: {}.",
   binaryResultsMessage: 'Befejeztél {} {kártyát|kártyát} {} alatt.',
+  bookResultsMessage: 'Körülbelül {} {oldalt|oldalt} fejeztél be {} alatt.',
   huntResultsMessage: 'A keresésed az alábbi eredményeket hozta:',
   huntNoResultsMessage: 'A keresésed nem hozott eredményt.',
   days: '{nap|nap}',

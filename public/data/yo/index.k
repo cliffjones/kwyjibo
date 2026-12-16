@@ -47,6 +47,7 @@
   noCardsMessage: 'A kò yan káàdì kankan.',
   resultsMessage: 'O parí {} {káàdì|káàdì} pẹ̀lú ìdédé {}% láàárín {}.',
   binaryResultsMessage: 'O parí {} {káàdì|káàdì} láàárín {}.',
+  bookResultsMessage: 'O parí nǹkan bí {} {ojú-ìwé|ojú-ìwé} ní {}.',
   huntResultsMessage: 'Wíwá rẹ mú àwọn èsì wọ̀nyí wá:',
   huntNoResultsMessage: 'Wíwá rẹ kò mú èsì kankan wá.',
   days: '{ọjọ́|ọjọ́}',
