@@ -39,6 +39,9 @@ export const History = ({
   const data = activity
     ? getActivityGraphData(chartHistory, lineColor, getField(deckConfig, 'actionsLabel'))
     : getGraphData(chartHistory, lineColor);
+  const xValues = data.datasets.flatMap(({ data: points }) => points.map(({ x }) => x));
+  const xMin = xValues.length ? Math.min(...xValues) : undefined;
+  const xMax = xValues.length ? Math.max(...xValues) : undefined;
 
   const options: GraphOptions = {
     animation: false,
@@ -66,11 +69,21 @@ export const History = ({
     scales: {
       x: {
         type: 'linear',
+        min: xMin,
+        max: xMax,
+        bounds: 'data',
         ticks: {
           color: textColor,
           maxTicksLimit: MAX_TIME_LABELS,
           callback: (value) => activity ? formatDay(value, true) : formatTime(value, true),
         },
+        ...(activity && xMin === xMax && xMin != null
+          ? {
+              afterBuildTicks: (axis) => {
+                axis.ticks = [{ value: xMin }];
+              },
+            }
+          : {}),
         grid: { color: `${textColor}${GRID_ALPHA}` },
       },
       y: {

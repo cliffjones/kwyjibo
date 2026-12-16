@@ -49,11 +49,18 @@ vi.mock('react-chartjs-2', () => ({
     );
     const legendItems = legendLabels?.generateLabels?.({} as never);
     const localTime = xTicks?.callback?.call({} as never, point?.x ?? 0, 0, [] as never);
+    const xScale = options.scales?.x;
+    const axis = { ticks: [] as { value: number }[] };
+    if (xScale?.afterBuildTicks) {
+      xScale.afterBuildTicks(axis as never);
+    }
 
     return (
       <>
         <output data-testid="history-chart">{JSON.stringify(dataset?.data)}</output>
         <output data-testid="history-local-time">{String(localTime ?? '')}</output>
+        <output data-testid="history-x-range">{JSON.stringify([xScale?.min, xScale?.max])}</output>
+        <output data-testid="history-x-ticks">{JSON.stringify(axis.ticks)}</output>
         <output data-testid="history-tooltip-title">{String(title ?? '')}</output>
         <output data-testid="history-tooltip-label">{JSON.stringify(label ?? '')}</output>
         <output data-testid="history-legend">{JSON.stringify(legendItems)}</output>
@@ -143,6 +150,8 @@ describe('History', () => {
     expect(points[0].y).toBe(2);
     expect(screen.getByTestId('history-tooltip-label')).toHaveTextContent('Daily Actions: 2');
     expect(screen.getByTestId('history-local-time')).toHaveTextContent(formatDay(points[0].x, true));
+    expect(JSON.parse(screen.getByTestId('history-x-range').textContent ?? '[]')).toEqual([points[0].x, points[0].x]);
+    expect(JSON.parse(screen.getByTestId('history-x-ticks').textContent ?? '[]')).toEqual([{ value: points[0].x }]);
   });
 
   it('renders an empty isolated activity card when requested', () => {
