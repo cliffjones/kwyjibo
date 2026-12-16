@@ -150,7 +150,10 @@ describe('History', () => {
     expect(points[0].y).toBe(2);
     expect(screen.getByTestId('history-tooltip-label')).toHaveTextContent('Daily Actions: 2');
     expect(screen.getByTestId('history-local-time')).toHaveTextContent(formatDay(points[0].x, true));
-    expect(JSON.parse(screen.getByTestId('history-x-range').textContent ?? '[]')).toEqual([points[0].x, points[0].x]);
+    expect(JSON.parse(screen.getByTestId('history-x-range').textContent ?? '[]')).toEqual([
+      points[0].x - 1,
+      points[0].x + 1,
+    ]);
     expect(JSON.parse(screen.getByTestId('history-x-ticks').textContent ?? '[]')).toEqual([{ value: points[0].x }]);
   });
 
