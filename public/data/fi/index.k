@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Jaettu mosaiikki',
   mosaicShareHint: 'Kopioi mosaiikin linkki',
   mosaicCloseHint: 'Poistu mosaiikkinäkymästä',
-  mosaicIntro: 'Suorita aktiviteetteja ansaitaksesi laattoja.',
+  mosaicIntro: '[Suorita aktiviteetteja](/fi) ansaitaksesi laattoja.',
   mosaicOptionsPrompt: 'Värivaihtoehdot:',
   eraserMessage: 'Poista laatta',
   languageMessage: 'Valitse kieli',

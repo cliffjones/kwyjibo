@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Dijeljeni mozaik',
   mosaicShareHint: 'Kopiraj poveznicu mozaika',
   mosaicCloseHint: 'Izađi iz načina mozaika',
-  mosaicIntro: 'Dovrši aktivnosti i osvoji pločice.',
+  mosaicIntro: '[Dovrši aktivnosti](/hr) i osvoji pločice.',
   mosaicOptionsPrompt: 'Opcije boja:',
   eraserMessage: 'Ukloni pločicu',
   languageMessage: 'Odaberite jezik',

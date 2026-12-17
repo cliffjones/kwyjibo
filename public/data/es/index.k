@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaico compartido',
   mosaicShareHint: 'Copiar enlace del mosaico',
   mosaicCloseHint: 'Salir del modo mosaico',
-  mosaicIntro: 'Completa actividades para ganar mosaicos.',
+  mosaicIntro: '[Completa actividades](/es) para ganar mosaicos.',
   mosaicOptionsPrompt: 'Opciones de color:',
   eraserMessage: 'Quitar una baldosa',
   languageMessage: 'Elige tu idioma',

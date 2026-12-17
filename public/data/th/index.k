@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'โมเสกที่แชร์',
   mosaicShareHint: 'คัดลอกลิงก์โมเสก',
   mosaicCloseHint: 'ออกจากโหมดโมเสก',
-  mosaicIntro: 'ทำกิจกรรมให้เสร็จเพื่อรับแผ่นกระเบื้อง',
+  mosaicIntro: '[ทำกิจกรรมให้เสร็จ](/th)เพื่อรับแผ่นกระเบื้อง',
   mosaicOptionsPrompt: 'ตัวเลือกสี:',
   eraserMessage: 'ลบกระเบื้องหนึ่งแผ่น',
   languageMessage: 'เลือกภาษา',

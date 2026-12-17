@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaik bersama',
   mosaicShareHint: 'Salin tautan mosaik',
   mosaicCloseHint: 'Keluar dari mode mosaik',
-  mosaicIntro: 'Selesaikan aktivitas untuk mendapatkan ubin.',
+  mosaicIntro: '[Selesaikan aktivitas](/id) untuk mendapatkan ubin.',
   mosaicOptionsPrompt: 'Pilihan warna:',
   eraserMessage: 'Hapus satu ubin',
   languageMessage: 'Pilih bahasa Anda',

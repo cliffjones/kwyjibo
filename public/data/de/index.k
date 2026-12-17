@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Geteiltes Mosaik',
   mosaicShareHint: 'Mosaik-Link kopieren',
   mosaicCloseHint: 'Mosaikmodus beenden',
-  mosaicIntro: 'Schließe Aktivitäten ab, um Kacheln zu verdienen.',
+  mosaicIntro: '[Schließe Aktivitäten ab](/de), um Kacheln zu verdienen.',
   mosaicOptionsPrompt: 'Farbauswahl:',
   eraserMessage: 'Eine Kachel entfernen',
   languageMessage: 'Sprache auswählen',

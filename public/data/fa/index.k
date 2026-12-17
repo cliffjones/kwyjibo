@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'موزاییک به‌اشتراک‌گذاشته‌شده',
   mosaicShareHint: 'پیوند موزاییک را کپی کنید',
   mosaicCloseHint: 'از حالت موزاییک خارج شوید',
-  mosaicIntro: 'برای به‌دست‌آوردن کاشی‌ها فعالیت‌ها را کامل کنید.',
+  mosaicIntro: 'برای به‌دست‌آوردن کاشی‌ها [فعالیت‌ها را کامل کنید](/fa).',
   mosaicOptionsPrompt: 'گزینه‌های رنگ:',
   eraserMessage: 'حذف یک کاشی',
   languageMessage: 'زبان خود را انتخاب کنید',

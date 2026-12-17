@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Κοινόχρηστο μωσαϊκό',
   mosaicShareHint: 'Αντιγραφή συνδέσμου μωσαϊκού',
   mosaicCloseHint: 'Έξοδος από τη λειτουργία μωσαϊκού',
-  mosaicIntro: 'Ολοκλήρωσε δραστηριότητες για να κερδίσεις πλακίδια.',
+  mosaicIntro: '[Ολοκλήρωσε δραστηριότητες](/el) για να κερδίσεις πλακίδια.',
   mosaicOptionsPrompt: 'Επιλογές χρωμάτων:',
   eraserMessage: 'Αφαίρεση πλακιδίου',
   languageMessage: 'Επιλέξτε γλώσσα',

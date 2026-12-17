@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Споделена мозайка',
   mosaicShareHint: 'Копирай връзката към мозайката',
   mosaicCloseHint: 'Изход от режима на мозайка',
-  mosaicIntro: 'Изпълнявай дейности, за да печелиш плочки.',
+  mosaicIntro: '[Изпълнявай дейности](/bg), за да печелиш плочки.',
   mosaicOptionsPrompt: 'Цветови опции:',
   eraserMessage: 'Премахни плочка',
   languageMessage: 'Изберете език',

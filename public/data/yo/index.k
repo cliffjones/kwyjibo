@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaic Tí A Pín',
   mosaicShareHint: 'Ṣe àdàkọ ìtọ́kasí mosaic',
   mosaicCloseHint: 'Jáde kúrò ní ipò mosaic',
-  mosaicIntro: 'Parí iṣẹ́ láti gba àwọn táìlì.',
+  mosaicIntro: '[Parí iṣẹ́](/yo) láti gba àwọn táìlì.',
   mosaicOptionsPrompt: 'Àwọn àṣàyàn àwọ̀:',
   eraserMessage: 'Yọ táìlì kan kúrò',
   languageMessage: 'Yan èdè rẹ',

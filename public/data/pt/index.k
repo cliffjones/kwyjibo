@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaico partilhado',
   mosaicShareHint: 'Copiar ligação do mosaico',
   mosaicCloseHint: 'Sair do modo de mosaico',
-  mosaicIntro: 'Conclua atividades para ganhar peças.',
+  mosaicIntro: '[Conclua atividades](/pt) para ganhar peças.',
   mosaicOptionsPrompt: 'Opções de cor:',
   eraserMessage: 'Remover uma peça',
   languageMessage: 'Escolha o seu idioma',

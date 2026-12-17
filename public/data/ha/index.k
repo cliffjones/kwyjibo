@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaic da aka raba',
   mosaicShareHint: 'Kwafi hanyar haɗin mosaic',
   mosaicCloseHint: 'Fita daga yanayin mosaic',
-  mosaicIntro: 'Kammala ayyuka domin samun fale-fale.',
+  mosaicIntro: '[Kammala ayyuka](/ha) domin samun fale-fale.',
   mosaicOptionsPrompt: 'Zaɓuɓɓukan launi:',
   eraserMessage: 'Cire fale-falen waya',
   languageMessage: 'Zaɓi yare',

@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Paylaşılan mozaik',
   mosaicShareHint: 'Mozaik bağlantısını kopyala',
   mosaicCloseHint: 'Mozaik modundan çık',
-  mosaicIntro: 'Taş kazanmak için etkinlikleri tamamla.',
+  mosaicIntro: 'Taş kazanmak için [etkinlikleri tamamla](/tr).',
   mosaicOptionsPrompt: 'Renk seçenekleri:',
   eraserMessage: 'Bir taşı kaldır',
   languageMessage: 'Dilinizi seçin',

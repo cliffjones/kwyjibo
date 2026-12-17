@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Delt mosaik',
   mosaicShareHint: 'Kopiér mosaiklink',
   mosaicCloseHint: 'Afslut mosaiktilstand',
-  mosaicIntro: 'Gennemfør aktiviteter for at optjene felter.',
+  mosaicIntro: '[Gennemfør aktiviteter](/da) for at optjene felter.',
   mosaicOptionsPrompt: 'Farvevalg:',
   eraserMessage: 'Fjern en flise',
   languageMessage: 'Vælg sprog',

@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Gedeelde mozaïek',
   mosaicShareHint: 'Mozaïeklink kopiëren',
   mosaicCloseHint: 'Mozaïekmodus afsluiten',
-  mosaicIntro: 'Voltooi activiteiten om tegels te verdienen.',
+  mosaicIntro: '[Voltooi activiteiten](/nl) om tegels te verdienen.',
   mosaicOptionsPrompt: 'Kleuropties:',
   eraserMessage: 'Een tegel verwijderen',
   languageMessage: 'Kies je taal',

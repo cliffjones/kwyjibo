@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Delad mosaik',
   mosaicShareHint: 'Kopiera mosaiklänk',
   mosaicCloseHint: 'Avsluta mosaikläget',
-  mosaicIntro: 'Slutför aktiviteter för att tjäna brickor.',
+  mosaicIntro: '[Slutför aktiviteter](/sv) för att tjäna brickor.',
   mosaicOptionsPrompt: 'Färgalternativ:',
   eraserMessage: 'Ta bort en bricka',
   languageMessage: 'Välj språk',

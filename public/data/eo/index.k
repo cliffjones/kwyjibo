@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Komuna mozaiko',
   mosaicShareHint: 'Kopii ligilon de mozaiko',
   mosaicCloseHint: 'Eliri el mozaika reĝimo',
-  mosaicIntro: 'Kompletigu agadojn por gajni kahelojn.',
+  mosaicIntro: '[Kompletigu agadojn](/eo) por gajni kahelojn.',
   mosaicOptionsPrompt: 'Koloraj opcioj:',
   eraserMessage: 'Forigi kahelon',
   languageMessage: 'Elektu vian lingvon',

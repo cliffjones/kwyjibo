@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Delt mosaikk',
   mosaicShareHint: 'Kopier mosaikklenken',
   mosaicCloseHint: 'Avslutt mosaikkmodus',
-  mosaicIntro: 'Fullfør aktiviteter for å tjene brikker.',
+  mosaicIntro: '[Fullfør aktiviteter](/nb) for å tjene brikker.',
   mosaicOptionsPrompt: 'Fargevalg:',
   eraserMessage: 'Fjern en brikke',
   languageMessage: 'Velg språk',

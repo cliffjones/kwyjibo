@@ -26,7 +26,7 @@ export const LANG = {
   sharedMosaicHeading: 'Shared Mosaic',
   mosaicShareHint: 'Copy mosaic link',
   mosaicCloseHint: 'Exit mosaic mode',
-  mosaicIntro: 'Complete activities to earn tiles.',
+  mosaicIntro: '[Complete activities](/) to earn tiles.',
   mosaicOptionsPrompt: 'Color options:',
   eraserMessage: 'Remove a tile',
   languageMessage: 'Choose your language',

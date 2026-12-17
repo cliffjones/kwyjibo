@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Udostępniona mozaika',
   mosaicShareHint: 'Kopiuj link do mozaiki',
   mosaicCloseHint: 'Zamknij tryb mozaiki',
-  mosaicIntro: 'Wykonuj aktywności, aby zdobywać kafelki.',
+  mosaicIntro: '[Wykonuj aktywności](/pl), aby zdobywać kafelki.',
   mosaicOptionsPrompt: 'Opcje kolorów:',
   eraserMessage: 'Usuń kafelek',
   languageMessage: 'Wybierz język',

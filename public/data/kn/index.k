@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'ಹಂಚಿಕೊಂಡ ಮೊಸಾಯಿಕ್',
   mosaicShareHint: 'ಮೊಸಾಯಿಕ್ ಲಿಂಕ್ ನಕಲಿಸಿ',
   mosaicCloseHint: 'ಮೊಸಾಯಿಕ್ ಮೋಡ್‌ನಿಂದ ನಿರ್ಗಮಿಸಿ',
-  mosaicIntro: 'ಟೈಲ್ಗಳನ್ನು ಗಳಿಸಲು ಚಟುವಟಿಕೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.',
+  mosaicIntro: 'ಟೈಲ್ಗಳನ್ನು ಗಳಿಸಲು [ಚಟುವಟಿಕೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ](/kn).',
   mosaicOptionsPrompt: 'ಬಣ್ಣದ ಆಯ್ಕೆಗಳು:',
   eraserMessage: 'ಒಂದು ಟೈಲ್ ತೆಗೆದುಹಾಕಿ',
   languageMessage: 'ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',

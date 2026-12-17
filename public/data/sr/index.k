@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Дељени мозаик',
   mosaicShareHint: 'Копирај везу до мозаика',
   mosaicCloseHint: 'Изађи из режима мозаика',
-  mosaicIntro: 'Заврши активности да освојиш плочице.',
+  mosaicIntro: '[Заврши активности](/sr) да освојиш плочице.',
   mosaicOptionsPrompt: 'Опције боја:',
   eraserMessage: 'Уклони плочицу',
   languageMessage: 'Изаберите језик',

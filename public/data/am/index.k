@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'የተጋራ ሞዛይክ',
   mosaicShareHint: 'የሞዛይክ አገናኝን ቅዳ',
   mosaicCloseHint: 'ከሞዛይክ ሁነታ ውጣ',
-  mosaicIntro: 'ሰቆችን ለማግኘት እንቅስቃሴዎችን ያጠናቅቁ።',
+  mosaicIntro: 'ሰቆችን ለማግኘት [እንቅስቃሴዎችን ያጠናቅቁ](/am)።',
   mosaicOptionsPrompt: 'የቀለም አማራጮች፡',
   eraserMessage: 'አንድ ሰቆች ያስወግዱ',
   languageMessage: 'ቋንቋዎን ይምረጡ',

@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Bendrinama mozaika',
   mosaicShareHint: 'Kopijuoti mozaikos nuorodą',
   mosaicCloseHint: 'Išeiti iš mozaikos režimo',
-  mosaicIntro: 'Atlik veiklas ir gauk plytelių.',
+  mosaicIntro: '[Atlik veiklas](/lt) ir gauk plytelių.',
   mosaicOptionsPrompt: 'Spalvų parinktys:',
   eraserMessage: 'Pašalinti plytelę',
   languageMessage: 'Pasirinkite kalbą',

@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Ibinahaging Mosaic',
   mosaicShareHint: 'Kopyahin ang link ng mosaic',
   mosaicCloseHint: 'Lumabas sa mosaic mode',
-  mosaicIntro: 'Tapusin ang mga aktibidad para makakuha ng tile.',
+  mosaicIntro: '[Tapusin ang mga aktibidad](/fil) para makakuha ng tile.',
   mosaicOptionsPrompt: 'Mga pagpipilian sa kulay:',
   eraserMessage: 'Alisin ang tile',
   languageMessage: 'Piliin ang iyong wika',

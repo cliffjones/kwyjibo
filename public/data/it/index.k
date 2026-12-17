@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaico condiviso',
   mosaicShareHint: 'Copia il link del mosaico',
   mosaicCloseHint: 'Esci dalla modalità mosaico',
-  mosaicIntro: 'Completa le attività per ottenere tessere.',
+  mosaicIntro: '[Completa le attività](/it) per ottenere tessere.',
   mosaicOptionsPrompt: 'Opzioni colore:',
   eraserMessage: 'Rimuovi una tessera',
   languageMessage: 'Scegli la tua lingua',

@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'سانجھا موزیک',
   mosaicShareHint: 'موزیک دا لنک کاپی کرو',
   mosaicCloseHint: 'موزیک موڈ توں باہر نکلّو',
-  mosaicIntro: 'سرگرمیاں پوریاں کر کے ٹائلاں حاصل کرو۔',
+  mosaicIntro: '[سرگرمیاں پوریاں کر](/pnb) کے ٹائلاں حاصل کرو۔',
   mosaicOptionsPrompt: 'رنگاں دے اختیار:',
   eraserMessage: 'اک ٹائل ہٹاؤ',
   languageMessage: 'اپنی زبان چنو',

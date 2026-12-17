@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'વહેંચેલું મોઝેક',
   mosaicShareHint: 'મોઝેકની લિંક કૉપિ કરો',
   mosaicCloseHint: 'મોઝેક મોડમાંથી બહાર નીકળો',
-  mosaicIntro: 'ટાઇલ્સ મેળવવા માટે પ્રવૃત્તિઓ પૂર્ણ કરો.',
+  mosaicIntro: 'ટાઇલ્સ મેળવવા માટે [પ્રવૃત્તિઓ પૂર્ણ કરો](/gu).',
   mosaicOptionsPrompt: 'રંગના વિકલ્પો:',
   eraserMessage: 'એક ટાઇલ દૂર કરો',
   languageMessage: 'તમારી ભાષા પસંદ કરો',

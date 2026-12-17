@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Zdieľaná mozaika',
   mosaicShareHint: 'Kopírovať odkaz na mozaiku',
   mosaicCloseHint: 'Ukončiť režim mozaiky',
-  mosaicIntro: 'Plnením aktivít získaš dlaždice.',
+  mosaicIntro: '[Plnením aktivít](/sk) získaš dlaždice.',
   mosaicOptionsPrompt: 'Možnosti farieb:',
   eraserMessage: 'Odstrániť dlaždicu',
   languageMessage: 'Vyberte jazyk',

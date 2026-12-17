@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Спільна мозаїка',
   mosaicShareHint: 'Копіювати посилання на мозаїку',
   mosaicCloseHint: 'Вийти з режиму мозаїки',
-  mosaicIntro: 'Виконуйте завдання, щоб отримувати плитки.',
+  mosaicIntro: '[Виконуйте завдання](/uk), щоб отримувати плитки.',
   mosaicOptionsPrompt: 'Варіанти кольорів:',
   eraserMessage: 'Видалити плитку',
   languageMessage: 'Виберіть мову',

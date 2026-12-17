@@ -6,7 +6,7 @@
   sharedMosaicHeading: '共享拼贴画',
   mosaicShareHint: '复制拼贴画链接',
   mosaicCloseHint: '退出拼贴画模式',
-  mosaicIntro: '完成活动即可获得拼块。',
+  mosaicIntro: '[完成活动](/zh)即可获得拼块。',
   mosaicOptionsPrompt: '颜色选项：',
   eraserMessage: '移除一个拼块',
   languageMessage: '选择语言',

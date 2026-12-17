@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'শেয়ার করা মোজাইক',
   mosaicShareHint: 'মোজাইকের লিংক কপি করুন',
   mosaicCloseHint: 'মোজাইক মোড থেকে বের হন',
-  mosaicIntro: 'টাইল পেতে কার্যকলাপ সম্পন্ন করুন।',
+  mosaicIntro: 'টাইল পেতে [কার্যকলাপ সম্পন্ন করুন](/bn)।',
   mosaicOptionsPrompt: 'রঙের বিকল্প:',
   eraserMessage: 'একটি টাইল সরান',
   languageMessage: 'আপনার ভাষা বেছে নিন',

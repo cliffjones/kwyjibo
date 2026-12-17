@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'பகிரப்பட்ட மொசைக்',
   mosaicShareHint: 'மொசைக் இணைப்பை நகலெடு',
   mosaicCloseHint: 'மொசைக் முறையிலிருந்து வெளியேறு',
-  mosaicIntro: 'ஓடுகள் பெற செயல்பாடுகளை முடிக்கவும்.',
+  mosaicIntro: 'ஓடுகள் பெற [செயல்பாடுகளை முடிக்கவும்](/ta).',
   mosaicOptionsPrompt: 'நிறத் தேர்வுகள்:',
   eraserMessage: 'ஒரு ஓட்டை நீக்கு',
   languageMessage: 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்',

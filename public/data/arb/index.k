@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'فسيفساء مشتركة',
   mosaicShareHint: 'انسخ رابط الفسيفساء',
   mosaicCloseHint: 'اخرج من وضع الفسيفساء',
-  mosaicIntro: 'أكمل الأنشطة لكسب البلاطات.',
+  mosaicIntro: '[أكمل الأنشطة](/arb) لكسب البلاطات.',
   mosaicOptionsPrompt: 'خيارات الألوان:',
   eraserMessage: 'إزالة بلاطة',
   languageMessage: 'اختر لغتك',

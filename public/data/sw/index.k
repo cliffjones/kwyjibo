@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaiki iliyoshirikiwa',
   mosaicShareHint: 'Nakili kiungo cha mosaiki',
   mosaicCloseHint: 'Toka kwenye hali ya mosaiki',
-  mosaicIntro: 'Kamilisha shughuli ili kupata vigae.',
+  mosaicIntro: '[Kamilisha shughuli](/sw) ili kupata vigae.',
   mosaicOptionsPrompt: 'Chaguo za rangi:',
   eraserMessage: 'Ondoa kigae',
   languageMessage: 'Chagua lugha',

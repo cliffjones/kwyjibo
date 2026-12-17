@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'פסיפס משותף',
   mosaicShareHint: 'העתקת קישור לפסיפס',
   mosaicCloseHint: 'יציאה ממצב פסיפס',
-  mosaicIntro: 'השלימו פעילויות כדי להרוויח אריחים.',
+  mosaicIntro: '[השלימו פעילויות](/he) כדי להרוויח אריחים.',
   mosaicOptionsPrompt: 'אפשרויות צבע:',
   eraserMessage: 'הסר אריח',
   languageMessage: 'בחרו שפה',

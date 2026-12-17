@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'పంచుకున్న మొజాయిక్',
   mosaicShareHint: 'మొజాయిక్ లింక్‌ను కాపీ చేయండి',
   mosaicCloseHint: 'మొజాయిక్ మోడ్ నుండి బయటకు రండి',
-  mosaicIntro: 'టైల్స్ పొందడానికి కార్యకలాపాలు పూర్తి చేయండి.',
+  mosaicIntro: 'టైల్స్ పొందడానికి [కార్యకలాపాలు పూర్తి చేయండి](/te).',
   mosaicOptionsPrompt: 'రంగు ఎంపికలు:',
   eraserMessage: 'ఒక టైల్‌ను తొలగించండి',
   languageMessage: 'మీ భాషను ఎంచుకోండి',

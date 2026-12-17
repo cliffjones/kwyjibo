@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Megosztott mozaik',
   mosaicShareHint: 'Mozaik hivatkozásának másolása',
   mosaicCloseHint: 'Kilépés a mozaik módból',
-  mosaicIntro: 'Teljesíts tevékenységeket csempékért.',
+  mosaicIntro: '[Teljesíts tevékenységeket](/hu) csempékért.',
   mosaicOptionsPrompt: 'Színbeállítások:',
   eraserMessage: 'Csempe eltávolítása',
   languageMessage: 'Válasszon nyelvet',

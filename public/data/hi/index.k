@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'साझा किया गया मोज़ेक',
   mosaicShareHint: 'मोज़ेक लिंक कॉपी करें',
   mosaicCloseHint: 'मोज़ेक मोड से बाहर निकलें',
-  mosaicIntro: 'टाइल पाने के लिए गतिविधियाँ पूरी करें।',
+  mosaicIntro: 'टाइल पाने के लिए [गतिविधियाँ पूरी करें](/hi)।',
   mosaicOptionsPrompt: 'रंग विकल्प:',
   eraserMessage: 'एक टाइल हटाएँ',
   languageMessage: 'अपनी भाषा चुनें',

@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'مشترکہ موزیک',
   mosaicShareHint: 'موزیک کا لنک نقل کریں',
   mosaicCloseHint: 'موزیک موڈ سے باہر نکلیں',
-  mosaicIntro: 'ٹائل حاصل کرنے کے لیے سرگرمیاں مکمل کریں۔',
+  mosaicIntro: 'ٹائل حاصل کرنے کے لیے [سرگرمیاں مکمل کریں](/ur)۔',
   mosaicOptionsPrompt: 'رنگ کے اختیارات:',
   eraserMessage: 'ایک ٹائل ہٹائیں',
   languageMessage: 'اپنی زبان منتخب کریں',

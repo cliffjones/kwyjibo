@@ -6,7 +6,7 @@
   sharedMosaicHeading: '共有モザイク',
   mosaicShareHint: 'モザイクのリンクをコピー',
   mosaicCloseHint: 'モザイクモードを終了',
-  mosaicIntro: 'タイルを獲得するには活動を完了してください。',
+  mosaicIntro: 'タイルを獲得するには[活動を完了してください](/ja)。',
   mosaicOptionsPrompt: '色のオプション：',
   eraserMessage: 'タイルを削除',
   languageMessage: '言語を選択',

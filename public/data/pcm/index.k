@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaic wey dem share',
   mosaicShareHint: 'Copy the mosaic link',
   mosaicCloseHint: 'Comot from mosaic mode',
-  mosaicIntro: 'Do tins make you earn tile dem.',
+  mosaicIntro: '[Do tins](/pcm) make you earn tile dem.',
   mosaicOptionsPrompt: 'Color dem wey you fit choose:',
   eraserMessage: 'Comot one tile',
   languageMessage: 'Pick the language wey you want',

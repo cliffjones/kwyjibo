@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mosaïque partagée',
   mosaicShareHint: 'Copier le lien de la mosaïque',
   mosaicCloseHint: 'Quitter le mode mosaïque',
-  mosaicIntro: 'Terminez des activités pour gagner des carreaux.',
+  mosaicIntro: '[Terminez des activités](/fr) pour gagner des carreaux.',
   mosaicOptionsPrompt: 'Options de couleur :',
   eraserMessage: 'Retirer une tuile',
   languageMessage: 'Choisissez votre langue',

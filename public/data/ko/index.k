@@ -6,7 +6,7 @@
   sharedMosaicHeading: '공유 모자이크',
   mosaicShareHint: '모자이크 링크 복사',
   mosaicCloseHint: '모자이크 모드 종료',
-  mosaicIntro: '타일을 얻으려면 활동을 완료하세요.',
+  mosaicIntro: '타일을 얻으려면 [활동을 완료하세요](/ko).',
   mosaicOptionsPrompt: '색상 옵션:',
   eraserMessage: '타일 제거',
   languageMessage: '언어 선택',

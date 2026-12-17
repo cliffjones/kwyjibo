@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mozaic partajat',
   mosaicShareHint: 'Copiază linkul mozaicului',
   mosaicCloseHint: 'Ieși din modul mozaic',
-  mosaicIntro: 'Finalizează activități pentru a câștiga piese.',
+  mosaicIntro: '[Finalizează activități](/ro) pentru a câștiga piese.',
   mosaicOptionsPrompt: 'Opțiuni de culoare:',
   eraserMessage: 'Elimină o piesă',
   languageMessage: 'Alegeți limba',

@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Mozaik sing dienggo bareng',
   mosaicShareHint: 'Salin pranala mozaik',
   mosaicCloseHint: 'Metu saka mode mozaik',
-  mosaicIntro: 'Rampungna kegiatan kanggo entuk ubin.',
+  mosaicIntro: '[Rampungna kegiatan](/jv) kanggo entuk ubin.',
   mosaicOptionsPrompt: 'Pilihan warna:',
   eraserMessage: 'Busak ubin',
   languageMessage: 'Pilih basa sampeyan',

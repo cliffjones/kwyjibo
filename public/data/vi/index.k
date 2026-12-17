@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'Tranh ghép được chia sẻ',
   mosaicShareHint: 'Sao chép liên kết tranh ghép',
   mosaicCloseHint: 'Thoát chế độ tranh ghép',
-  mosaicIntro: 'Hoàn thành hoạt động để nhận ô.',
+  mosaicIntro: '[Hoàn thành hoạt động](/vi) để nhận ô.',
   mosaicOptionsPrompt: 'Tùy chọn màu:',
   eraserMessage: 'Xóa một ô',
   languageMessage: 'Chọn ngôn ngữ',

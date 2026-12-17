@@ -6,7 +6,7 @@
   sharedMosaicHeading: 'शेअर केलेले मोझॅक',
   mosaicShareHint: 'मोझॅक लिंक कॉपी करा',
   mosaicCloseHint: 'मोझॅक मोडमधून बाहेर पडा',
-  mosaicIntro: 'टाइल्स मिळवण्यासाठी उपक्रम पूर्ण करा.',
+  mosaicIntro: 'टाइल्स मिळवण्यासाठी [उपक्रम पूर्ण करा](/mr).',
   mosaicOptionsPrompt: 'रंगांचे पर्याय:',
   eraserMessage: 'टाइल काढा',
   languageMessage: 'तुमची भाषा निवडा',
