@@ -1,0 +1,15 @@
+@use 'sass:math';
+@use 'color';
+@use 'size';
+
+$_outline-offset: math.div(size.$stroke, 2);
+
+@function -outline($outline-color) {
+  @return $_outline-offset 0 $outline-color, -$_outline-offset 0 $outline-color, 0 $_outline-offset $outline-color,
+    0 (-$_outline-offset) $outline-color, $_outline-offset $_outline-offset $outline-color,
+    $_outline-offset (-$_outline-offset) $outline-color, -$_outline-offset $_outline-offset $outline-color,
+    -$_outline-offset (-$_outline-offset) $outline-color;
+}
+
+$outline: -outline(color.$desk);
+$content-outline: -outline(color.$card);

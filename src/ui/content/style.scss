@@ -1,5 +1,5 @@
 @use '../../style/color';
-@use '../../style/size';
+@use '../../style/effect';
 @use '../../style/space';
 
 .content {
@@ -43,6 +43,7 @@
   strong {
     background: linear-gradient(to top, #0000 0%, color.$highlight 20%, color.$highlight 50%, #0000 90%);
     font-weight: inherit;
+    text-shadow: effect.$content-outline;
   }
 
   &-heading {
