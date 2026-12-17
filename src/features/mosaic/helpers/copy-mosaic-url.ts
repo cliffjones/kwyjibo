@@ -6,7 +6,6 @@ import { createMosaicUrl } from './create-mosaic-url';
 
 export const copyMosaicUrl = async (
   tiles: Record<string, string>,
-  href = window.location.href,
   deckConfig: DeckConfig = {},
 ) => {
   if (!navigator.clipboard?.writeText) {
@@ -15,7 +14,7 @@ export const copyMosaicUrl = async (
   }
 
   try {
-    await navigator.clipboard.writeText(createMosaicUrl(tiles, href));
+    await navigator.clipboard.writeText(createMosaicUrl(tiles));
     showMessage(getField(deckConfig, 'mosaicUrlCopiedMessage'));
   } catch {
     showAlert(getField(deckConfig, 'clipboardUnavailableMessage'));

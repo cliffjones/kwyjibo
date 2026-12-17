@@ -92,7 +92,7 @@ export const App = ({ path }: { path: string }) => {
     }
   };
 
-  const shareMosaic = async () => await copyMosaicUrl(mosaicTiles, window.location.href, deckConfig);
+  const shareMosaic = async () => await copyMosaicUrl(mosaicTiles, deckConfig);
 
   return (
     <main className="app" data-path={path}>

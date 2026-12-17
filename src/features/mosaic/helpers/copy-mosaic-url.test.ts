@@ -14,9 +14,9 @@ describe('copyMosaicUrl', () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', { clipboard: { writeText } });
 
-    await copyMosaicUrl({ '0,0': '#123456' }, 'https://example.com/k/science?mode=quick');
+    await copyMosaicUrl({ '0,0': '#123456' });
 
-    expect(writeText).toHaveBeenCalledWith('https://example.com/k/science/m:00123456?mode=quick');
+    expect(writeText).toHaveBeenCalledWith('https://kwyj.app/m:00123456');
     vi.unstubAllGlobals();
   });
 
@@ -24,7 +24,7 @@ describe('copyMosaicUrl', () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', { clipboard: { writeText } });
 
-    await copyMosaicUrl({}, 'https://example.com/k', {
+    await copyMosaicUrl({}, {
       mosaicUrlCopiedMessage: 'Copied custom link.',
     });
 
@@ -35,7 +35,7 @@ describe('copyMosaicUrl', () => {
   it('shows an alert when clipboard access is unavailable', async () => {
     vi.stubGlobal('navigator', {});
 
-    await expect(copyMosaicUrl({}, 'https://example.com/k/science')).resolves.toBeUndefined();
+    await expect(copyMosaicUrl({})).resolves.toBeUndefined();
     expect(showMessage).toHaveBeenCalledWith('The clipboard is not available.', true);
     vi.unstubAllGlobals();
   });
@@ -43,7 +43,7 @@ describe('copyMosaicUrl', () => {
   it('uses configured clipboard alert text', async () => {
     vi.stubGlobal('navigator', {});
 
-    await copyMosaicUrl({}, 'https://example.com/k', {
+    await copyMosaicUrl({}, {
       clipboardUnavailableMessage: 'Clipboard unavailable.',
     });
 
