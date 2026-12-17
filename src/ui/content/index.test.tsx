@@ -5,9 +5,7 @@ import { Content } from './index';
 
 describe('Content', () => {
   it('applies variants and sizes fill content from its text', () => {
-    const { container } = render(
-      <Content text="abc" variant="fill highlighted" className="custom" id="content" />,
-    );
+    const { container } = render(<Content text="abc" variant="fill highlighted" className="custom" id="content" />);
     const content = container.querySelector('#content');
 
     expect(content).toHaveClass('content', 'content--fill', 'content--highlighted', 'custom');
@@ -43,9 +41,7 @@ describe('Content', () => {
   });
 
   it('renders secondary headings as h4 elements with the secondary class', () => {
-    const { container } = render(
-      <Content text="# Primary  Intro  ## *Secondary `code`*   - Item   ## Another  End" />,
-    );
+    const { container } = render(<Content text="# Primary  Intro  ## *Secondary `code`*   - Item   ## Another  End" />);
 
     expect(screen.getByRole('heading', { level: 3, name: 'Primary' })).toHaveClass('content-heading');
     const secondary = screen.getAllByRole('heading', { level: 4 });
@@ -101,10 +97,7 @@ describe('Content', () => {
   it('renders YouTube watch URLs as videos', () => {
     render(<Content text="![Watch video](https://www.youtube.com/watch?v=0WsWJTnVg-M)" />);
 
-    expect(screen.getByTitle('Watch video')).toHaveAttribute(
-      'src',
-      'https://www.youtube.com/embed/0WsWJTnVg-M',
-    );
+    expect(screen.getByTitle('Watch video')).toHaveAttribute('src', 'https://www.youtube.com/embed/0WsWJTnVg-M');
   });
 
   it('renders linked YouTube embeds as a video inside a link', () => {
@@ -161,9 +154,7 @@ describe('Content', () => {
   });
 
   it('nests emphasis, highlighting, and literal code in either order', () => {
-    const { container } = render(
-      <Content text="_Strong *emphasis `a_b*c`* end_ and *emphasis _highlight_ end*" />,
-    );
+    const { container } = render(<Content text="_Strong *emphasis `a_b*c`* end_ and *emphasis _highlight_ end*" />);
 
     const strong = container.querySelector('strong');
     const nestedEm = strong?.querySelector('em');

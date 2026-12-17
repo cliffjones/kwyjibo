@@ -11,5 +11,6 @@ $_outline-offset: math.div(size.$stroke, 2);
     -$_outline-offset (-$_outline-offset) $outline-color;
 }
 
+$highlight: linear-gradient(to top, #0000 0%, color.$highlight 20%, color.$highlight 50%, #0000 90%);
 $outline: -outline(color.$desk);
 $content-outline: -outline(color.$card);
