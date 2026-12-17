@@ -1,11 +1,11 @@
 import type { HistoryItem } from '../../../types';
-import { averagePoints } from './average-points';
 import { MAX_TIME_BUCKETS } from '../constants';
-import { itemToPoint } from './item-to-point';
 import '../style.scss';
-import type { Point } from '../types';
+import type { Point, TimeBounds } from '../types';
+import { averagePoints } from './average-points';
+import { itemToPoint } from './item-to-point';
 
-export const bucketItems = (items: HistoryItem[]): Point[] => {
+export const bucketItems = (items: HistoryItem[], bounds?: TimeBounds): Point[] => {
   const points = items
     .map(itemToPoint)
     .filter((point): point is Point => point != null)
@@ -14,8 +14,8 @@ export const bucketItems = (items: HistoryItem[]): Point[] => {
     return [];
   }
 
-  const firstTime = points[0].x;
-  const timeRange = points[points.length - 1].x - firstTime;
+  const firstTime = bounds?.firstTime ?? points[0].x;
+  const timeRange = (bounds?.lastTime ?? points[points.length - 1].x) - firstTime;
 
   if (timeRange === 0) {
     return [averagePoints(points)];

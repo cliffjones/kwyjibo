@@ -61,6 +61,23 @@ describe('getGraphData', () => {
     expect(points.at(-1)).toEqual({ x: MAX_TIME_BUCKETS, y: 100, tooltipLabels: ['100%', '100%'] });
   });
 
+  it('uses the same time buckets for labels with different ranges', () => {
+    const data = getGraphData(
+      [
+        createHistoryItem('Long range', 0, 1),
+        createHistoryItem('Long range', 10000, 5),
+        createHistoryItem('Recent range', 9900, 2),
+        createHistoryItem('Recent range', 9910, 3),
+        createHistoryItem('Recent range', 9920, 4),
+      ],
+      '#4080c0',
+    );
+
+    expect(data.datasets[1].data).toEqual([
+      { x: 9910, y: 50, tooltipLabels: ['25%', '50%', '75%'] },
+    ]);
+  });
+
   it('averages points with identical timestamps into one point', () => {
     const data = getGraphData([createHistoryItem('Biology', 100, 2), createHistoryItem('Biology', 100, 4)], '#4080c0');
 
