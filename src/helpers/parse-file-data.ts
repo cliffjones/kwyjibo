@@ -177,7 +177,9 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
     const layoutConfig = ['left', 'right', 'start', 'end']
       .filter((key) => firstLine.config?.[key as keyof typeof firstLine.config] === true)
       .join(', ');
-    const task = layoutConfig ? `{${layoutConfig}} ${firstLine.content}` : firstLine.content;
+    const task = layoutConfig
+      ? `{${layoutConfig}}${firstLine.content.startsWith(' ') ? '' : ' '}${firstLine.content}`
+      : firstLine.content;
     const key = firstLine.config?.key;
     const defaultValue = firstLine.config?.default;
     const orderNum = firstLine.config?.order;

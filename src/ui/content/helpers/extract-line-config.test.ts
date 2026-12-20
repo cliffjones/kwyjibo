@@ -10,6 +10,17 @@ describe('extractLineConfig', () => {
     expect(extractLineConfig('{end}summary')).toEqual({ config: { end: true }, content: 'summary' });
   });
 
+  it('preserves indented content headings after a leading config', () => {
+    expect(extractLineConfig('{start}  # Heading')).toEqual({
+      config: { start: true },
+      content: '  # Heading',
+    });
+    expect(extractLineConfig('{start} # Topic')).toEqual({
+      config: { start: true },
+      content: '# Topic',
+    });
+  });
+
   it('normalizes string order values', () => {
     expect(extractLineConfig('{order: "3.5"} warning').config).toEqual({ order: 3.5 });
     expect(extractLineConfig('{order: "later"} warning').config).toEqual({ order: 0 });

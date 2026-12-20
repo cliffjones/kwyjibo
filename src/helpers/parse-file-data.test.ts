@@ -207,6 +207,19 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('preserves configured escaped headings without treating them as topics', () => {
+    expect(parseFileData('{start}  # Spirits\n\n{order: 2, end}   # Wind')).toEqual([
+      {},
+      { topic: '', task: '{start}  # Spirits', solution: '' },
+      { topic: '', task: '{end}   # Wind', solution: '', order: 2 },
+    ]);
+
+    expect(parseFileData('{order: 2} # Topic\n\nTask')).toEqual([
+      {},
+      { topic: 'Topic', topicOrder: 2, task: 'Task', solution: '' },
+    ]);
+  });
+
   it('parses task order from inline line configuration', () => {
     expect(parseFileData('{order: 7} Ordered reminder.')).toEqual([
       {},

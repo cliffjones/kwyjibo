@@ -28,8 +28,9 @@ export const extractLineConfig = (text: string): { config: LineConfig | null; co
     return basicOutput;
   }
 
+  const suffix = text.slice(suffixPosition + 1);
   return {
     config: config.order == null ? config : { ...config, order: toOrder(config.order) },
-    content: text.slice(suffixPosition + 1).trimStart(),
+    content: /^ {2,}# /.test(suffix) ? suffix : suffix.trimStart(),
   };
 };
