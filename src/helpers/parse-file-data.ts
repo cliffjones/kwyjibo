@@ -93,6 +93,7 @@ const responseFields = {
 export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
   let newData = trimDataText(data);
   let deckConfig: DeckConfig = {};
+  const ordered = () => deckConfig.ordered === true || deckConfig.mode === DECK_MODES.book;
 
   // If the data looks like a JSON array, treat it as such.
   if (newData.startsWith('[')) {
@@ -193,12 +194,12 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
       ...(score == null ? {} : { score }),
     };
     const isTopic = block.length === 1 && firstLine.content.startsWith(K_DELIMS.topic);
-    if (!isTopic && !isResult && deckConfig.ordered === true) {
+    if (!isTopic && !isResult && ordered()) {
       taskIndex++;
     }
     const taskOrder =
       orderNum ??
-      (!isResult && deckConfig.ordered === true
+      (!isResult && ordered()
         ? deckConfig.mode === DECK_MODES.game && taskIndex === 1
           ? -1
           : taskIndex
@@ -211,7 +212,7 @@ export const parseFileData = (data: string): [DeckConfig, ...TaskData[]] => {
         topic = firstLine.content.slice(1).trim();
         topicIndex++;
         taskIndex = 0;
-        topicOrder = orderNum ?? (deckConfig.ordered === true ? topicIndex : undefined);
+        topicOrder = orderNum ?? (ordered() ? topicIndex : undefined);
       } else {
         items.push({
           topic,

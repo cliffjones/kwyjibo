@@ -2,7 +2,7 @@ import type { DeckConfig, TaskData } from '../types';
 import { DECK_MODES, ITEM_TYPES } from './constants';
 
 export const orderDeckItems = <T extends TaskData>(deckConfig: DeckConfig, items: T[]): T[] => {
-  if (deckConfig.ordered !== true) {
+  if (deckConfig.ordered !== true && deckConfig.mode !== DECK_MODES.book) {
     return items;
   }
 

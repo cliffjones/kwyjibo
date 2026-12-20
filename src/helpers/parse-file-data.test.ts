@@ -276,6 +276,15 @@ describe('parseFileData', () => {
     ]);
   });
 
+  it('preserves definition order for book decks', () => {
+    expect(parseFileData('{mode: book}\n\nZulu\n\nAlpha\n\nMiddle')).toEqual([
+      { mode: 'book' },
+      { topic: '', task: 'Zulu', solution: '', order: 1 },
+      { topic: '', task: 'Alpha', solution: '', order: 2 },
+      { topic: '', task: 'Middle', solution: '', order: 3 },
+    ]);
+  });
+
   it('gives the first game card a default of -1 even when ordered is explicitly enabled', () => {
     const [, ...items] = parseFileData(
       '{mode: game, ordered}\n\n# First\n\nZebra\n\nApple\n\n# Second\n\n{order: 5} Explicit\n\nAnother',

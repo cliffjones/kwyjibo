@@ -97,11 +97,24 @@ describe('createInitialState', () => {
     expect(state.currentId).toBe(0);
   });
 
-  it('enables binary mode automatically for book decks', () => {
+  it('enables binary and ordered modes automatically for book decks', () => {
     expect(createInitialState('/book', { mode: 'book' }).deckConfig).toMatchObject({
       mode: 'book',
       binary: true,
+      ordered: true,
     });
+  });
+
+  it('preserves file order for loaded book cards without explicit orders', () => {
+    const state = createInitialState('/book', { mode: 'book' }, [
+      { id: 0, type: 'simple', topic: '', task: 'Zulu', solution: '', responses: [], rating: 0 },
+      { id: 1, type: 'simple', topic: '', task: 'Alpha', solution: '', responses: [], rating: 0 },
+    ]);
+
+    expect(state.items.map(({ task, order }) => ({ task, order }))).toEqual([
+      { task: 'Zulu', order: 1 },
+      { task: 'Alpha', order: 2 },
+    ]);
   });
 
   it('defaults the first game card in each topic to order -1 without enabling ordered mode', () => {
@@ -260,7 +273,7 @@ describe('createInitialState', () => {
     ]);
   });
 
-  it.each(['list', 'table', 'search', 'book'])('deterministically sorts %s mode items', (mode) => {
+  it.each(['list', 'table', 'search'])('deterministically sorts %s mode items', (mode) => {
     const state = createInitialState('/ordered', { mode }, [
       {
         id: 0,
