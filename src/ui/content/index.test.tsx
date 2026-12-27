@@ -153,6 +153,14 @@ describe('Content', () => {
     expect(screen.getByRole('link', { name: 'link' })).toHaveAttribute('href', '/cards');
   });
 
+  it('renders repeated delimiters literally inside and outside formatted text', () => {
+    const { container } = render(<Content text="Fill ___ then _choose ___ carefully_ and **leave this**." />);
+
+    expect(container.textContent).toBe('Fill ___ then choose ___ carefully and **leave this**.');
+    expect(container.querySelector('strong')).toHaveTextContent('choose ___ carefully');
+    expect(container.querySelector('em')).toBeNull();
+  });
+
   it('nests emphasis, highlighting, and literal code in either order', () => {
     const { container } = render(<Content text="_Strong *emphasis `a_b*c`* end_ and *emphasis _highlight_ end*" />);
 

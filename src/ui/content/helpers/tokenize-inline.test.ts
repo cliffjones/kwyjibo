@@ -18,11 +18,25 @@ describe('tokenizeInline', () => {
     expect(tokenizeInline('_strong text_')).toEqual([{ type: 'strong', text: 'strong text' }]);
   });
 
-  it('parses valid emphasis tokens and preserves unmatched markers as text', () => {
+  it('preserves repeated delimiters rather than using part of a run for formatting', () => {
     expect(tokenizeInline('**not markdown**')).toEqual([
-      { type: 'text', text: '*' },
-      { type: 'em', text: 'not markdown' },
-      { type: 'text', text: '*' },
+      { type: 'text', text: '**not markdown**' },
+    ]);
+    expect(tokenizeInline('__ ___ ____ ** ```')).toEqual([{ type: 'text', text: '__ ___ ____ ** ```' }]);
+  });
+
+  it('keeps repeated delimiters inside spans without closing them', () => {
+    expect(tokenizeInline('_Before ___ after_ *one ** two* `a `` b`')).toEqual([
+      { type: 'strong', text: 'Before ___ after' },
+      { type: 'text', text: ' ' },
+      { type: 'em', text: 'one ** two' },
+      { type: 'text', text: ' ' },
+      { type: 'code', text: 'a `` b' },
+    ]);
+    expect(tokenizeInline('_Before ___ after')).toEqual([{ type: 'text', text: '_Before ___ after' }]);
+    expect(tokenizeInline('\\__formatted_')).toEqual([
+      { type: 'text', text: '_' },
+      { type: 'strong', text: 'formatted' },
     ]);
   });
 

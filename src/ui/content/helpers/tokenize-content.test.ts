@@ -41,6 +41,13 @@ describe('tokenizeContent', () => {
     ]);
   });
 
+  it('keeps block markers inside formatted text containing repeated delimiters', () => {
+    expect(tokenizeContent('_Example ___  # Not a heading_  # Heading')).toEqual([
+      { type: 'text', text: '_Example ___  # Not a heading_' },
+      { type: 'heading', level: 3, text: 'Heading' },
+    ]);
+  });
+
   it('does not let escaped delimiters hide subsequent block markers', () => {
     expect(tokenizeContent('\\*Before  - Item  # Heading*')).toEqual([
       { type: 'text', text: '\\*Before' },

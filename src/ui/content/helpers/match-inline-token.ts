@@ -23,6 +23,14 @@ const unescapeText = (value: string): string => {
   return result;
 };
 
+const isEscaped = (value: string, position: number): boolean => {
+  let escapeCount = 0;
+  for (let index = position - 1; index >= 0 && value[index] === CONTENT_DELIMS.escape; index--) {
+    escapeCount++;
+  }
+  return escapeCount % 2 === 1;
+};
+
 export const matchInlineToken = (value: string, position: number): InlineMatch | null => {
   if (
     value[position] === CONTENT_DELIMS.escape &&
@@ -77,7 +85,11 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
   }
 
   const delimiter = value[position];
-  if (!CONTENT_FORMAT_DELIMS.includes(delimiter)) {
+  if (
+    !CONTENT_FORMAT_DELIMS.includes(delimiter) ||
+    value[position + 1] === delimiter ||
+    (value[position - 1] === delimiter && !isEscaped(value, position - 1))
+  ) {
     return null;
   }
 
@@ -93,6 +105,12 @@ export const matchInlineToken = (value: string, position: number): InlineMatch |
         : CONTENT_ESCAPABLE_DELIMS.includes(value[closingPosition + 1]))
     ) {
       closingPosition += 2;
+      continue;
+    }
+    if (CONTENT_FORMAT_DELIMS.includes(character) && value[closingPosition + 1] === character) {
+      do {
+        closingPosition++;
+      } while (value[closingPosition] === character);
       continue;
     }
     if (character === current.character) {
