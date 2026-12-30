@@ -5,13 +5,21 @@ describe('Icon', () => {
   it('renders a basic SVG container for supported icon names', () => {
     const names = [
       'check',
+      'deck',
+      'face-negative',
+      'face-neutral',
       'face-no',
+      'face-positive',
       'face-yes',
       'flame',
+      'globe',
+      'heart',
+      'help',
       'moon',
       'point-down',
       'point-right',
       'reset',
+      'share',
       'sun',
       'tile',
       'x',
@@ -24,6 +32,7 @@ describe('Icon', () => {
       expect(svg).toBeInTheDocument();
       expect(svg).toHaveAttribute('aria-hidden', 'true');
       expect(svg).toHaveClass('icon');
+      expect(svg?.querySelector('path, circle, polygon')).toBeInTheDocument();
       unmount();
     });
   });
