@@ -1,8 +1,6 @@
 export const ShareShape = () => (
-  <g stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="18" cy="5" r="3" />
-    <circle cx="6" cy="12" r="3" />
-    <circle cx="18" cy="19" r="3" />
-    <path d="m8.7,10.7 6.6,-4.4 M8.7,13.3 l6.6,4.4" />
-  </g>
+  <path
+    fill="currentColor"
+    d="M12.4,0.8 23.7,10.8 12.4,20.8 v-5.7 C7.1,15.1 3.3,18.1 0.5,23.2 0.2,14.4 3.9,6.6 12.4,5.2 V0.8 Z"
+  />
 );
