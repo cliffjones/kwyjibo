@@ -104,12 +104,6 @@ export const Header = ({
               </Button>
             </div>
           )}
-
-          {/* <div className="header-toolbar-group" style={{ gap: 0, background: '#000' }}>
-            <Icon name="alo-font-pa" />
-            <Icon name="alo-font-ma" />
-            <Icon name="alo-font-ga" />
-          </div> */}
         </div>
 
         <div className="header-toolbar header-toolbar--right" dir="ltr">

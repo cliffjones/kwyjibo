@@ -1,5 +1,28 @@
 import type { ComponentType } from 'react';
-import { AloFontGaShape, AloFontMaShape, AloFontPaShape } from './shapes/alo-font-shape';
+import {
+  AloFontG,
+  AloFontGa,
+  AloFontH,
+  AloFontHa,
+  AloFontI,
+  AloFontK,
+  AloFontKa,
+  AloFontM,
+  AloFontMa,
+  AloFontN,
+  AloFontNa,
+  AloFontP,
+  AloFontPa,
+  AloFontR,
+  AloFontRa,
+  AloFontS,
+  AloFontSa,
+  AloFontT,
+  AloFontTa,
+  AloFontU,
+  AloFontZ,
+  AloFontZa,
+} from './shapes/alo-font';
 import { CheckShape } from './shapes/check-shape';
 import { DeckShape } from './shapes/deck-shape';
 import { FaceNegativeShape, FaceNeutralShape, FaceNoShape, FacePositiveShape, FaceYesShape } from './shapes/face-shape';
@@ -40,9 +63,28 @@ const shapes: Record<IconName, ComponentType> = {
   x: XShape,
 
   // Temporary Alo font in development.
-  'alo-font-pa': AloFontPaShape,
-  'alo-font-ma': AloFontMaShape,
-  'alo-font-ga': AloFontGaShape,
+  'alo-font-pa': AloFontPa,
+  'alo-font-ma': AloFontMa,
+  'alo-font-ga': AloFontGa,
+  'alo-font-na': AloFontNa,
+  'alo-font-s': AloFontS,
+  'alo-font-u': AloFontU,
+  'alo-font-za': AloFontZa,
+  'alo-font-sa': AloFontSa,
+  'alo-font-ta': AloFontTa,
+  'alo-font-i': AloFontI,
+  'alo-font-k': AloFontK,
+  'alo-font-r': AloFontR,
+  'alo-font-m': AloFontM,
+  'alo-font-n': AloFontN,
+  'alo-font-z': AloFontZ,
+  'alo-font-g': AloFontG,
+  'alo-font-p': AloFontP,
+  'alo-font-ha': AloFontHa,
+  'alo-font-ka': AloFontKa,
+  'alo-font-ra': AloFontRa,
+  'alo-font-h': AloFontH,
+  'alo-font-t': AloFontT,
 };
 
 export const Icon = ({ name }: { name: IconName }) => {
