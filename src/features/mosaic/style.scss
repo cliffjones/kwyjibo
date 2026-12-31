@@ -33,12 +33,6 @@
         color: color.$pencil;
         display: grid;
         place-items: center;
-
-        .icon {
-          display: block;
-          height: size.$text;
-          width: size.$text;
-        }
       }
     }
   }

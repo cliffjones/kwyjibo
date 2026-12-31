@@ -7,8 +7,8 @@ import { getField } from '../../helpers/get-field';
 import { getPageTitle } from '../../helpers/get-page-title';
 import type { AppDispatch, RootState } from '../../store';
 import { setLightMode } from '../../store/actions';
-import { selectStreakLength } from '../../store/selectors/select-streak-length';
 import { selectActivityHistoryLength } from '../../store/selectors/select-activity-history';
+import { selectStreakLength } from '../../store/selectors/select-streak-length';
 import { Box } from '../../ui/box';
 import { Button } from '../../ui/button';
 import { Icon } from '../../ui/icon';
@@ -104,6 +104,12 @@ export const Header = ({
               </Button>
             </div>
           )}
+
+          {/* <div className="header-toolbar-group" style={{ gap: 0, background: '#000' }}>
+            <Icon name="alo-font-pa" />
+            <Icon name="alo-font-ma" />
+            <Icon name="alo-font-ga" />
+          </div> */}
         </div>
 
         <div className="header-toolbar header-toolbar--right" dir="ltr">

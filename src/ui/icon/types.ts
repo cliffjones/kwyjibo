@@ -20,4 +20,6 @@ export type IconName =
   | 'x'
 
   // Temporary Alo font in development.
-  | 'alo-font-pa';
+  | 'alo-font-pa'
+  | 'alo-font-ma'
+  | 'alo-font-ga';

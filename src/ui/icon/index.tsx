@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { AloFontPaShape } from './shapes/alo-font-shape';
+import { AloFontGaShape, AloFontMaShape, AloFontPaShape } from './shapes/alo-font-shape';
 import { CheckShape } from './shapes/check-shape';
 import { DeckShape } from './shapes/deck-shape';
 import { FaceNegativeShape, FaceNeutralShape, FaceNoShape, FacePositiveShape, FaceYesShape } from './shapes/face-shape';
@@ -15,8 +15,8 @@ import { ShareShape } from './shapes/share-shape';
 import { SunShape } from './shapes/sun-shape';
 import { TileShape } from './shapes/tile-shape';
 import { XShape } from './shapes/x-shape';
-import type { IconName } from './types';
 import './style.scss';
+import type { IconName } from './types';
 
 const shapes: Record<IconName, ComponentType> = {
   check: CheckShape,
@@ -41,6 +41,8 @@ const shapes: Record<IconName, ComponentType> = {
 
   // Temporary Alo font in development.
   'alo-font-pa': AloFontPaShape,
+  'alo-font-ma': AloFontMaShape,
+  'alo-font-ga': AloFontGaShape,
 };
 
 export const Icon = ({ name }: { name: IconName }) => {
