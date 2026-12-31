@@ -17,6 +17,10 @@ export const Footer = () => {
       <Link href="https://ko-fi.com/cliff" title={getField(deckConfig, 'donationMessage')}>
         <Icon name="heart" />
       </Link>
+
+      {/* <div>
+        <Icon name="alo-font-pa" />
+      </div> */}
     </footer>
   );
 };

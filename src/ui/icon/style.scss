@@ -1,0 +1,6 @@
+@use '../../style/size';
+
+.icon {
+  min-height: size.$text;
+  min-width: size.$text;
+}

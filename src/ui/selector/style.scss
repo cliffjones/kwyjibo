@@ -39,6 +39,8 @@
     > .icon {
       color: color.$pencil;
       height: 0.75em;
+      min-height: 0;
+      min-width: 0;
       pointer-events: none;
       position: absolute;
       right: space.$smaller;

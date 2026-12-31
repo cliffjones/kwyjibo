@@ -1,34 +1,33 @@
-import type { IconName } from '../types';
-
-type FaceName = Extract<IconName, `face-${string}`>;
-
-const FaceShape = ({ name }: { name: FaceName }) => (
+const FaceShape = ({ name }: { name: string }) => (
   <>
-    {name === 'face-no' && (
+    {name === 'no' && (
       <>
-        <path d="m6.5 10 3-1m8 1-3-1" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <path d="M8 17q4-5 8 0" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <path d="m6.5,10 3,-1 m8,1 -3,-1" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <path d="M8,17 q4,-5 8,0" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
       </>
     )}
-    {name === 'face-yes' && <path d="M2 7h9l-1 5H3L2 6Zm11 0h9l-1 5h-7l-1-5ZM11 9h2" fill="currentColor" />}
-    {name !== 'face-no' && name !== 'face-yes' && (
+
+    {name === 'yes' && <path d="M2,7 h9 l-1,5 H3 L2,6 Z m11,0 h9 l-1,5 h-7 l-1,-5 Z M11,9 h2" fill="currentColor" />}
+
+    {name !== 'no' && name !== 'yes' && (
       <>
         <circle cx="9" cy="9" r="2" fill="currentColor" />
         <circle cx="15" cy="9" r="2" fill="currentColor" />
       </>
     )}
-    {name === 'face-negative' && (
-      <path d="M8 16q4-4 8 0" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-    )}
-    {name === 'face-neutral' && <path d="M8 16h8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />}
-    {(name === 'face-positive' || name === 'face-yes') && (
-      <path d="M8 16q4 4 8 0" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+
+    {name === 'negative' && <path d="M8,16 q4,-4 8,0" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />}
+
+    {name === 'neutral' && <path d="M8,16 h8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />}
+
+    {(name === 'positive' || name === 'yes') && (
+      <path d="M8,16 q4,4 8,0" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     )}
   </>
 );
 
-export const FaceNegativeShape = () => <FaceShape name="face-negative" />;
-export const FaceNeutralShape = () => <FaceShape name="face-neutral" />;
-export const FaceNoShape = () => <FaceShape name="face-no" />;
-export const FacePositiveShape = () => <FaceShape name="face-positive" />;
-export const FaceYesShape = () => <FaceShape name="face-yes" />;
+export const FaceNegativeShape = () => <FaceShape name="negative" />;
+export const FaceNeutralShape = () => <FaceShape name="neutral" />;
+export const FaceNoShape = () => <FaceShape name="no" />;
+export const FacePositiveShape = () => <FaceShape name="positive" />;
+export const FaceYesShape = () => <FaceShape name="yes" />;

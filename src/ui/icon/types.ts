@@ -17,4 +17,7 @@ export type IconName =
   | 'share'
   | 'sun'
   | 'tile'
-  | 'x';
+  | 'x'
+
+  // Temporary Alo font in development.
+  | 'alo-font-pa';
